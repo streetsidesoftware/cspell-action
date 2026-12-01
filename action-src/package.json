@@ -21,11 +21,11 @@
     "@cspell/cspell-bundled-dicts"
   ],
   "devDependencies": {
-    "@cspell/cspell-types": "^10.5.2",
+    "@cspell/cspell-types": "^10.6.0",
     "@octokit/webhooks-types": "^7.6.1",
     "@types/node": "^24.19.4",
-    "cspell": "^10.5.2",
-    "cspell-glob": "^10.5.2",
+    "cspell": "^10.6.0",
+    "cspell-glob": "^10.6.0",
     "vscode-uri": "^3.2.0"
   },
   "dependencies": {
