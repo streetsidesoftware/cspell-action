@@ -2,8 +2,8 @@ import * as path from "node:path";
 import Path, { isAbsolute, relative as relative$1, resolve as resolve$1, sep } from "node:path";
 import * as nativeFs from "fs";
 import { existsSync, readFileSync, readdir, readdirSync, realpath, realpathSync, stat, statSync } from "fs";
-import fs, { constants, promises, readFileSync as readFileSync$1, realpathSync as realpathSync$1, statSync as statSync$1 } from "node:fs";
-import fs$1, { access, appendFile, readFile as readFile$2, stat as stat$1, writeFile as writeFile$2 } from "node:fs/promises";
+import fs, { constants, promises, readFileSync as readFileSync$1, realpath as realpath$1, realpathSync as realpathSync$1, statSync as statSync$1 } from "node:fs";
+import fs$1, { access, appendFile, readFile as readFile$2, readdir as readdir$1, stat as stat$1, writeFile as writeFile$2 } from "node:fs/promises";
 import { exec } from "node:child_process";
 import { format, formatWithOptions, inspect, promisify, stripVTControlCharacters } from "node:util";
 import assert$3 from "node:assert";
@@ -963,7 +963,7 @@ function genSummary(result) {
 ${items.join("\n")}
 `;
 }
-// ../node_modules/.pnpm/@cspell+cspell-pipe@10.5.2/node_modules/@cspell/cspell-pipe/dist/helpers/iteratorToIterable.js
+// ../node_modules/.pnpm/@cspell+cspell-pipe@10.7.0/node_modules/@cspell/cspell-pipe/dist/helpers/iteratorToIterable.js
 function* iteratorToIterable$1(iterator) {
 	try {
 		let n;
@@ -986,7 +986,7 @@ async function* asyncIteratorToAsyncIterable(iterator) {
 		iterator.return?.();
 	}
 }
-// ../node_modules/.pnpm/@cspell+cspell-pipe@10.5.2/node_modules/@cspell/cspell-pipe/dist/helpers/util.js
+// ../node_modules/.pnpm/@cspell+cspell-pipe@10.7.0/node_modules/@cspell/cspell-pipe/dist/helpers/util.js
 function toPipeFn(syncFn, asyncFn) {
 	function _(i) {
 		return isAsyncIterable$1(i) ? asyncFn(i) : syncFn(i);
@@ -996,7 +996,7 @@ function toPipeFn(syncFn, asyncFn) {
 function isAsyncIterable$1(i) {
 	return typeof i[Symbol.asyncIterator] === "function";
 }
-// ../node_modules/.pnpm/@cspell+cspell-pipe@10.5.2/node_modules/@cspell/cspell-pipe/dist/helpers/toArray.js
+// ../node_modules/.pnpm/@cspell+cspell-pipe@10.7.0/node_modules/@cspell/cspell-pipe/dist/helpers/toArray.js
 function toArray(i) {
 	return isAsyncIterable$1(i) ? toArrayAsync(i) : toArraySync(i);
 }
@@ -1008,7 +1008,7 @@ async function toArrayAsync(iter) {
 	for await (const i of iter) collection.push(i);
 	return collection;
 }
-// ../node_modules/.pnpm/@cspell+cspell-pipe@10.5.2/node_modules/@cspell/cspell-pipe/dist/helpers/toAsyncIterable.js
+// ../node_modules/.pnpm/@cspell+cspell-pipe@10.7.0/node_modules/@cspell/cspell-pipe/dist/helpers/toAsyncIterable.js
 /**
 * Merge multiple iterables into an AsyncIterable
 * @param iter - initial iterable.
@@ -1021,7 +1021,7 @@ async function* mergeAsyncIterables(iter, ...rest) {
 * Convert one or more iterables to an AsyncIterable
 */
 const toAsyncIterable = mergeAsyncIterables;
-// ../node_modules/.pnpm/@cspell+cspell-pipe@10.5.2/node_modules/@cspell/cspell-pipe/dist/operators/append.js
+// ../node_modules/.pnpm/@cspell+cspell-pipe@10.7.0/node_modules/@cspell/cspell-pipe/dist/operators/append.js
 /**
 * Append values onto the end of an iterable.
 * @param iterablesToAppend - the iterables in the order to be appended.
@@ -1052,14 +1052,14 @@ function opAppend(...iterablesToAppend) {
 	}
 	return _;
 }
-// ../node_modules/.pnpm/@cspell+cspell-pipe@10.5.2/node_modules/@cspell/cspell-pipe/dist/operators/await.js
+// ../node_modules/.pnpm/@cspell+cspell-pipe@10.7.0/node_modules/@cspell/cspell-pipe/dist/operators/await.js
 async function* _asyncAwait(iter) {
 	for await (const v of iter) yield v;
 }
 function opAwaitAsync() {
 	return _asyncAwait;
 }
-// ../node_modules/.pnpm/@cspell+cspell-pipe@10.5.2/node_modules/@cspell/cspell-pipe/dist/operators/buffer.js
+// ../node_modules/.pnpm/@cspell+cspell-pipe@10.7.0/node_modules/@cspell/cspell-pipe/dist/operators/buffer.js
 /**
 * Buffer the input iterable into arrays of the given size.
 * @param size - The size of the buffer.
@@ -1105,7 +1105,7 @@ function opBuffer(size) {
 	}
 	return _;
 }
-// ../node_modules/.pnpm/@cspell+cspell-pipe@10.5.2/node_modules/@cspell/cspell-pipe/dist/operators/combine.js
+// ../node_modules/.pnpm/@cspell+cspell-pipe@10.7.0/node_modules/@cspell/cspell-pipe/dist/operators/combine.js
 function opCombineAsync(...fns) {
 	function combine(iter) {
 		for (const fn of fns) iter = fn(iter);
@@ -1120,7 +1120,7 @@ function opCombineSync$1(...fns) {
 	}
 	return combine;
 }
-// ../node_modules/.pnpm/@cspell+cspell-pipe@10.5.2/node_modules/@cspell/cspell-pipe/dist/operators/concatMap.js
+// ../node_modules/.pnpm/@cspell+cspell-pipe@10.7.0/node_modules/@cspell/cspell-pipe/dist/operators/concatMap.js
 function opConcatMapAsync(mapFn) {
 	async function* fn(iter) {
 		for await (const v of iter) yield* mapFn(v);
@@ -1154,7 +1154,7 @@ function opConcatMapSync$1(mapFn) {
 	return fnConcatMapSync;
 }
 const opConcatMap = (fn) => toPipeFn(opConcatMapSync$1(fn), opConcatMapAsync(fn));
-// ../node_modules/.pnpm/@cspell+cspell-pipe@10.5.2/node_modules/@cspell/cspell-pipe/dist/operators/filter.js
+// ../node_modules/.pnpm/@cspell+cspell-pipe@10.7.0/node_modules/@cspell/cspell-pipe/dist/operators/filter.js
 function opFilterAsync$1(filterFn) {
 	async function* genFilter(iter) {
 		for await (const v of iter) if (await filterFn(v)) yield v;
@@ -1189,7 +1189,7 @@ function opFilter(fn) {
 	}
 	return _;
 }
-// ../node_modules/.pnpm/@cspell+cspell-pipe@10.5.2/node_modules/@cspell/cspell-pipe/dist/operators/first.js
+// ../node_modules/.pnpm/@cspell+cspell-pipe@10.7.0/node_modules/@cspell/cspell-pipe/dist/operators/first.js
 function opFirstAsync(firstFn) {
 	async function* fn(iter) {
 		for await (const v of iter) if (await firstFn(v)) {
@@ -1216,7 +1216,7 @@ function opFirst(fn) {
 	}
 	return _;
 }
-// ../node_modules/.pnpm/@cspell+cspell-pipe@10.5.2/node_modules/@cspell/cspell-pipe/dist/operators/flatten.js
+// ../node_modules/.pnpm/@cspell+cspell-pipe@10.7.0/node_modules/@cspell/cspell-pipe/dist/operators/flatten.js
 function opFlattenAsync() {
 	async function* fn(iter) {
 		for await (const v of iter) yield* v;
@@ -1230,7 +1230,7 @@ function opFlattenSync$1() {
 	return fn;
 }
 const opFlatten = () => toPipeFn(opFlattenSync$1(), opFlattenAsync());
-// ../node_modules/.pnpm/@cspell+cspell-pipe@10.5.2/node_modules/@cspell/cspell-pipe/dist/operators/joinStrings.js
+// ../node_modules/.pnpm/@cspell+cspell-pipe@10.7.0/node_modules/@cspell/cspell-pipe/dist/operators/joinStrings.js
 function opJoinStringsAsync(joinCharacter = ",") {
 	async function* fn(iter) {
 		for await (const v of iter) yield (await toArray(v)).join(joinCharacter);
@@ -1244,7 +1244,7 @@ function opJoinStringsSync(joinCharacter = ",") {
 	return fn;
 }
 const opJoinStrings = (joinCharacter) => toPipeFn(opJoinStringsSync(joinCharacter), opJoinStringsAsync(joinCharacter));
-// ../node_modules/.pnpm/@cspell+cspell-pipe@10.5.2/node_modules/@cspell/cspell-pipe/dist/operators/last.js
+// ../node_modules/.pnpm/@cspell+cspell-pipe@10.7.0/node_modules/@cspell/cspell-pipe/dist/operators/last.js
 const symNotFound = Symbol("LastNotFound");
 function opLastAsync(lastFn) {
 	async function* fn(iter) {
@@ -1270,7 +1270,7 @@ function opLast(fn) {
 	}
 	return _;
 }
-// ../node_modules/.pnpm/@cspell+cspell-pipe@10.5.2/node_modules/@cspell/cspell-pipe/dist/operators/map.js
+// ../node_modules/.pnpm/@cspell+cspell-pipe@10.7.0/node_modules/@cspell/cspell-pipe/dist/operators/map.js
 function opMapAsync(mapFn) {
 	async function* genMap(iter) {
 		for await (const v of iter) yield mapFn(v);
@@ -1296,7 +1296,7 @@ function opMapSync$1(mapFn) {
 	return opMapIterable;
 }
 const opMap = (fn) => toPipeFn(opMapSync$1(fn), opMapAsync(fn));
-// ../node_modules/.pnpm/@cspell+cspell-pipe@10.5.2/node_modules/@cspell/cspell-pipe/dist/operators/reduce.js
+// ../node_modules/.pnpm/@cspell+cspell-pipe@10.7.0/node_modules/@cspell/cspell-pipe/dist/operators/reduce.js
 function opReduceAsync(reduceFn, initialValue) {
 	async function* reduce(head, tail) {
 		for await (const v of tail) head = reduceFn(head, v);
@@ -1348,7 +1348,7 @@ async function headTailAsync(iter) {
 function isIterable$2(i) {
 	return typeof i[Symbol.iterator] === "function";
 }
-// ../node_modules/.pnpm/@cspell+cspell-pipe@10.5.2/node_modules/@cspell/cspell-pipe/dist/operators/skip.js
+// ../node_modules/.pnpm/@cspell+cspell-pipe@10.7.0/node_modules/@cspell/cspell-pipe/dist/operators/skip.js
 function opSkipAsync(count) {
 	async function* fn(iter) {
 		for await (const v of iter) {
@@ -1374,7 +1374,7 @@ function opSkipSync(count) {
 	return fn;
 }
 const opSkip = (count) => toPipeFn(opSkipSync(count), opSkipAsync(count));
-// ../node_modules/.pnpm/@cspell+cspell-pipe@10.5.2/node_modules/@cspell/cspell-pipe/dist/operators/take.js
+// ../node_modules/.pnpm/@cspell+cspell-pipe@10.7.0/node_modules/@cspell/cspell-pipe/dist/operators/take.js
 function opTakeAsync(count) {
 	async function* fn(iter) {
 		if (count <= 0) return;
@@ -1400,7 +1400,7 @@ function opTakeSync(count) {
 * @param count - number to take
 */
 const opTake = (count) => toPipeFn(opTakeSync(count), opTakeAsync(count));
-// ../node_modules/.pnpm/@cspell+cspell-pipe@10.5.2/node_modules/@cspell/cspell-pipe/dist/operators/tap.js
+// ../node_modules/.pnpm/@cspell+cspell-pipe@10.7.0/node_modules/@cspell/cspell-pipe/dist/operators/tap.js
 /**
 * Tap allows you to listen on values, without modifying them.
 *
@@ -1435,7 +1435,7 @@ function opTapSync(tapFn) {
 * @param fn - function to call for each value.
 */
 const opTap = (fn) => toPipeFn(opTapSync(fn), opTapAsync(fn));
-// ../node_modules/.pnpm/@cspell+cspell-pipe@10.5.2/node_modules/@cspell/cspell-pipe/dist/operators/unique.js
+// ../node_modules/.pnpm/@cspell+cspell-pipe@10.7.0/node_modules/@cspell/cspell-pipe/dist/operators/unique.js
 function opUniqueAsync(k) {
 	function fnK(k) {
 		async function* fn(iter) {
@@ -1483,7 +1483,7 @@ function opUniqueSync$1(k) {
 	return k ? fnK(k) : fn;
 }
 const opUnique = (getKey) => toPipeFn(opUniqueSync$1(getKey), opUniqueAsync(getKey));
-// ../node_modules/.pnpm/@cspell+cspell-pipe@10.5.2/node_modules/@cspell/cspell-pipe/dist/operators/index.js
+// ../node_modules/.pnpm/@cspell+cspell-pipe@10.7.0/node_modules/@cspell/cspell-pipe/dist/operators/index.js
 var operators_exports = /* @__PURE__ */ __exportAll({
 	opAppend: () => opAppend,
 	opAppendAsync: () => opAppendAsync,
@@ -1530,7 +1530,7 @@ var operators_exports = /* @__PURE__ */ __exportAll({
 	opUniqueAsync: () => opUniqueAsync,
 	opUniqueSync: () => opUniqueSync$1
 });
-// ../node_modules/.pnpm/@cspell+cspell-pipe@10.5.2/node_modules/@cspell/cspell-pipe/dist/pipe.js
+// ../node_modules/.pnpm/@cspell+cspell-pipe@10.7.0/node_modules/@cspell/cspell-pipe/dist/pipe.js
 function pipeAsync(i, ...fns) {
 	const iter = toAsyncIterable(i);
 	return opCombineAsync(...fns)(iter);
@@ -1538,9 +1538,9 @@ function pipeAsync(i, ...fns) {
 function pipeSync$1(i, ...fns) {
 	return opCombineSync$1(...fns)(i);
 }
-// ../node_modules/.pnpm/@cspell+cspell-pipe@10.5.2/node_modules/@cspell/cspell-pipe/dist/index.js
+// ../node_modules/.pnpm/@cspell+cspell-pipe@10.7.0/node_modules/@cspell/cspell-pipe/dist/index.js
 const operators = operators_exports;
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/util/errors.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/util/errors.js
 const allowStringOrUndefined = {
 	string: true,
 	undefined: true
@@ -1573,7 +1573,7 @@ async function _catchPromiseError(p, handler) {
 		return handler(e);
 	}
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/events/events.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/events/events.js
 var EventEmitter = class {
 	name;
 	#listeners = /* @__PURE__ */ new Set();
@@ -1621,7 +1621,596 @@ const clearCacheEvent = new class ClearCacheEvent extends EventEmitter {
 function onClearCache(listener) {
 	return clearCacheEvent.on(listener);
 }
-// ../node_modules/.pnpm/cspell-dictionary@10.5.2/node_modules/cspell-dictionary/dist/util/AutoCache.js
+// ../node_modules/.pnpm/@streetsidesoftware+auto-resolve-map@1.0.0/node_modules/@streetsidesoftware/auto-resolve-map/dist/index.js
+/**
+* Get the value for a key, or compute and store it when there is none.
+*
+* It works with a map you already have. To create a map with this built in, use {@link AutoResolveMap}.
+*
+* - A stored `undefined` counts as a value.
+* - Nothing is stored when the callback throws.
+*
+* @param map - the map to look in and store to.
+* @param key - the key to look up.
+* @param callback - computes the value. It's called with the key, only when there is no value.
+* @example
+* const lengths = new Map<string, number>();
+* autoResolve(lengths, 'apple', (key) => key.length); // 5, computed and stored
+* autoResolve(lengths, 'apple', (key) => key.length); // 5, from the map
+*/
+function autoResolve(map, key, callback) {
+	const found = map.get(key);
+	if (found !== void 0 || map.has(key)) return found;
+	const value = callback(key);
+	map.set(key, value);
+	return value;
+}
+function assertCallback(callback) {
+	if (typeof callback !== "function") throw new TypeError("The callback must be a function.");
+}
+/** Reject a key that a `WeakMap` can't store. The methods that only look up such a key find nothing instead. */
+function assertWeakKey(key) {
+	if (Object(key) === key) return;
+	if (typeof key === "symbol" && Symbol.keyFor(key) === void 0) return;
+	throw new TypeError("The key must be an object or a non-registered symbol.");
+}
+/** Turn -0 into 0, as a `Map` does with its keys. */
+function normalizeKey(key) {
+	return key === 0 ? 0 : key;
+}
+/**
+* A `Map` that can store a value the first time it's asked for.
+*
+* @example
+* const lengths = new AutoResolveMap<string, number>();
+* lengths.getOrInsertComputed('apple', (key) => key.length); // 5, computed and stored
+* lengths.get('apple'); // 5
+*/
+var AutoResolveMap = class extends Map {
+	/**
+	* Get the value for a key, or store the given one when there is none.
+	*
+	* @param key - the key to look up.
+	* @param value - the value to store when there is none.
+	*/
+	getOrInsert(key, value) {
+		const found = super.get(key);
+		if (found !== void 0 || super.has(key)) return found;
+		super.set(key, value);
+		return value;
+	}
+	/**
+	* Get the value for a key, or compute and store it when there is none.
+	*
+	* - A stored `undefined` counts as a value.
+	* - Nothing is stored when the callback throws.
+	*
+	* @param key - the key to look up.
+	* @param callback - computes the value. It's called with the key, only when there is no value.
+	*/
+	getOrInsertComputed(key, callback) {
+		assertCallback(callback);
+		const found = super.get(key);
+		if (found !== void 0 || super.has(key)) return found;
+		const value = callback(normalizeKey(key));
+		super.set(key, value);
+		return value;
+	}
+};
+/**
+* A `WeakMap` that can store a value the first time it's asked for, and can be emptied.
+*
+* @example
+* const sizes = new AutoResolveWeakMap<object, number>();
+* const point = { x: 1, y: 2 };
+* sizes.getOrInsertComputed(point, (key) => Object.keys(key).length); // 2, computed and stored
+* sizes.clear();
+* sizes.has(point); // false
+*/
+var AutoResolveWeakMap = class {
+	#map;
+	/**
+	* Create a map.
+	*
+	* @param entries - the keys and values to start with.
+	*/
+	constructor(entries) {
+		this.#map = new WeakMap(entries ?? []);
+	}
+	/** Remove every entry, even when its key is still in use. */
+	clear() {
+		this.#map = /* @__PURE__ */ new WeakMap();
+	}
+	/**
+	* Remove the entry for a key.
+	*
+	* The result is `true` when there was one.
+	*
+	* @param key - the key to remove.
+	*/
+	delete(key) {
+		return this.#map.delete(key);
+	}
+	/**
+	* Get the value for a key, or `undefined` if there is none.
+	*
+	* @param key - the key to look up.
+	*/
+	get(key) {
+		return this.#map.get(key);
+	}
+	/**
+	* Get the value for a key, or store the given one when there is none.
+	*
+	* @param key - the key to look up.
+	* @param value - the value to store when there is none.
+	*/
+	getOrInsert(key, value) {
+		const found = this.#map.get(key);
+		if (found !== void 0 || this.#map.has(key)) return found;
+		this.#map.set(key, value);
+		return value;
+	}
+	/**
+	* Get the value for a key, or compute and store it when there is none.
+	*
+	* - A stored `undefined` counts as a value.
+	* - Nothing is stored when the callback throws.
+	*
+	* @param key - the key to look up.
+	* @param callback - computes the value. It's called with the key, only when there is no value.
+	*/
+	getOrInsertComputed(key, callback) {
+		assertWeakKey(key);
+		assertCallback(callback);
+		const found = this.#map.get(key);
+		if (found !== void 0 || this.#map.has(key)) return found;
+		const value = callback(key);
+		this.#map.set(key, value);
+		return value;
+	}
+	/**
+	* Check whether there is a value for a key.
+	*
+	* @param key - the key to look up.
+	*/
+	has(key) {
+		return this.#map.has(key);
+	}
+	/**
+	* Store a value for a key, replacing the one it had.
+	*
+	* @param key - the key to store the value for.
+	* @param value - the value to store.
+	*/
+	set(key, value) {
+		this.#map.set(key, value);
+		return this;
+	}
+	/** The name `Object.prototype.toString` shows. */
+	get [Symbol.toStringTag]() {
+		return "AutoResolveWeakMap";
+	}
+};
+var StatsTracker = class StatsTracker {
+	hits = 0;
+	misses = 0;
+	resolved = 0;
+	sets = 0;
+	deletes = 0;
+	clears = 0;
+	/** Count a lookup as a hit or a miss. */
+	lookup(found) {
+		if (found) ++this.hits;
+		else ++this.misses;
+	}
+	snapshot() {
+		return { ...this };
+	}
+	reset() {
+		Object.assign(this, new StatsTracker());
+	}
+};
+/**
+* A `Map` that doesn't keep its values alive.
+*
+* Once nothing else uses a value, it can be released (garbage collected). Its key is then as if it had never been
+* there. The key itself is removed some time later, so `size` and `keys` may still include it.
+*
+* Any look at a value keeps it alive until the current turn of the event loop ends. That includes `has` and looping
+* over the map.
+*
+* Each entry has a fixed cost on top of a normal map's, whatever the size of its value. It suits a small number of
+* large objects.
+*
+* @example
+* const dictionaries = new StrongWeakMap<string, { words: string[] }>();
+* const colors = dictionaries.getOrInsertComputed('colors', () => ({ words: ['blue', 'red'] }));
+* dictionaries.get('colors') === colors; // true, as long as something uses `colors`
+*/
+var StrongWeakMap = class {
+	#map = /* @__PURE__ */ new Map();
+	#registry = new FinalizationRegistry(({ key, ref }) => {
+		if (this.#map.get(key) === ref) this.#map.delete(key);
+	});
+	/**
+	* Create a map.
+	*
+	* @param entries - the keys and values to start with.
+	*/
+	constructor(entries) {
+		for (const [key, value] of entries ?? []) this.#store(key, value);
+	}
+	/**
+	* The number of keys.
+	*
+	* It may include keys whose value was released.
+	*/
+	get size() {
+		return this.#map.size;
+	}
+	/** Remove every entry. */
+	clear() {
+		for (const ref of this.#map.values()) this.#registry.unregister(ref);
+		this.#map.clear();
+	}
+	/**
+	* Remove the entry for a key.
+	*
+	* The result is `true` when there was one whose value hadn't been released.
+	*
+	* @param key - the key to remove.
+	*/
+	delete(key) {
+		const ref = this.#map.get(key);
+		if (!ref) return false;
+		this.#registry.unregister(ref);
+		this.#map.delete(key);
+		return ref.deref() !== void 0;
+	}
+	/** Get the key and value of each entry whose value wasn't released. */
+	entries() {
+		return this.#iterate((key, value) => [key, value]);
+	}
+	/**
+	* Call a function for each entry whose value wasn't released.
+	*
+	* @param callback - called with the value, the key and the map.
+	* @param thisArg - the `this` of the callback.
+	*/
+	forEach(callback, thisArg) {
+		assertCallback(callback);
+		for (const [key, value] of this.entries()) callback.call(thisArg, value, key, this);
+	}
+	/**
+	* Get the value for a key, or `undefined` if there is none or it was released.
+	*
+	* @param key - the key to look up.
+	*/
+	get(key) {
+		return this.#find(key);
+	}
+	/**
+	* Get the value for a key, or store the given one when there is none or it was released.
+	*
+	* @param key - the key to look up.
+	* @param value - the value to store when there is none.
+	*/
+	getOrInsert(key, value) {
+		const found = this.#find(key);
+		if (found !== void 0) return found;
+		this.#store(key, value);
+		return value;
+	}
+	/**
+	* Get the value for a key, or compute and store it when there is none or it was released.
+	*
+	* Nothing is stored when the callback throws.
+	*
+	* @param key - the key to look up.
+	* @param callback - computes the value. It's called with the key, only when there is no value.
+	*/
+	getOrInsertComputed(key, callback) {
+		assertCallback(callback);
+		const found = this.#find(key);
+		if (found !== void 0) return found;
+		const value = callback(normalizeKey(key));
+		this.#store(key, value);
+		return value;
+	}
+	/**
+	* Check whether there is a value for a key.
+	*
+	* This keeps the value alive until the current turn of the event loop ends.
+	*
+	* @param key - the key to look up.
+	*/
+	has(key) {
+		return this.#find(key) !== void 0;
+	}
+	/**
+	* Get the keys.
+	*
+	* They may include keys whose value was released.
+	*/
+	keys() {
+		return this.#map.keys();
+	}
+	/**
+	* Store a value for a key, replacing the one it had.
+	*
+	* @param key - the key to store the value for.
+	* @param value - the value to store.
+	*/
+	set(key, value) {
+		this.#store(key, value);
+		return this;
+	}
+	/** Get the values that weren't released. */
+	values() {
+		return this.#iterate((_, value) => value);
+	}
+	/** Get the key and value of each entry whose value wasn't released. */
+	[Symbol.iterator]() {
+		return this.entries();
+	}
+	/** The name `Object.prototype.toString` shows. */
+	get [Symbol.toStringTag]() {
+		return "StrongWeakMap";
+	}
+	#find(key) {
+		return this.#map.get(key)?.deref();
+	}
+	/**
+	* Create an iterator over the entries whose value wasn't released.
+	* A generator would keep its last value alive while paused, and couldn't be continued after a `break`.
+	*/
+	#iterate(pick) {
+		const entries = this.#map.entries();
+		return Iterator.from({ next() {
+			for (const [key, ref] of entries) {
+				const value = ref.deref();
+				if (value !== void 0) return {
+					done: false,
+					value: pick(key, value)
+				};
+			}
+			return {
+				done: true,
+				value: void 0
+			};
+		} });
+	}
+	#store(key, value) {
+		const ref = new WeakRef(value);
+		const previous = this.#map.get(key);
+		if (previous) this.#registry.unregister(previous);
+		this.#map.set(key, ref);
+		this.#registry.register(value, {
+			key,
+			ref
+		}, ref);
+	}
+};
+/**
+* A `WeakMap` that doesn't keep its values alive either, and can be emptied.
+*
+* Once nothing else uses a value, it can be released (garbage collected). Its key is then as if it had never been
+* there.
+*
+* Any look at a value keeps it alive until the current turn of the event loop ends. That includes `has`.
+*
+* @example
+* const parsed = new WeakWeakMap<URL, { hosts: string[] }>();
+* const url = new URL('https://example.com');
+* const result = parsed.getOrInsertComputed(url, (key) => ({ hosts: [key.host] }));
+* parsed.get(url) === result; // true, as long as something uses `result`
+*/
+var WeakWeakMap = class {
+	#map = /* @__PURE__ */ new WeakMap();
+	/**
+	* Create a map.
+	*
+	* @param entries - the keys and values to start with.
+	*/
+	constructor(entries) {
+		for (const [key, value] of entries ?? []) this.#store(key, value);
+	}
+	/** Remove every entry, even when its key and value are still in use. */
+	clear() {
+		this.#map = /* @__PURE__ */ new WeakMap();
+	}
+	/**
+	* Remove the entry for a key.
+	*
+	* The result is `true` when there was one whose value hadn't been released.
+	*
+	* @param key - the key to remove.
+	*/
+	delete(key) {
+		const found = this.#find(key);
+		this.#map.delete(key);
+		return found !== void 0;
+	}
+	/**
+	* Get the value for a key, or `undefined` if there is none or it was released.
+	*
+	* @param key - the key to look up.
+	*/
+	get(key) {
+		return this.#find(key);
+	}
+	/**
+	* Get the value for a key, or store the given one when there is none or it was released.
+	*
+	* @param key - the key to look up.
+	* @param value - the value to store when there is none.
+	*/
+	getOrInsert(key, value) {
+		const found = this.#find(key);
+		if (found !== void 0) return found;
+		this.#store(key, value);
+		return value;
+	}
+	/**
+	* Get the value for a key, or compute and store it when there is none or it was released.
+	*
+	* Nothing is stored when the callback throws.
+	*
+	* @param key - the key to look up.
+	* @param callback - computes the value. It's called with the key, only when there is no value.
+	*/
+	getOrInsertComputed(key, callback) {
+		assertWeakKey(key);
+		assertCallback(callback);
+		const found = this.#find(key);
+		if (found !== void 0) return found;
+		const value = callback(key);
+		this.#store(key, value);
+		return value;
+	}
+	/**
+	* Check whether there is a value for a key.
+	*
+	* This keeps the value alive until the current turn of the event loop ends.
+	*
+	* @param key - the key to look up.
+	*/
+	has(key) {
+		return this.#find(key) !== void 0;
+	}
+	/**
+	* Store a value for a key, replacing the one it had.
+	*
+	* @param key - the key to store the value for.
+	* @param value - the value to store.
+	*/
+	set(key, value) {
+		this.#store(key, value);
+		return this;
+	}
+	/** The name `Object.prototype.toString` shows. */
+	get [Symbol.toStringTag]() {
+		return "WeakWeakMap";
+	}
+	#find(key) {
+		return this.#map.get(key)?.deref();
+	}
+	#store(key, value) {
+		this.#map.set(key, new WeakRef(value));
+	}
+};
+/** The same as {@link AutoResolveWeakMap}, with stats on how often it's used. */
+var AutoResolveWeakCache = class extends AutoResolveWeakMap {
+	#stats = new StatsTracker();
+	/**
+	* Remove every entry, even when its key is still in use.
+	*
+	* Counts a call to `clear`. The other counts stay as they are.
+	*/
+	clear() {
+		super.clear();
+		++this.#stats.clears;
+	}
+	/**
+	* Remove the entry for a key.
+	*
+	* The result is `true` when there was one.
+	*
+	* Counts a call, also when there was no entry.
+	*
+	* @param key - the key to remove.
+	*/
+	delete(key) {
+		++this.#stats.deletes;
+		return super.delete(key);
+	}
+	/**
+	* Get the value for a key, or `undefined` if there is none.
+	*
+	* Counts a hit or a miss.
+	*
+	* @param key - the key to look up.
+	*/
+	get(key) {
+		const found = super.get(key);
+		this.#stats.lookup(found !== void 0 || super.has(key));
+		return found;
+	}
+	/**
+	* Get the value for a key, or store the given one when there is none.
+	*
+	* Counts a hit, or a miss and a set.
+	*
+	* @param key - the key to look up.
+	* @param value - the value to store when there is none.
+	*/
+	getOrInsert(key, value) {
+		const found = super.get(key);
+		if (found !== void 0 || super.has(key)) {
+			++this.#stats.hits;
+			return found;
+		}
+		super.set(key, value);
+		++this.#stats.misses;
+		++this.#stats.sets;
+		return value;
+	}
+	/**
+	* Get the value for a key, or compute and store it when there is none.
+	*
+	* - A stored `undefined` counts as a value.
+	* - Nothing is stored when the callback throws.
+	*
+	* Counts a hit, or a miss. A stored result counts as resolved.
+	*
+	* @param key - the key to look up.
+	* @param callback - computes the value. It's called with the key, only when there is no value.
+	*/
+	getOrInsertComputed(key, callback) {
+		assertWeakKey(key);
+		assertCallback(callback);
+		const found = super.get(key);
+		if (found !== void 0 || super.has(key)) {
+			++this.#stats.hits;
+			return found;
+		}
+		++this.#stats.misses;
+		const value = super.getOrInsertComputed(key, callback);
+		++this.#stats.resolved;
+		return value;
+	}
+	/**
+	* Store a value for a key, replacing the one it had.
+	*
+	* Counts a set.
+	*
+	* @param key - the key to store the value for.
+	* @param value - the value to store.
+	*/
+	set(key, value) {
+		super.set(key, value);
+		++this.#stats.sets;
+		return this;
+	}
+	/**
+	* Get the stats as they are now.
+	*
+	* Later use of the cache doesn't change the result.
+	*/
+	stats() {
+		return this.#stats.snapshot();
+	}
+	/**
+	* Set every count in the stats to 0.
+	*
+	* The entries stay.
+	*/
+	resetStats() {
+		this.#stats.reset();
+	}
+};
+// ../node_modules/.pnpm/cspell-dictionary@10.7.0/node_modules/cspell-dictionary/dist/util/AutoCache.js
 const CACHE_SIZE = 100;
 var Cache01 = class {
 	maxSize;
@@ -1701,7 +2290,7 @@ function extractStats(ac) {
 		swaps
 	};
 }
-// ../node_modules/.pnpm/cspell-trie-lib@10.5.2_@cspell+cspell-types@10.5.2/node_modules/cspell-trie-lib/dist/index.js
+// ../node_modules/.pnpm/cspell-trie-lib@10.7.0_@cspell+cspell-types@10.7.0/node_modules/cspell-trie-lib/dist/index.js
 function* iteratorToIterable(iterator) {
 	try {
 		let n;
@@ -11063,7 +11652,7 @@ function mapDictionaryInformationToWeightMap(dictInfo) {
 	addAdjustment(map, ...defaultAdjustments, ...adjustments);
 	return map;
 }
-// ../node_modules/.pnpm/cspell-dictionary@10.5.2/node_modules/cspell-dictionary/dist/util/text.js
+// ../node_modules/.pnpm/cspell-dictionary@10.7.0/node_modules/cspell-dictionary/dist/util/text.js
 const regExAllUpper = /^(?:\p{Lu}\p{M}?)+$/u;
 const regExAccents = /\p{M}/gu;
 function isUpperCase(word) {
@@ -11083,7 +11672,7 @@ function removeAccents(text) {
 function removeUnboundAccents(text) {
 	return text.replaceAll(regExAccents, "");
 }
-// ../node_modules/.pnpm/cspell-dictionary@10.5.2/node_modules/cspell-dictionary/dist/SpellingDictionary/SpellingDictionaryMethods.js
+// ../node_modules/.pnpm/cspell-dictionary@10.7.0/node_modules/cspell-dictionary/dist/SpellingDictionary/SpellingDictionaryMethods.js
 /**
 * The alternate forms of a word to look up in a dictionary.
 * @param word - the word as written.
@@ -11146,7 +11735,7 @@ function canonicalSearchOptions(opt) {
 function createWeightMapFromDictionaryInformation(di) {
 	return di ? mapDictionaryInformationToWeightMap(di) : void 0;
 }
-// ../node_modules/.pnpm/cspell-dictionary@10.5.2/node_modules/cspell-dictionary/dist/SpellingDictionary/CachingDictionary.js
+// ../node_modules/.pnpm/cspell-dictionary@10.7.0/node_modules/cspell-dictionary/dist/SpellingDictionary/CachingDictionary.js
 let dictionaryCounter = 0;
 const DefaultAutoCacheSize = 1e3;
 let logRequests = false;
@@ -11238,35 +11827,11 @@ function dictionaryCacheEnableLogging(enabled = !logRequests) {
 function dictionaryCacheGetLog() {
 	return log$1;
 }
-// ../node_modules/.pnpm/cspell-dictionary@10.5.2/node_modules/cspell-dictionary/dist/util/AutoResolve.js
-function autoResolveWeak$1(map, key, resolve) {
-	const found = map.get(key);
-	if (found !== void 0 || map.has(key)) return found;
-	const value = resolve(key);
-	map.set(key, value);
-	return value;
-}
-var AutoResolveWeakCache$1 = class {
-	map = /* @__PURE__ */ new WeakMap();
-	get(k, resolve) {
-		return resolve ? autoResolveWeak$1(this.map, k, resolve) : this.map.get(k);
-	}
-	has(k) {
-		return this.map.has(k);
-	}
-	set(k, v) {
-		this.map.set(k, v);
-		return this;
-	}
-};
-function createAutoResolveWeakCache$1() {
-	return new AutoResolveWeakCache$1();
-}
-// ../node_modules/.pnpm/cspell-dictionary@10.5.2/node_modules/cspell-dictionary/dist/util/util.js
+// ../node_modules/.pnpm/cspell-dictionary@10.7.0/node_modules/cspell-dictionary/dist/util/util.js
 function isDefined$4(v) {
 	return v !== void 0;
 }
-// ../node_modules/.pnpm/fast-equals@6.4.1/node_modules/fast-equals/dist/es/index.mjs
+// ../node_modules/.pnpm/fast-equals@6.4.2/node_modules/fast-equals/dist/es/index.mjs
 const { getOwnPropertyDescriptor: getOwnPropertyDescriptor$1, getOwnPropertyNames, getOwnPropertySymbols } = Object;
 const { hasOwnProperty: hasOwnProperty$2, toString: toString$1 } = Object.prototype;
 /**
@@ -11382,15 +11947,25 @@ function isReactProperty(a, b, property) {
 	return (property === "_owner" || property === "__o" || property === "__v") && !!(a.$$typeof || b.$$typeof);
 }
 /**
-* Reorder a serialized query string so that params holding the same pairs compare as equal
-* regardless of the order they appear in.
+* Whether two serialized query strings hold the same pairs, regardless of the order they appear in.
 *
 * @note
-* The serializer percent-encodes `&` and `=` wherever they appear inside a name or a value, so
-* splitting on `&` recovers exactly the pairs and nothing else.
+* Every `&` separates pairs, so splitting on it recovers exactly the pairs and nothing else. This
+* holds for both inputs this receives: `URLSearchParams` serialization percent-encodes `&` inside
+* a name or a value, and in a URL's query as written the parser treats every `&` as a separator.
+* Empty pairs (from `a=1&` or `a=1&&b=2`) are kept, so they count like any other pair.
+*
+* Callers only reach this once they know the strings differ, so it does not check `===` first.
 */
-function sortSearchParams(serialized) {
-	return serialized.split("&").sort().join("&");
+function areSortedPairsEqual(serializedA, serializedB) {
+	const pairsA = serializedA.split("&");
+	const pairsB = serializedB.split("&");
+	const length = pairsA.length;
+	if (length !== pairsB.length) return false;
+	pairsA.sort();
+	pairsB.sort();
+	for (let index = 0; index < length; ++index) if (pairsA[index] !== pairsB[index]) return false;
+	return true;
 }
 /**
 * Above this many keys, out-of-position keys are checked with `propertyIsEnumerable` rather than by
@@ -11635,11 +12210,16 @@ function areRegExpsEqualStrict(a, b, state) {
 * Order is not significant, matching how the other unordered collections in the library are
 * compared. Repeated keys are, so this is a comparison of multisets rather than of sets:
 * `a=1&a=2` is equal to `a=2&a=1`, but not to `a=1&a=1`.
+*
+* This is the same rule `areUrlsEqual` applies to a URL's query, applied to the params'
+* serialization. `URLSearchParams` keeps only the decoded pairs, so differences in how a query was
+* written (`a=%41` vs `a=A`, `a` vs `a=`, a trailing `&`) are gone before they reach here. As a
+* result, URLs that are equal always have equal `searchParams`, but not the reverse.
 */
 function areUrlSearchParamsEqual(a, b) {
 	const serializedA = a.toString();
 	const serializedB = b.toString();
-	return serializedA === serializedB || sortSearchParams(serializedA) === sortSearchParams(serializedB);
+	return serializedA === serializedB || serializedA.length === serializedB.length && areSortedPairsEqual(serializedA, serializedB);
 }
 /**
 * Whether the search params passed are equal in value with strict property checking.
@@ -11713,8 +12293,20 @@ function areTypedArraysEqualStrict(a, b, state) {
 * Whether the URL instances are equal in value.
 */
 function areUrlsEqual(a, b) {
-	if (a.href === b.href) return true;
-	return a.protocol === b.protocol && a.username === b.username && a.password === b.password && a.host === b.host && a.pathname === b.pathname && a.hash === b.hash && areUrlSearchParamsEqual(a.searchParams, b.searchParams);
+	const hrefA = a.href;
+	const hrefB = b.href;
+	if (hrefA === hrefB) return true;
+	const length = hrefA.length;
+	if (length !== hrefB.length) return false;
+	const start = hrefA.indexOf("?");
+	if (start === -1 || start !== hrefB.indexOf("?") || hrefA.slice(0, start) !== hrefB.slice(0, start)) return false;
+	let end = hrefA.indexOf("#");
+	if (end === -1) {
+		if (hrefB.includes("#", start)) return false;
+		end = length;
+	} else if (end < start || hrefB.indexOf("#", start) !== end || hrefA.slice(end) !== hrefB.slice(end)) return false;
+	const queryA = hrefA.slice(start + 1, end);
+	return queryA.includes("&") && areSortedPairsEqual(queryA, hrefB.slice(start + 1, end));
 }
 /**
 * Whether the URL instances are equal in value with strict property checking.
@@ -11952,7 +12544,7 @@ function createCustomEqual(options = {}) {
 		strict
 	});
 }
-// ../node_modules/.pnpm/@cspell+cspell-performance-monitor@10.5.2/node_modules/@cspell/cspell-performance-monitor/dist/index.js
+// ../node_modules/.pnpm/@cspell+cspell-performance-monitor@10.7.0/node_modules/@cspell/cspell-performance-monitor/dist/index.js
 const symbolCSpell = Symbol.for("cspell");
 const globalThisCSpell = globalThis;
 function getGlobalCSpellSettings() {
@@ -12032,7 +12624,7 @@ function enablePerformanceMeasurements(enable = true) {
 function isEnabledPerformanceMeasurements() {
 	return !!getGlobalCSpellSettings().enablePerformanceMeasurements;
 }
-// ../node_modules/.pnpm/cspell-dictionary@10.5.2/node_modules/cspell-dictionary/dist/util/simpleCache.js
+// ../node_modules/.pnpm/cspell-dictionary@10.7.0/node_modules/cspell-dictionary/dist/util/simpleCache.js
 var SimpleWeakCache = class {
 	size;
 	L0 = /* @__PURE__ */ new WeakMap();
@@ -12148,9 +12740,9 @@ var SimpleCache$1 = class {
 		this.L0 = /* @__PURE__ */ new Map();
 	}
 };
-// ../node_modules/.pnpm/cspell-dictionary@10.5.2/node_modules/cspell-dictionary/dist/SpellingDictionary/SpellingDictionary.js
+// ../node_modules/.pnpm/cspell-dictionary@10.7.0/node_modules/cspell-dictionary/dist/SpellingDictionary/SpellingDictionary.js
 const defaultOptions$1 = Object.freeze({ weightMap: void 0 });
-// ../node_modules/.pnpm/cspell-dictionary@10.5.2/node_modules/cspell-dictionary/dist/util/clean.js
+// ../node_modules/.pnpm/cspell-dictionary@10.7.0/node_modules/cspell-dictionary/dist/util/clean.js
 /**
 * Delete all `undefined` fields from an object.
 * @param src - object to be cleaned
@@ -12160,7 +12752,7 @@ function clean$2(src) {
 	for (const key of Object.keys(r)) if (r[key] === void 0) delete r[key];
 	return r;
 }
-// ../node_modules/.pnpm/cspell-dictionary@10.5.2/node_modules/cspell-dictionary/dist/SpellingDictionary/SpellingDictionaryFromTrie.js
+// ../node_modules/.pnpm/cspell-dictionary@10.7.0/node_modules/cspell-dictionary/dist/SpellingDictionary/SpellingDictionaryFromTrie.js
 var SpellingDictionaryFromTrie = class {
 	name;
 	options;
@@ -12340,7 +12932,7 @@ function* outerWordForms(word) {
 	const nfd = word.normalize("NFD");
 	if (nfd !== word && nfd !== nfc) yield nfd;
 }
-// ../node_modules/.pnpm/cspell-dictionary@10.5.2/node_modules/cspell-dictionary/dist/SpellingDictionary/createSpellingDictionary.js
+// ../node_modules/.pnpm/cspell-dictionary@10.7.0/node_modules/cspell-dictionary/dist/SpellingDictionary/createSpellingDictionary.js
 const cachedDictionaries = new AutoWeakCache(_createSpellingDictionary, 64);
 const maxSetSize = 3;
 const cachedParamsByWordList = new SimpleCache$1(64);
@@ -12403,7 +12995,7 @@ function createFailedToLoadDictionary(name, sourceUrl, error, options) {
 		getErrors: () => [error]
 	};
 }
-// ../node_modules/.pnpm/cspell-dictionary@10.5.2/node_modules/cspell-dictionary/dist/util/textMappers.js
+// ../node_modules/.pnpm/cspell-dictionary@10.7.0/node_modules/cspell-dictionary/dist/util/textMappers.js
 function* mapperRemoveCaseAndAccents(words) {
 	for (const word of words) {
 		const lc = word.toLowerCase();
@@ -12412,7 +13004,7 @@ function* mapperRemoveCaseAndAccents(words) {
 		if (lc !== woAccents) yield woAccents;
 	}
 }
-// ../node_modules/.pnpm/cspell-dictionary@10.5.2/node_modules/cspell-dictionary/dist/SpellingDictionary/Typos/util.js
+// ../node_modules/.pnpm/cspell-dictionary@10.7.0/node_modules/cspell-dictionary/dist/SpellingDictionary/Typos/util.js
 function normalizeTyposDefValue(value) {
 	if (!value) return false;
 	if (typeof value === "string") return value;
@@ -12502,7 +13094,7 @@ function assert$1(condition, message = "Assert Failed") {
 	if (condition) return;
 	throw new Error(message);
 }
-// ../node_modules/.pnpm/cspell-dictionary@10.5.2/node_modules/cspell-dictionary/dist/SpellingDictionary/Typos/typosParser.js
+// ../node_modules/.pnpm/cspell-dictionary@10.7.0/node_modules/cspell-dictionary/dist/SpellingDictionary/Typos/typosParser.js
 function assertString(v) {
 	assert$1(typeof v === "string", "A string was expected.");
 	return true;
@@ -12626,7 +13218,7 @@ function splitEntry(line) {
 function isIterable(v) {
 	return Symbol.iterator in v;
 }
-// ../node_modules/.pnpm/cspell-dictionary@10.5.2/node_modules/cspell-dictionary/dist/SpellingDictionary/TyposDictionary.js
+// ../node_modules/.pnpm/cspell-dictionary@10.7.0/node_modules/cspell-dictionary/dist/SpellingDictionary/TyposDictionary.js
 var TyposDictionaryImpl = class {
 	name;
 	source;
@@ -12750,7 +13342,7 @@ var TyposDictionaryImpl = class {
 		return [];
 	}
 };
-const createCache$4 = createAutoResolveWeakCache$1();
+const createCache$3 = new AutoResolveWeakMap();
 /**
 * Create a dictionary where all words are to be forbidden.
 * @param entries - list of Typos Entries
@@ -12759,11 +13351,11 @@ const createCache$4 = createAutoResolveWeakCache$1();
 * @returns
 */
 function createTyposDictionary(entries, name, source) {
-	return createCache$4.get(entries, () => {
+	return createCache$3.getOrInsertComputed(entries, () => {
 		return new TyposDictionaryImpl(name, source, processEntriesToTyposDef(entries));
 	});
 }
-// ../node_modules/.pnpm/cspell-dictionary@10.5.2/node_modules/cspell-dictionary/dist/SpellingDictionary/FlagWordsDictionary.js
+// ../node_modules/.pnpm/cspell-dictionary@10.7.0/node_modules/cspell-dictionary/dist/SpellingDictionary/FlagWordsDictionary.js
 var FlagWordsDictionaryTrie = class extends SpellingDictionaryFromTrie {
 	name;
 	source;
@@ -12858,7 +13450,7 @@ var FlagWordsDictionary = class {
 		}
 	}
 };
-const createCache$3 = createAutoResolveWeakCache$1();
+const createCache$2 = new AutoResolveWeakMap();
 /**
 * Create a dictionary where all words are to be forbidden.
 * @param wordList - list of words
@@ -12868,7 +13460,7 @@ const createCache$3 = createAutoResolveWeakCache$1();
 * @returns SpellingDictionary
 */
 function createFlagWordsDictionary(wordList, name, source) {
-	return createCache$3.get(wordList, () => {
+	return createCache$2.getOrInsertComputed(wordList, () => {
 		const testSpecialCharacters = /[~*+]/;
 		const { t: specialWords, f: typoWords } = bisect(parseDictionaryLines(wordList, { stripCaseAndAccents: false }), (line) => testSpecialCharacters.test(line));
 		const trieDict = new FlagWordsDictionaryTrie(parseDictionary(specialWords, {
@@ -12900,7 +13492,7 @@ function bisect(values, predicate) {
 		f
 	};
 }
-// ../node_modules/.pnpm/cspell-dictionary@10.5.2/node_modules/cspell-dictionary/dist/SpellingDictionary/IgnoreWordsDictionary.js
+// ../node_modules/.pnpm/cspell-dictionary@10.7.0/node_modules/cspell-dictionary/dist/SpellingDictionary/IgnoreWordsDictionary.js
 const NormalizeForm = "NFC";
 var IgnoreWordsDictionary = class {
 	name;
@@ -12975,7 +13567,7 @@ var IgnoreWordsDictionary = class {
 		return [];
 	}
 };
-const createCache$2 = createAutoResolveWeakCache$1();
+const createCache$1 = new AutoResolveWeakMap();
 /**
 * Create a dictionary where all words are to be ignored.
 * Ignored words override forbidden words.
@@ -12985,7 +13577,7 @@ const createCache$2 = createAutoResolveWeakCache$1();
 * @returns
 */
 function createIgnoreWordsDictionary(wordList, name, source, options) {
-	return createCache$2.get(wordList, () => {
+	return createCache$1.getOrInsertComputed(wordList, () => {
 		const testSpecialCharacters = /[*+]/;
 		const words = [...parseDictionaryLines(wordList, { stripCaseAndAccents: options?.supportNonStrictSearches ?? true })].map((w) => w.normalize(NormalizeForm));
 		if (words.some((word) => testSpecialCharacters.test(word))) return createSpellingDictionary(words, name, source, {
@@ -12997,21 +13589,20 @@ function createIgnoreWordsDictionary(wordList, name, source, options) {
 		return new IgnoreWordsDictionary(name, source, words);
 	});
 }
-// ../node_modules/.pnpm/cspell-dictionary@10.5.2/node_modules/cspell-dictionary/dist/SpellingDictionary/SpellingDictionaryCollection.js
+// ../node_modules/.pnpm/cspell-dictionary@10.7.0/node_modules/cspell-dictionary/dist/SpellingDictionary/SpellingDictionaryCollection.js
 var SpellingDictionaryCollectionImpl = class {
-	dictionaries;
 	name;
 	options = { weightMap: void 0 };
 	mapWord = void 0;
 	type = "SpellingDictionaryCollection";
+	dictionaries;
 	source;
 	isDictionaryCaseSensitive;
 	containsNoSuggestWords;
 	constructor(dictionaries, name, source) {
-		this.dictionaries = dictionaries;
 		this.name = name;
-		this.dictionaries = this.dictionaries.sort((a, b) => b.size - a.size);
-		this.source = source || dictionaries.map((d) => d.name).join(", ");
+		this.dictionaries = [...dictionaries].sort((a, b) => b.size - a.size);
+		this.source = source || this.dictionaries.map((d) => d.name).join(", ");
 		this.isDictionaryCaseSensitive = this.dictionaries.reduce((a, b) => a || b.isDictionaryCaseSensitive, false);
 		this.containsNoSuggestWords = this.dictionaries.reduce((a, b) => a || b.containsNoSuggestWords, false);
 	}
@@ -13101,7 +13692,7 @@ function isNoSuggestWordInAnyDictionary(dicts, word, options) {
 function isWordForbiddenInAnyDictionary(dicts, word, ignoreCase) {
 	return dicts.find((dict) => dict.isForbidden(word, ignoreCase));
 }
-// ../node_modules/.pnpm/cspell-dictionary@10.5.2/node_modules/cspell-dictionary/dist/SpellingDictionary/SuggestDictionary.js
+// ../node_modules/.pnpm/cspell-dictionary@10.7.0/node_modules/cspell-dictionary/dist/SpellingDictionary/SuggestDictionary.js
 var SuggestDictionaryImpl = class {
 	name;
 	source;
@@ -13186,7 +13777,7 @@ var SuggestDictionaryImpl = class {
 		return [];
 	}
 };
-const createCache$1 = createAutoResolveWeakCache$1();
+const createCache = new AutoResolveWeakMap();
 /**
 * Create a dictionary where all words are to be forbidden.
 * @param entries - list of Typos Entries
@@ -13195,7 +13786,7 @@ const createCache$1 = createAutoResolveWeakCache$1();
 * @returns
 */
 function createSuggestDictionary(entries, name, source) {
-	return createCache$1.get(entries, () => {
+	return createCache.getOrInsertComputed(entries, () => {
 		return new SuggestDictionaryImpl(name, source, processEntriesToTyposDef(entries));
 	});
 }
@@ -13209,10 +13800,10 @@ function createSuggestDictionary(entries, name, source) {
 function createSuggestDictionaryFromTrieFile(data, name, source) {
 	return createSuggestDictionary([...decodeTrie(data).words()], name, source);
 }
-// ../node_modules/.pnpm/cspell-dictionary@10.5.2/node_modules/cspell-dictionary/dist/SpellingDictionary/createInlineSpellingDictionary.js
-const cache$3 = createAutoResolveWeakCache$1();
+// ../node_modules/.pnpm/cspell-dictionary@10.7.0/node_modules/cspell-dictionary/dist/SpellingDictionary/createInlineSpellingDictionary.js
+const cache$3 = new AutoResolveWeakMap();
 function createInlineSpellingDictionary(inlineDict, source) {
-	return cache$3.get(inlineDict, () => {
+	return cache$3.getOrInsertComputed(inlineDict, () => {
 		const { words, flagWords, ignoreWords, suggestWords, name, supportNonStrictSearches } = inlineDict;
 		const options = { supportNonStrictSearches };
 		return createCollection([
@@ -13223,7 +13814,7 @@ function createInlineSpellingDictionary(inlineDict, source) {
 		].filter(isDefined$4), name, source);
 	});
 }
-// ../node_modules/.pnpm/@cspell+url@10.5.2/node_modules/@cspell/url/dist/index.js
+// ../node_modules/.pnpm/@cspell+url@10.7.0/node_modules/@cspell/url/dist/index.js
 const isURLRegEx = /^(\w[\w-]{1,63}:\/|data:|stdin:)/i;
 /**
 * Try to make a URL.
@@ -15539,7 +16130,7 @@ var require_picomatch$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	*/
 	module.exports = picomatch;
 }));
-// ../node_modules/.pnpm/cspell-glob@10.5.2/node_modules/cspell-glob/dist/index.js
+// ../node_modules/.pnpm/cspell-glob@10.7.0/node_modules/cspell-glob/dist/index.js
 var import_picomatch = /* @__PURE__ */ __toESM((/* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const pico = require_picomatch$1();
 	const utils = require_utils();
@@ -16137,7 +16728,7 @@ function buildMatcherFn(_id, patterns, options) {
 	};
 	return fn;
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/globs/getGlobMatcher.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/globs/getGlobMatcher.js
 const excludeCache = createMatcherCache(void 0);
 const filesOnlyCache = createMatcherCache({ extendNested: false });
 onClearCache(() => {
@@ -16184,7 +16775,7 @@ function createMatcherCache(options) {
 		clear
 	};
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/globs/checkFilenameMatchesGlob.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/globs/checkFilenameMatchesGlob.js
 /**
 * @param filename - filename
 * @param globs - globs
@@ -16202,173 +16793,7 @@ function checkFilenameMatchesExcludeGlob(filename, globs) {
 function checkFilenameMatchesExcludeGlobFilesOnly(filename, globs) {
 	return getGlobMatcherForExcludingFilesOnly(globs).match(filename);
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/util/AutoResolve.js
-function autoResolve$1(map, key, resolve) {
-	const found = map.get(key);
-	if (found !== void 0 || map.has(key)) return found;
-	const value = resolve(key);
-	map.set(key, value);
-	return value;
-}
-var CacheStatsTracker = class {
-	hits = 0;
-	misses = 0;
-	resolved = 0;
-	deletes = 0;
-	sets = 0;
-	clears = 0;
-	disposals = 0;
-	stats() {
-		return {
-			hits: this.hits,
-			misses: this.misses,
-			resolved: this.resolved,
-			deletes: this.deletes,
-			sets: this.sets,
-			clears: this.clears,
-			disposals: this.disposals
-		};
-	}
-	clear() {
-		this.hits = 0;
-		this.misses = 0;
-		this.resolved = 0;
-		this.deletes = 0;
-		this.sets = 0;
-		++this.clears;
-	}
-};
-var AutoResolveCache = class {
-	map = /* @__PURE__ */ new Map();
-	get(k, resolve) {
-		return resolve ? autoResolve$1(this.map, k, resolve) : this.map.get(k);
-	}
-	has(k) {
-		return this.map.has(k);
-	}
-	set(k, v) {
-		this.map.set(k, v);
-		return this;
-	}
-	delete(k) {
-		return this.map.delete(k);
-	}
-	clear() {
-		this.map.clear();
-	}
-	dispose() {
-		this.clear();
-	}
-};
-function createAutoResolveCache() {
-	return new AutoResolveCache();
-}
-function autoResolveWeak(map, key, resolve) {
-	const found = map.get(key);
-	if (found !== void 0 || map.has(key)) return found;
-	const value = resolve(key);
-	map.set(key, value);
-	return value;
-}
-var AutoResolveWeakCache = class {
-	_map = /* @__PURE__ */ new WeakMap();
-	_stats = new CacheStatsTracker();
-	get(k, resolve) {
-		const map = this._map;
-		const found = map.get(k);
-		if (found !== void 0 || map.has(k)) {
-			++this._stats.hits;
-			return found;
-		}
-		++this._stats.misses;
-		if (!resolve) return;
-		++this._stats.resolved;
-		const value = resolve(k);
-		map.set(k, value);
-		return value;
-	}
-	get map() {
-		return this._map;
-	}
-	has(k) {
-		return this._map.has(k);
-	}
-	set(k, v) {
-		++this._stats.sets;
-		this._map.set(k, v);
-		return this;
-	}
-	clear() {
-		this._stats.clear();
-		this._map = /* @__PURE__ */ new WeakMap();
-	}
-	delete(k) {
-		++this._stats.deletes;
-		return this._map.delete(k);
-	}
-	dispose() {
-		++this._stats.disposals;
-		this.clear();
-	}
-	stats() {
-		return this._stats.stats();
-	}
-};
-function createAutoResolveWeakCache() {
-	return new AutoResolveWeakCache();
-}
-var AutoResolveWeakWeakCache = class {
-	_map = /* @__PURE__ */ new WeakMap();
-	_stats = new CacheStatsTracker();
-	get(k, resolve) {
-		const map = this._map;
-		const found = map.get(k);
-		const foundValue = found?.deref();
-		if (found !== void 0 && foundValue) {
-			++this._stats.hits;
-			return foundValue;
-		}
-		++this._stats.misses;
-		if (!resolve) {
-			if (found) map.delete(k);
-			return;
-		}
-		++this._stats.resolved;
-		const value = resolve(k);
-		map.set(k, new WeakRef(value));
-		return value;
-	}
-	get map() {
-		return this._map;
-	}
-	has(k) {
-		return !!this._map.get(k)?.deref();
-	}
-	set(k, v) {
-		++this._stats.sets;
-		this._map.set(k, new WeakRef(v));
-		return this;
-	}
-	clear() {
-		this._stats.clear();
-		this._map = /* @__PURE__ */ new WeakMap();
-	}
-	delete(k) {
-		++this._stats.deletes;
-		return this._map.delete(k);
-	}
-	dispose() {
-		++this._stats.disposals;
-		this.clear();
-	}
-	stats() {
-		return this._stats.stats();
-	}
-};
-function createAutoResolveWeakWeakCache() {
-	return new AutoResolveWeakWeakCache();
-}
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/pkg-info.mjs
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/pkg-info.mjs
 /**
 * This is the url of the current file, but it might be undefined if the environment does not support it.
 */
@@ -16381,7 +16806,7 @@ function calcSrcDirectory() {
 	}
 }
 const srcDirectory = calcSrcDirectory();
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/util/url.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/util/url.js
 /**
 * This is a URL that can be used for searching for modules.
 * @returns URL for the source directory
@@ -16402,7 +16827,7 @@ const regExpWindowsPathDriveLetter = /^([a-zA-Z]):[\\]/;
 function windowsDriveLetterToUpper(absoluteFilePath) {
 	return absoluteFilePath.replace(regExpWindowsPathDriveLetter, (s) => s.toUpperCase());
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/util/util.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/util/util.js
 const uniqueFn$1 = uniqueFilterFnGenerator$1;
 function uniqueFilterFnGenerator$1(extractFn) {
 	const values = /* @__PURE__ */ new Set();
@@ -16439,10 +16864,10 @@ function doSetsIntersect(a, b) {
 	}
 	return a.size <= b.size ? compare(a, b) : compare(b, a);
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Settings/constants.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Settings/constants.js
 const ENV_CSPELL_GLOB_ROOT = "CSPELL_GLOB_ROOT";
 const defaultConfigFileModuleRef = "@cspell/cspell-bundled-dicts/cspell-default.json";
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Settings/internal/CSpellSettingsInternalDef.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Settings/internal/CSpellSettingsInternalDef.js
 const SymbolCSpellSettingsInternal = Symbol("CSpellSettingsInternal");
 function cleanCSpellSettingsInternal(parts) {
 	return parts ? Object.assign(clean$1(parts), { [SymbolCSpellSettingsInternal]: true }) : { [SymbolCSpellSettingsInternal]: true };
@@ -16453,7 +16878,7 @@ function createCSpellSettingsInternal(parts) {
 function isCSpellSettingsInternal(cs) {
 	return !!cs[SymbolCSpellSettingsInternal];
 }
-// ../node_modules/.pnpm/@cspell+cspell-resolver@10.5.2/node_modules/@cspell/cspell-resolver/dist/requireResolve.js
+// ../node_modules/.pnpm/@cspell+cspell-resolver@10.7.0/node_modules/@cspell/cspell-resolver/dist/requireResolve.js
 var require_requireResolve = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.requireResolve = requireResolve;
@@ -16724,7 +17149,7 @@ globalDirectory.pnpm = {};
 globalDirectory.pnpm.prefix = pnpmDataDir;
 globalDirectory.pnpm.packages = Path.join(resolvedPnpmGlobalDir, "5/node_modules");
 globalDirectory.pnpm.binaries = resolvedPnpmGlobalBinDir;
-// ../node_modules/.pnpm/@cspell+cspell-resolver@10.5.2/node_modules/@cspell/cspell-resolver/dist/resolveGlobal.mjs
+// ../node_modules/.pnpm/@cspell+cspell-resolver@10.7.0/node_modules/@cspell/cspell-resolver/dist/resolveGlobal.mjs
 var import_requireResolve = require_requireResolve();
 function resolveGlobal(modulesName) {
 	const paths = [globalDirectory.npm.packages, globalDirectory.yarn.packages];
@@ -17979,7 +18404,7 @@ function resolve(specifier, parent) {
 		throw error;
 	}
 }
-// ../node_modules/.pnpm/@cspell+dynamic-import@10.5.2/node_modules/@cspell/dynamic-import/dist/esm/dynamicImport.mjs
+// ../node_modules/.pnpm/@cspell+dynamic-import@10.7.0/node_modules/@cspell/dynamic-import/dist/esm/dynamicImport.mjs
 const isWindowsPath = /^[a-z]:\\/i;
 /**
 * Dynamically import a module using `import`.
@@ -18065,7 +18490,7 @@ var require_resolve_from = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = (fromDirectory, moduleId) => resolveFrom(fromDirectory, moduleId);
 	module.exports.silent = (fromDirectory, moduleId) => resolveFrom(fromDirectory, moduleId, true);
 }));
-// ../node_modules/.pnpm/@cspell+cspell-service-bus@10.5.2/node_modules/@cspell/cspell-service-bus/dist/esm/errors.js
+// ../node_modules/.pnpm/@cspell+cspell-service-bus@10.7.0/node_modules/@cspell/cspell-service-bus/dist/esm/errors.js
 var ErrorUnhandledRequest = class extends Error {
 	request;
 	constructor(request) {
@@ -18093,7 +18518,7 @@ var UnhandledHandlerError = class extends Error {
 		this.cause = cause;
 	}
 };
-// ../node_modules/.pnpm/@cspell+cspell-service-bus@10.5.2/node_modules/@cspell/cspell-service-bus/dist/esm/request.js
+// ../node_modules/.pnpm/@cspell+cspell-service-bus@10.7.0/node_modules/@cspell/cspell-service-bus/dist/esm/request.js
 var BaseServiceRequest = class {
 	type;
 	params;
@@ -18117,7 +18542,7 @@ function createResponseFail(_request, error) {
 function isServiceResponseSuccess(res) {
 	return "value" in res && res.error === void 0;
 }
-// ../node_modules/.pnpm/@cspell+cspell-service-bus@10.5.2/node_modules/@cspell/cspell-service-bus/dist/esm/bus.js
+// ../node_modules/.pnpm/@cspell+cspell-service-bus@10.7.0/node_modules/@cspell/cspell-service-bus/dist/esm/bus.js
 const MAX_DEPTH = 10;
 var ServiceBus = class {
 	handlers = [];
@@ -18169,7 +18594,7 @@ var ServiceBus = class {
 		}, defaultHandler);
 	}
 };
-// ../node_modules/.pnpm/@cspell+cspell-service-bus@10.5.2/node_modules/@cspell/cspell-service-bus/dist/esm/createRequestHandler.js
+// ../node_modules/.pnpm/@cspell+cspell-service-bus@10.7.0/node_modules/@cspell/cspell-service-bus/dist/esm/createRequestHandler.js
 function createRequestHandler(requestDef, fn, name, description) {
 	return createIsRequestHandler(requestDef.is, fn, name ?? requestDef.type, description);
 }
@@ -18183,7 +18608,7 @@ function createIsRequestHandler(isA, fn, name, description) {
 		description
 	};
 }
-// ../node_modules/.pnpm/@cspell+cspell-service-bus@10.5.2/node_modules/@cspell/cspell-service-bus/dist/esm/requestFactory.js
+// ../node_modules/.pnpm/@cspell+cspell-service-bus@10.7.0/node_modules/@cspell/cspell-service-bus/dist/esm/requestFactory.js
 function requestFactory(requestType) {
 	class RequestClass extends ServiceRequestCls {
 		static type = requestType;
@@ -18203,7 +18628,7 @@ function requestFactory(requestType) {
 	}
 	return RequestClass;
 }
-// ../node_modules/.pnpm/cspell-io@10.5.2/node_modules/cspell-io/dist/index.js
+// ../node_modules/.pnpm/cspell-io@10.7.0/node_modules/cspell-io/dist/index.js
 var CFileReference = class CFileReference {
 	url;
 	encoding;
@@ -19511,7 +19936,7 @@ function getDefaultVirtualFs() {
 	if (!defaultVirtualFs) defaultVirtualFs = createVirtualFS();
 	return defaultVirtualFs;
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/fileSystem.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/fileSystem.js
 function getVirtualFS() {
 	return getDefaultVirtualFs();
 }
@@ -19521,7 +19946,7 @@ function getFileSystem() {
 async function readTextFile(url, encoding = "utf8") {
 	return (await getFileSystem().readFile(url, encoding)).getText();
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/util/templates.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/util/templates.js
 function replaceTemplate(template, replacements) {
 	const templateStart = "${";
 	const tLen = 2;
@@ -19549,7 +19974,7 @@ function envToTemplateVars(env) {
 	for (const [key, value] of Object.entries(env)) vars[`env:${key}`] = value || "";
 	return vars;
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/util/resolveFile.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/util/resolveFile.js
 var import_resolve_from = /* @__PURE__ */ __toESM(require_resolve_from(), 1);
 const regExpStartsWidthNodeModules = /^node_modules[/\\]/;
 var FileResolver = class {
@@ -19862,7 +20287,7 @@ function createFileResolver(fs, templateVariables = envToTemplateVars(process.en
 async function resolveFile(filename, relativeTo, fs = getFileSystem()) {
 	return createFileResolver(fs).resolveFile(filename, relativeTo);
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Settings/DictionaryReferenceCollection.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Settings/DictionaryReferenceCollection.js
 /**
 * Create a collection of dictionary references to be able to easily determine if a dictionary is enabled or blocked.
 * @param dictionaries - list of dictionary references
@@ -19913,7 +20338,7 @@ function mapReference(ref) {
 		weight
 	};
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Settings/internal/InternalDictionaryDef.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Settings/internal/InternalDictionaryDef.js
 function isDictionaryDefinitionInlineInternal(def) {
 	if (def.path) return false;
 	const defInline = def;
@@ -19922,7 +20347,7 @@ function isDictionaryDefinitionInlineInternal(def) {
 function isDictionaryFileDefinitionInternal(def) {
 	return !!(def.path || def.file);
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Settings/internal/DictionarySettings.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Settings/internal/DictionarySettings.js
 /**
 * Combines the list of desired dictionaries with the list of dictionary
 * definitions. Order does not matter, but the number of leading `!` does.
@@ -19940,7 +20365,7 @@ function filterDictDefsToLoad(dictRefCol, defs) {
 	return [...new Map(allActiveDefs.map((d) => [d.name, d])).values()];
 }
 function fixPath(def) {
-	if (def instanceof _DictionaryDefinitionInternalWithSource) return def;
+	if (!def.file) return def;
 	const newPath = fixDicPath(def.path, def.file);
 	const newBTriePath = def.btrie ? fixDicPath(def.btrie, def.file) : void 0;
 	return {
@@ -19957,9 +20382,9 @@ function fixDicPath(defPath, defFile) {
 function mapDictDefsToInternal(defs, pathToSettingsFile) {
 	return defs?.map((def) => mapDictDefToInternal(def, pathToSettingsFile));
 }
-const internalDefs = createAutoResolveWeakWeakCache();
+const internalDefs = new WeakWeakMap();
 function mapDictDefToInternal(def, pathToSettingsFile) {
-	return internalDefs.get(def, (def) => _mapDictDefToInternal(def, pathToSettingsFile));
+	return internalDefs.getOrInsertComputed(def, (def) => _mapDictDefToInternal(def, pathToSettingsFile));
 }
 function _mapDictDefToInternal(def, pathToSettingsFile) {
 	if (isDictionaryDefinitionWithSource(def)) return def;
@@ -19973,16 +20398,26 @@ function _mapDictDefToInternal(def, pathToSettingsFile) {
 function determineName(filename, options) {
 	return options.name || path.basename(filename);
 }
+const noSuggestDefs = /* @__PURE__ */ new WeakMap();
+/**
+* Set `noSuggest` on a copy of the definition. The copy is reused until `noSuggest` changes.
+*/
+function withNoSuggest(def, noSuggest) {
+	const found = noSuggestDefs.get(def);
+	if (found?.noSuggest === noSuggest) return found;
+	const copy = {
+		...def,
+		noSuggest
+	};
+	noSuggestDefs.set(def, copy);
+	return copy;
+}
 function calcDictionaryDefsToLoad(settings) {
 	const { dictionaries = [], dictionaryDefinitions = [], noSuggestDictionaries = [] } = settings;
 	const colNoSug = createDictionaryReferenceCollection(noSuggestDictionaries);
 	return filterDictDefsToLoad(createDictionaryReferenceCollection([...dictionaries, ...colNoSug.enabled()]), dictionaryDefinitions.map((def) => {
 		const enabled = colNoSug.isEnabled(def.name);
-		if (enabled === void 0) return def;
-		return {
-			...def,
-			noSuggest: enabled
-		};
+		return enabled === void 0 ? def : withNoSuggest(def, enabled);
 	}));
 }
 function isDictionaryDefinitionWithSource(d) {
@@ -20057,7 +20492,7 @@ var _DictionaryDefinitionInternalWithSource = class {
 		return this.#def;
 	}
 };
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Settings/mergeCache.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Settings/mergeCache.js
 var CalcLeftRightResultWeakCache = class {
 	map = new AutoResolveWeakCache();
 	_toDispose;
@@ -20067,13 +20502,13 @@ var CalcLeftRightResultWeakCache = class {
 		});
 	}
 	get(left, right, calc) {
-		return this.map.get(left, () => new AutoResolveWeakCache()).get(right, () => calc(left, right));
+		return this.map.getOrInsertComputed(left, () => new AutoResolveWeakMap()).getOrInsertComputed(right, () => calc(left, right));
 	}
 	clear() {
 		this.map.clear();
 	}
 	dispose() {
-		this.map.dispose();
+		this.map.clear();
 		this._toDispose?.dispose();
 		this._toDispose = void 0;
 	}
@@ -20081,7 +20516,7 @@ var CalcLeftRightResultWeakCache = class {
 		return this.map.stats();
 	}
 };
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Settings/mergeList.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Settings/mergeList.js
 const cacheMergeListUnique = new CalcLeftRightResultWeakCache();
 const cacheMergeLists = new CalcLeftRightResultWeakCache();
 function mergeListUnique(left, right) {
@@ -20112,7 +20547,7 @@ function stats() {
 		cacheMergeLists: cacheMergeLists.stats()
 	};
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/util/textRegex.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/util/textRegex.js
 const regExSplitWords = /(\p{Ll}\p{M}?)(\p{Lu})/gu;
 const regExSplitWords2 = /(\p{Lu}\p{M}?)((\p{Lu}\p{M}?)\p{Ll})/gu;
 const regExpCamelCaseWordBreaksWithEnglishSuffix = /(?<=\p{Ll}\p{M}?)(?=\p{Lu})|(?<=\p{Lu}\p{M}?)(?=\p{Lu}\p{M}?\p{Ll})(?!\p{Lu}\p{M}?(?:s|ing|ies|es|ings|ed|ning)(?!\p{Ll}))|\u00AD/gu;
@@ -20223,7 +20658,7 @@ function removeVerboseFromRegExp(pattern) {
 	while (result.idx < pattern.length) for (const r of reducers) if (r(result)) break;
 	return result.result;
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Settings/patterns.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Settings/patterns.js
 const emptyRegExpList = [];
 const emptyPatternDefinitions = [];
 const cache = new CalcLeftRightResultWeakCache();
@@ -20251,7 +20686,7 @@ function _resolvePatterns(regExpList, patternDefinitions) {
 function toRegExp(pattern) {
 	return pattern instanceof RegExp ? new RegExp(pattern) : stringToRegExpOrUndefined(pattern, "gim", "g");
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Settings/resolveCwd.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Settings/resolveCwd.js
 var CwdUrlResolver = class {
 	#lastPath;
 	#lastUrl;
@@ -20276,13 +20711,13 @@ var CwdUrlResolver = class {
 		this.#cwdUrl = toFileDirURL(this.#cwd);
 	}
 };
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Settings/CSpellSettingsServer.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Settings/CSpellSettingsServer.js
 const emptyWords$1 = [];
 Object.freeze(emptyWords$1);
-const cachedMerges = new AutoResolveWeakCache();
-const mergeCache = new AutoResolveWeakCache();
-const cacheInternalSettings = new AutoResolveWeakCache();
-const parserCache = new AutoResolveWeakCache();
+const cachedMerges = new AutoResolveWeakMap();
+const mergeCache = new AutoResolveWeakMap();
+const cacheInternalSettings = new AutoResolveWeakMap();
+const parserCache = new AutoResolveWeakMap();
 const emptyParserMap = /* @__PURE__ */ new Map();
 const cwdResolver = new CwdUrlResolver();
 let envCSpellGlobRoot = process.env[ENV_CSPELL_GLOB_ROOT];
@@ -20296,7 +20731,7 @@ onClearCache(() => {
 	envCSpellGlobRoot = process.env[ENV_CSPELL_GLOB_ROOT];
 });
 function _mergeWordsCached(left, right) {
-	return autoResolveWeak(autoResolveWeak(cachedMerges, left, () => /* @__PURE__ */ new WeakMap()), right, () => [...left, ...right]);
+	return autoResolve(autoResolve(cachedMerges, left, () => /* @__PURE__ */ new WeakMap()), right, () => [...left, ...right]);
 }
 function mergeWordsCached(left, right) {
 	if (!Array.isArray(left) || !left.length) return Array.isArray(right) ? right.length ? right : emptyWords$1 : void 0;
@@ -20323,7 +20758,7 @@ function isEmpty(obj) {
 	return !obj || Object.keys(obj).length === 0;
 }
 function merge$2(left, right) {
-	return autoResolveWeak(mergeCache.get(left, () => /* @__PURE__ */ new WeakMap()), right, () => _merge(left, right));
+	return autoResolve(mergeCache.getOrInsertComputed(left, () => /* @__PURE__ */ new WeakMap()), right, () => _merge(left, right));
 }
 function _merge(left, right) {
 	const _left = toInternalSettings(left);
@@ -20360,6 +20795,10 @@ function _merge(left, right) {
 		enabledFileTypes: mergeObjects(_left.enabledFileTypes, _right.enabledFileTypes),
 		ignoreRegExpList: mergeListUnique(_left.ignoreRegExpList, _right.ignoreRegExpList),
 		patterns: mergeListUnique(_left.patterns, _right.patterns),
+		substitutionDefinitions: mergeListUnique(_left.substitutionDefinitions, _right.substitutionDefinitions),
+		substitutions: mergeList$1(_left.substitutions, _right.substitutions),
+		softWordBreakDefinitions: mergeObjects(_left.softWordBreakDefinitions, _right.softWordBreakDefinitions),
+		softWordBreaks: mergeObjects(_left.softWordBreaks, _right.softWordBreaks),
 		dictionaryDefinitions: mergeListUnique(_left.dictionaryDefinitions, _right.dictionaryDefinitions),
 		dictionaries: mergeListUnique(_left.dictionaries, _right.dictionaries),
 		noSuggestDictionaries: mergeListUnique(_left.noSuggestDictionaries, _right.noSuggestDictionaries),
@@ -20434,7 +20873,7 @@ function _finalizeSettings(settings) {
 function toInternalSettings(settings) {
 	if (settings === void 0) return void 0;
 	if (isCSpellSettingsInternal(settings)) return settings;
-	return cacheInternalSettings.get(settings, _toInternalSettings);
+	return cacheInternalSettings.getOrInsertComputed(settings, _toInternalSettings);
 }
 function _toInternalSettings(settings) {
 	const { dictionaryDefinitions: defs, ...rest } = settings;
@@ -20517,16 +20956,16 @@ function mapPlugins(plugins) {
 }
 function extractParsers(plugins) {
 	if (!plugins || !plugins.length) return emptyParserMap;
-	return parserCache.get(plugins, mapPlugins);
+	return parserCache.getOrInsertComputed(plugins, mapPlugins);
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Settings/calcOverrideSettings.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Settings/calcOverrideSettings.js
 function calcOverrideSettings(settings, filename) {
 	const _settings = toInternalSettings(settings);
 	const overrides = _settings.overrides || [];
 	const matchesGlob = _settings.features?.overrideGlobsMatchFilesOnly === true ? checkFilenameMatchesExcludeGlobFilesOnly : checkFilenameMatchesExcludeGlob;
 	return overrides.filter((override) => matchesGlob(filename, override.filename)).reduce((settings, override) => mergeSettings(settings, override), _settings);
 }
-// ../node_modules/.pnpm/cspell-config-lib@10.5.2/node_modules/cspell-config-lib/dist/CSpellConfigFile.js
+// ../node_modules/.pnpm/cspell-config-lib@10.7.0/node_modules/cspell-config-lib/dist/CSpellConfigFile.js
 var CSpellConfigFile = class {
 	url;
 	constructor(url) {
@@ -20592,7 +21031,7 @@ function addUniqueWordsToListAndSort(list, toAdd) {
 function satisfiesCSpellConfigFile(obj) {
 	return obj instanceof CSpellConfigFile || !!obj && typeof obj === "object" && "url" in obj && obj.url instanceof URL && "settings" in obj && !!obj.settings && typeof obj.settings === "object";
 }
-// ../node_modules/.pnpm/cspell-config-lib@10.5.2/node_modules/cspell-config-lib/dist/CSpellConfigFile/CSpellConfigFileInMemory.js
+// ../node_modules/.pnpm/cspell-config-lib@10.7.0/node_modules/cspell-config-lib/dist/CSpellConfigFile/CSpellConfigFileInMemory.js
 var CSpellConfigFileInMemory = class CSpellConfigFileInMemory extends ImplCSpellConfigFile {
 	url;
 	settings;
@@ -20612,7 +21051,7 @@ var CSpellConfigFileInMemory = class CSpellConfigFileInMemory extends ImplCSpell
 		return new CSpellConfigFileInMemory(url, settings);
 	}
 };
-// ../node_modules/.pnpm/cspell-config-lib@10.5.2/node_modules/cspell-config-lib/dist/CSpellConfigFile/CSpellConfigFileJavaScript.js
+// ../node_modules/.pnpm/cspell-config-lib@10.7.0/node_modules/cspell-config-lib/dist/CSpellConfigFile/CSpellConfigFileJavaScript.js
 var CSpellConfigFileJavaScript = class extends ImplCSpellConfigFile {
 	url;
 	settings;
@@ -27611,7 +28050,7 @@ var require_src = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		removeBlankLines
 	};
 }));
-// ../node_modules/.pnpm/cspell-config-lib@10.5.2/node_modules/cspell-config-lib/dist/serializers/util.js
+// ../node_modules/.pnpm/cspell-config-lib@10.7.0/node_modules/cspell-config-lib/dist/serializers/util.js
 function detectIndent(content) {
 	const m = content.match(/^[ \t]+/m);
 	return m && m[0] || "  ";
@@ -27619,7 +28058,7 @@ function detectIndent(content) {
 function detectIndentAsNum(content) {
 	return detectIndent(content).replaceAll("	", "    ").replaceAll(/[^ ]/g, "").length;
 }
-// ../node_modules/.pnpm/cspell-config-lib@10.5.2/node_modules/cspell-config-lib/dist/CSpellConfigFile/Errors.js
+// ../node_modules/.pnpm/cspell-config-lib@10.7.0/node_modules/cspell-config-lib/dist/CSpellConfigFile/Errors.js
 var ParseError = class extends Error {
 	url;
 	constructor(url, message, options) {
@@ -27627,7 +28066,7 @@ var ParseError = class extends Error {
 		this.url = url;
 	}
 };
-// ../node_modules/.pnpm/cspell-config-lib@10.5.2/node_modules/cspell-config-lib/dist/CSpellConfigFile/CSpellConfigFileJson.js
+// ../node_modules/.pnpm/cspell-config-lib@10.7.0/node_modules/cspell-config-lib/dist/CSpellConfigFile/CSpellConfigFileJson.js
 var import_src = require_src();
 var CSpellConfigFileJson = class CSpellConfigFileJson extends ImplCSpellConfigFile {
 	url;
@@ -27692,7 +28131,7 @@ function parseCSpellConfigFileJson(file) {
 function isCSpellSettings$1(cfg) {
 	return !(!cfg || typeof cfg !== "object" || Array.isArray(cfg));
 }
-// ../node_modules/.pnpm/cspell-config-lib@10.5.2/node_modules/cspell-config-lib/dist/CSpellConfigFile/CSpellConfigFilePackageJson.js
+// ../node_modules/.pnpm/cspell-config-lib@10.7.0/node_modules/cspell-config-lib/dist/CSpellConfigFile/CSpellConfigFilePackageJson.js
 var CSpellConfigFilePackageJson = class extends ImplCSpellConfigFile {
 	url;
 	settings;
@@ -28682,7 +29121,7 @@ function stringify$2(obj, { maxDepth = 1e3, numbersAsFloat = false, strictTempor
 * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 */
-// ../node_modules/.pnpm/cspell-config-lib@10.5.2/node_modules/cspell-config-lib/dist/CSpellConfigFile/CSpellConfigFileToml.js
+// ../node_modules/.pnpm/cspell-config-lib@10.7.0/node_modules/cspell-config-lib/dist/CSpellConfigFile/CSpellConfigFileToml.js
 var CSpellConfigFileToml = class CSpellConfigFileToml extends ImplCSpellConfigFile {
 	url;
 	constructor(url, settings) {
@@ -28722,7 +29161,7 @@ function parseCSpellConfigFileToml(file) {
 function isCSpellSettings(cfg) {
 	return !(!cfg || typeof cfg !== "object" || Array.isArray(cfg));
 }
-// ../node_modules/.pnpm/cspell-config-lib@10.5.2/node_modules/cspell-config-lib/dist/CSpellConfigFile/CSpellConfigFileWithErrors.js
+// ../node_modules/.pnpm/cspell-config-lib@10.7.0/node_modules/cspell-config-lib/dist/CSpellConfigFile/CSpellConfigFileWithErrors.js
 /**
 * A CSpell configuration file that had errors during loading.
 */
@@ -35323,14 +35762,14 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.visit = visit.visit;
 	exports.visitAsync = visit.visitAsync;
 }));
-// ../node_modules/.pnpm/cspell-config-lib@10.5.2/node_modules/cspell-config-lib/dist/UpdateConfig/CfgTree.js
+// ../node_modules/.pnpm/cspell-config-lib@10.7.0/node_modules/cspell-config-lib/dist/UpdateConfig/CfgTree.js
 const nodeValueSymbol = Symbol.for("cspell.config.nodeValue");
 function isNodeValue(value) {
 	if (!(typeof value === "object" && value !== null)) return false;
 	if (nodeValueSymbol in value) return true;
 	return "value" in value && "comment" in value && "commentBefore" in value && Object.keys(value).length === 3;
 }
-// ../node_modules/.pnpm/cspell-config-lib@10.5.2/node_modules/cspell-config-lib/dist/CSpellConfigFile/CSpellConfigFileYaml.js
+// ../node_modules/.pnpm/cspell-config-lib@10.7.0/node_modules/cspell-config-lib/dist/CSpellConfigFile/CSpellConfigFileYaml.js
 var import_dist = require_dist();
 var CSpellConfigFileYaml = class CSpellConfigFileYaml extends MutableCSpellConfigFile {
 	url;
@@ -35788,14 +36227,14 @@ function removeSchemaComment(node) {
 	if (!node.commentBefore) return;
 	node.commentBefore = node.commentBefore?.replaceAll(/^ yaml-language-server: \$schema=.*\n?/gm, "") ?? null;
 }
-// ../node_modules/.pnpm/cspell-config-lib@10.5.2/node_modules/cspell-config-lib/dist/defaultNext.js
+// ../node_modules/.pnpm/cspell-config-lib@10.7.0/node_modules/cspell-config-lib/dist/defaultNext.js
 const defaultNextDeserializer = (content) => {
 	throw new Error(`Unable to parse config file: "${content.url}"`);
 };
 const defaultNextSerializer = (file) => {
 	throw new Error(`Unable to serialize config file: "${file.url}"`);
 };
-// ../node_modules/.pnpm/cspell-config-lib@10.5.2/node_modules/cspell-config-lib/dist/middlewareHelper.js
+// ../node_modules/.pnpm/cspell-config-lib@10.7.0/node_modules/cspell-config-lib/dist/middlewareHelper.js
 function getDeserializer(middleware) {
 	let next = defaultNextDeserializer;
 	for (const des of middleware) next = curryDeserialize(des, next);
@@ -35825,11 +36264,11 @@ function getLoader(loaders) {
 	for (const loader of loaders) next = curryLoader(loader, next);
 	return next;
 }
-// ../node_modules/.pnpm/cspell-config-lib@10.5.2/node_modules/cspell-config-lib/dist/util/toURL.js
+// ../node_modules/.pnpm/cspell-config-lib@10.7.0/node_modules/cspell-config-lib/dist/util/toURL.js
 function toURL(url) {
 	return typeof url === "string" ? new URL(url) : url;
 }
-// ../node_modules/.pnpm/cspell-config-lib@10.5.2/node_modules/cspell-config-lib/dist/CSpellConfigFileReaderWriter.js
+// ../node_modules/.pnpm/cspell-config-lib@10.7.0/node_modules/cspell-config-lib/dist/CSpellConfigFileReaderWriter.js
 var CSpellConfigFileReaderWriterImpl = class {
 	io;
 	middleware;
@@ -35918,7 +36357,7 @@ var UntrustedUrlError = class extends Error {
 		super(`Untrusted URL: "${url.href}"`);
 	}
 };
-// ../node_modules/.pnpm/cspell-config-lib@10.5.2/node_modules/cspell-config-lib/dist/defaultIO.js
+// ../node_modules/.pnpm/cspell-config-lib@10.7.0/node_modules/cspell-config-lib/dist/defaultIO.js
 const defaultIO = {
 	readFile: readFile$1,
 	writeFile
@@ -35933,7 +36372,7 @@ async function writeFile(file) {
 	await promises.writeFile(file.url, file.content);
 	return { url: file.url };
 }
-// ../node_modules/.pnpm/cspell-config-lib@10.5.2/node_modules/cspell-config-lib/dist/loaders/loaderJavaScript.js
+// ../node_modules/.pnpm/cspell-config-lib@10.7.0/node_modules/cspell-config-lib/dist/loaders/loaderJavaScript.js
 async function importJavaScript(url, hashSuffix) {
 	try {
 		const _url = new URL(url.href);
@@ -35970,9 +36409,9 @@ var LoaderJavaScript = class {
 		this.hashSuffix += 1;
 	}
 };
-// ../node_modules/.pnpm/cspell-config-lib@10.5.2/node_modules/cspell-config-lib/dist/loaders/index.js
+// ../node_modules/.pnpm/cspell-config-lib@10.7.0/node_modules/cspell-config-lib/dist/loaders/index.js
 const defaultLoaders = [new LoaderJavaScript()];
-// ../node_modules/.pnpm/cspell-config-lib@10.5.2/node_modules/cspell-config-lib/dist/serializers/cspellJson.js
+// ../node_modules/.pnpm/cspell-config-lib@10.7.0/node_modules/cspell-config-lib/dist/serializers/cspellJson.js
 function deserializer$3(params, next) {
 	if (!isJsonFile(params.url.pathname)) return next(params);
 	return parseCSpellConfigFileJson(params);
@@ -35989,7 +36428,7 @@ const serializerCSpellJson = {
 	deserialize: deserializer$3,
 	serialize: serializer$3
 };
-// ../node_modules/.pnpm/cspell-config-lib@10.5.2/node_modules/cspell-config-lib/dist/serializers/cspellToml.js
+// ../node_modules/.pnpm/cspell-config-lib@10.7.0/node_modules/cspell-config-lib/dist/serializers/cspellToml.js
 function deserializer$2(params, next) {
 	if (!isTomlFile(params.url.pathname)) return next(params);
 	return parseCSpellConfigFileToml(params);
@@ -36006,7 +36445,7 @@ const serializerCSpellToml = {
 	deserialize: deserializer$2,
 	serialize: serializer$2
 };
-// ../node_modules/.pnpm/cspell-config-lib@10.5.2/node_modules/cspell-config-lib/dist/serializers/cspellYaml.js
+// ../node_modules/.pnpm/cspell-config-lib@10.7.0/node_modules/cspell-config-lib/dist/serializers/cspellYaml.js
 function deserializer$1(params, next) {
 	if (!isYamlFile(params.url.pathname)) return next(params);
 	return parseCSpellConfigFileYaml(params);
@@ -36023,7 +36462,7 @@ const serializerCSpellYaml = {
 	deserialize: deserializer$1,
 	serialize: serializer$1
 };
-// ../node_modules/.pnpm/cspell-config-lib@10.5.2/node_modules/cspell-config-lib/dist/serializers/packageJson.js
+// ../node_modules/.pnpm/cspell-config-lib@10.7.0/node_modules/cspell-config-lib/dist/serializers/packageJson.js
 const isSupportedFormat = /\bpackage\.json$/i;
 function deserializer(params, next) {
 	if (!isSupportedFormat.test(params.url.pathname)) return next(params);
@@ -36033,7 +36472,7 @@ function serializer(settings, next) {
 	if (!(settings instanceof CSpellConfigFilePackageJson)) return next(settings);
 	return settings.serialize();
 }
-// ../node_modules/.pnpm/cspell-config-lib@10.5.2/node_modules/cspell-config-lib/dist/serializers/index.js
+// ../node_modules/.pnpm/cspell-config-lib@10.7.0/node_modules/cspell-config-lib/dist/serializers/index.js
 const defaultDeserializers = [
 	serializerCSpellJson,
 	serializerCSpellYaml,
@@ -36043,7 +36482,7 @@ const defaultDeserializers = [
 	},
 	serializerCSpellToml
 ];
-// ../node_modules/.pnpm/cspell-config-lib@10.5.2/node_modules/cspell-config-lib/dist/createReaderWriter.js
+// ../node_modules/.pnpm/cspell-config-lib@10.7.0/node_modules/cspell-config-lib/dist/createReaderWriter.js
 /**
 *
 * @param deserializers - Additional deserializers to use when reading a config file. The order of the deserializers is
@@ -36054,7 +36493,7 @@ const defaultDeserializers = [
 function createReaderWriter(deserializers = [], loaders = [], io = defaultIO) {
 	return new CSpellConfigFileReaderWriterImpl(io, [...defaultDeserializers, ...deserializers], [...defaultLoaders, ...loaders]);
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/util/logger.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/util/logger.js
 let _logger = console;
 /**
 * See `Console.error`
@@ -36158,7 +36597,7 @@ const xdgDataDirectories = (env$2.XDG_DATA_DIRS || "/usr/local/share/:/usr/share
 if (xdgData) xdgDataDirectories.unshift(xdgData);
 const xdgConfigDirectories = (env$2.XDG_CONFIG_DIRS || "/etc/xdg").split(":");
 if (xdgConfig) xdgConfigDirectories.unshift(xdgConfig);
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Settings/cfgStore.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Settings/cfgStore.js
 const packageName = "cspell";
 const legacyLocationDir = xdgConfig ? Path.join(xdgConfig, "configstore") : void 0;
 const cspellGlobalLocationDir = envPaths(packageName, { suffix: "" }).config;
@@ -36210,7 +36649,7 @@ var GlobalConfigStore = class {
 	}
 	static defaultLocation = Path.join(cspellGlobalLocationDir, defaultConfigFileName);
 };
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Settings/Controller/configLoader/toGlobDef.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Settings/Controller/configLoader/toGlobDef.js
 function toGlobDef(g, root, source) {
 	if (g === void 0) return void 0;
 	if (Array.isArray(g)) return g.map((g) => toGlobDef(g, root, source));
@@ -36225,7 +36664,7 @@ function toGlobDef(g, root, source) {
 	};
 	return g;
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Settings/Controller/configLoader/normalizeRawSettings.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Settings/Controller/configLoader/normalizeRawSettings.js
 function normalizeRawConfig(config) {
 	if (typeof config.version === "number") config.version = config.version.toString();
 	if (config.import) config.import = normalizeImport(config.import);
@@ -36315,7 +36754,7 @@ function normalizeImport(imports) {
 	if (Array.isArray(imports)) return imports;
 	return [];
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Settings/Controller/configLoader/configToRawSettings.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Settings/Controller/configLoader/configToRawSettings.js
 function configErrorToRawSettings(error, url) {
 	const filename = toFilePathOrHref(url);
 	return {
@@ -36355,7 +36794,7 @@ function configToRawSettings(cfgFile) {
 function urlToSimpleId(url) {
 	return url.pathname.split("/").slice(-2).join("/");
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Settings/GlobalSettings.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Settings/GlobalSettings.js
 const globalConfig = new GlobalConfigStore();
 async function getGlobalConfig() {
 	const name = "CSpell Configstore";
@@ -36394,7 +36833,7 @@ function getGlobalConfigPath() {
 		return;
 	}
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Settings/Controller/ImportError.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Settings/Controller/ImportError.js
 var ImportError = class extends Error {
 	cause;
 	constructor(msg, cause) {
@@ -37002,7 +37441,7 @@ function createImportFresh(parentUrl, options = {}) {
 		}
 	};
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/util/findUp.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/util/findUp.js
 async function findUp(name, options = {}) {
 	const { cwd = process.cwd(), type: entryType = "file", stopAt } = options;
 	let dir = Path.resolve(toDirPath(cwd));
@@ -37034,7 +37473,7 @@ function makePredicate(name, entryType) {
 function toDirPath(urlOrPath) {
 	return urlOrPath instanceof URL ? fileURLToPath(new URL(".", urlOrPath)) : urlOrPath;
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Settings/Controller/pnpLoader.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Settings/Controller/pnpLoader.js
 /**
 * Handles loading of `.pnp.js` and `.pnp.js` files.
 */
@@ -37127,7 +37566,7 @@ function rejectToUndefined(p) {
 function isSupported(url) {
 	return supportedSchemas.has(url.protocol);
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Settings/Controller/configLoader/configLocations.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Settings/Controller/configLoader/configLocations.js
 const supportedExtensions = [
 	".json",
 	".jsonc",
@@ -37190,16 +37629,27 @@ Object.freeze([...searchPlaces]);
 function genCfgLoc(filename, extensions) {
 	return extensions.map((ext) => filename + ext);
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/util/findUpFromUrl.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/util/findUpFromUrl.js
 async function findUpFromUrl(name, from, options = {}) {
 	return (options.fs ?? getVirtualFS().fs).findUp(name, from, options);
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Settings/Controller/configLoader/configSearch.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Settings/Controller/configLoader/configSearch.js
 var ConfigSearch = class {
 	/**
-	* Cache of search results.
+	* Cache of search results, keyed by the stops, then by the search directory.
+	* A result is only valid for the stops it was found with. Lists with the same stops share their results.
 	*/
 	#searchCache = /* @__PURE__ */ new Map();
+	/**
+	* The converted stops for each list given, so a list is converted only once.
+	* A list isn't read again until the cache is cleared. A caller that changes its stops clears the cache.
+	*/
+	#stopsByList = /* @__PURE__ */ new WeakMap();
+	#noStops = {
+		stopAt: void 0,
+		exclusiveStops: /* @__PURE__ */ new Set(),
+		results: /* @__PURE__ */ new Map()
+	};
 	/**
 	* The scanner to use to search for config files.
 	*/
@@ -37212,28 +37662,44 @@ var ConfigSearch = class {
 	constructor(searchPlaces, allowedExtensionsByProtocol, fs) {
 		this.#scanner = new DirConfigScanner(searchPlaces, allowedExtensionsByProtocol, fs);
 	}
-	async searchForConfig(searchFromURL, stopSearchAtURL) {
+	async searchForConfig(searchFromURL, stopSearchAt) {
 		const dirUrl = searchFromURL.pathname.endsWith("/") ? searchFromURL : new URL("./", searchFromURL);
-		const stopDirUrls = stopSearchAtURL ? stopSearchAtURL.map((url) => url.pathname.endsWith("/") ? url : new URL("./", url)) : void 0;
-		return this.#findUp(dirUrl, stopDirUrls);
+		if (!stopSearchAt) return this.#findUp(dirUrl, this.#noStops);
+		const stops = this.#stopsByList.get(stopSearchAt) ?? this.#addStops(stopSearchAt);
+		return this.#findUp(dirUrl, stops);
 	}
 	clearCache() {
 		this.#searchCache.clear();
+		this.#stopsByList = /* @__PURE__ */ new WeakMap();
+		this.#noStops.results.clear();
 		this.#scanner.clearCache();
 	}
-	#findUp(fromDir, stopDirUrls) {
-		const searchDirCache = this.#searchCache;
+	#addStops(stopSearchAt) {
+		const stopDirs = stopSearchAt.map(toStopDir);
+		const stopKey = stopDirs.map((stop) => (stop.exclusive ? "!" : "") + stop.url.href).join("\n");
+		const stops = {
+			stopAt: stopDirs.map((stop) => stop.url),
+			exclusiveStops: new Set(stopDirs.filter((stop) => stop.exclusive).map((stop) => stop.url.href)),
+			results: autoResolve(this.#searchCache, stopKey, () => /* @__PURE__ */ new Map())
+		};
+		this.#stopsByList.set(stopSearchAt, stops);
+		return stops;
+	}
+	#findUp(fromDir, stops) {
+		const searchDirCache = stops.results;
 		const cached = searchDirCache.get(fromDir.href);
 		if (cached) return cached;
+		const { stopAt, exclusiveStops } = stops;
 		const visited = [];
 		let result = void 0;
 		const predicate = (dir) => {
 			visit(dir);
+			if (exclusiveStops.has(dir.href)) return void 0;
 			return this.#scanner.scanDirForConfigFile(dir);
 		};
 		result = findUpFromUrl(predicate, fromDir, {
 			type: "file",
-			...stopDirUrls && { stopAt: stopDirUrls }
+			...stopAt && { stopAt }
 		});
 		searchDirCache.set(fromDir.href, result);
 		visited.forEach((dir) => searchDirCache.set(dir.href, result));
@@ -37291,7 +37757,7 @@ var DirConfigScanner = class {
 		return result;
 	}
 	#createHasFileDirSearch() {
-		const dirInfoCache = createAutoResolveCache();
+		const dirInfoCache = new AutoResolveMap();
 		const hasFile = async (filename) => {
 			const dir = new URL(".", filename);
 			const parentHref = new URL("..", dir).href;
@@ -37303,7 +37769,7 @@ var DirConfigScanner = class {
 				if (!found?.isDirectory() && !found?.isSymbolicLink()) return false;
 			}
 			const dirUrlHref = dir.href;
-			const dirInfo = await dirInfoCache.get(dirUrlHref, async () => await this.#readDir(dir));
+			const dirInfo = await dirInfoCache.getOrInsertComputed(dirUrlHref, async () => await this.#readDir(dir));
 			const name = urlBasename(filename);
 			const found = dirInfo.get(name);
 			return found?.isFile() || found?.isSymbolicLink() || false;
@@ -37341,6 +37807,19 @@ var DirConfigScanner = class {
 		}
 	}
 };
+function toDirURL(url) {
+	return url.pathname.endsWith("/") ? url : new URL("./", url);
+}
+function toStopDir(stop) {
+	if (stop instanceof URL) return {
+		url: toDirURL(stop),
+		exclusive: false
+	};
+	return {
+		url: toDirURL(stop.url),
+		exclusive: !!stop.exclusive
+	};
+}
 function setupSearchPlacesByProtocol(searchPlaces, allowedExtensionsByProtocol) {
 	return new Map([...allowedExtensionsByProtocol.entries()].map(([k, v]) => [k, new Set(v)]).map(([protocol, exts]) => [protocol, searchPlaces.filter((url) => exts.has(extname$1(url)))]));
 }
@@ -37352,13 +37831,13 @@ async function checkPackageJson(fs, filename) {
 		return false;
 	}
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Settings/Controller/configLoader/defaultSettings.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Settings/Controller/configLoader/defaultSettings.js
 const defaultSettings = createCSpellSettingsInternal({
 	id: "default",
 	name: "default",
 	version: "0.2"
 });
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Settings/Controller/configLoader/PnPSettings.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Settings/Controller/configLoader/PnPSettings.js
 const defaultPnPSettings = Object.freeze({});
 let lastPnP = defaultPnPSettings;
 /**
@@ -37425,7 +37904,7 @@ var ConfigLoader = class {
 	}
 	cachedConfig = /* @__PURE__ */ new Map();
 	cachedConfigFiles = /* @__PURE__ */ new Map();
-	cachedPendingConfigFile = new AutoResolveCache();
+	cachedPendingConfigFile = new AutoResolveMap();
 	cachedMergedConfig = /* @__PURE__ */ new WeakMap();
 	cachedCSpellConfigFileInMemory = /* @__PURE__ */ new WeakMap();
 	globalSettings;
@@ -37444,7 +37923,7 @@ var ConfigLoader = class {
 		if (ref.error) return new ImportError(`Failed to read config file: "${ref.filename}"`, ref.error);
 		const cached = this.cachedConfigFiles.get(href);
 		if (cached) return cached;
-		return this.cachedPendingConfigFile.get(href, async () => {
+		return this.cachedPendingConfigFile.getOrInsertComputed(href, async () => {
 			try {
 				const file = await this.cspellConfigFileReaderWriter.readConfig(href);
 				this.cachedConfigFiles.set(href, file);
@@ -37475,10 +37954,16 @@ var ConfigLoader = class {
 	*/
 	async searchForConfig(searchFrom, options) {
 		const stopAt = await this.#extractStopSearchAtURLs(options);
-		const configFile = await this.searchForConfigFile(searchFrom, stopAt);
+		return this.searchForConfigWithResolvedStops(searchFrom, stopAt, options);
+	}
+	/**
+	* Like `searchForConfig`, but the stops are already resolved, and some may be exclusive.
+	*/
+	async searchForConfigWithResolvedStops(searchFrom, stopSearchAt, pnpSettings) {
+		const configFile = await this.searchForConfigFile(searchFrom, stopSearchAt);
 		if (!configFile) return void 0;
 		if (configFile instanceof CSpellConfigFileWithErrors) return toInternalSettings(configFile.settings);
-		return this.mergeConfigFileWithImports(configFile, options);
+		return this.mergeConfigFileWithImports(configFile, pnpSettings);
 	}
 	getGlobalSettings() {
 		assert$3(this.globalSettings, "Global settings not loaded");
@@ -37502,6 +37987,7 @@ var ConfigLoader = class {
 		this.cspellConfigFileReaderWriter.clearCachedFiles();
 		this.cachedMergedConfig = /* @__PURE__ */ new WeakMap();
 		this.cachedCSpellConfigFileInMemory = /* @__PURE__ */ new WeakMap();
+		this.stopSearchAtCache = /* @__PURE__ */ new WeakMap();
 		this.prefetchGlobalSettingsAsync();
 		this.#knownVirtualFiles.clear();
 	}
@@ -37628,6 +38114,11 @@ var ConfigLoader = class {
 		});
 		return result;
 	}
+	async mergeConfigFilesWithImports(cfgFiles) {
+		const settings = await Promise.all(cfgFiles.map((cfgFile) => this.mergeConfigFileWithImports(cfgFile, void 0)));
+		if (!settings.length) return createCSpellSettingsInternal({});
+		return settings.reduce((merged, next) => mergeSettings(merged, next));
+	}
 	async _mergeConfigFileWithImports(cfgFile, pnpSettings, referencedBy = []) {
 		await this.setupPnp(cfgFile, pnpSettings);
 		const href = cfgFile.url.href;
@@ -37703,8 +38194,9 @@ var ConfigLoader = class {
 		return Promise.all(waitFor).then(() => void 0);
 	}
 	createCSpellConfigFile(filename, settings) {
-		return autoResolve$1(autoResolveWeak(this.cachedCSpellConfigFileInMemory, settings, () => /* @__PURE__ */ new Map()), filename, () => this.cspellConfigFileReaderWriter.toCSpellConfigFile({
-			url: toFileURL(filename),
+		const url = toFileURL(filename);
+		return autoResolve(autoResolve(this.cachedCSpellConfigFileInMemory, settings, () => /* @__PURE__ */ new Map()), url.href, () => this.cspellConfigFileReaderWriter.toCSpellConfigFile({
+			url,
 			settings
 		}));
 	}
@@ -37855,7 +38347,7 @@ function relativeToCwd$1(file) {
 	if (segments > 3) return toFilePathOrHref(file);
 	return [[...".".repeat(segments)].map(() => "..").join("/") || ".", ...urlPath.slice(i)].join("/");
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Settings/Controller/configLoader/defaultConfigLoader.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Settings/Controller/configLoader/defaultConfigLoader.js
 const gcl = getDefaultConfigLoaderInternal;
 /**
 *
@@ -37865,6 +38357,12 @@ const gcl = getDefaultConfigLoaderInternal;
 */
 function searchForConfig(searchFrom, options) {
 	return gcl().searchForConfig(searchFrom, options);
+}
+/**
+* Like `searchForConfig`, but the stops are already resolved, and some may be exclusive.
+*/
+function searchForConfigWithResolvedStops(searchFrom, stopSearchAt, pnpSettings) {
+	return gcl().searchForConfigWithResolvedStops(searchFrom, stopSearchAt, pnpSettings);
 }
 /**
 * Load a CSpell configuration files.
@@ -37893,6 +38391,15 @@ async function resolveConfigFileImports(configFile) {
 	return gcl().mergeConfigFileWithImports(configFile, configFile.settings);
 }
 /**
+* Resolve the imports of each configuration file and merge the results in the order given.
+* Later files override earlier ones.
+* @param configFiles - configuration files to merge.
+* @returns the merged settings.
+*/
+async function resolveConfigFiles(configFiles) {
+	return gcl().mergeConfigFilesWithImports(configFiles);
+}
+/**
 * Loads and caches the global settings.
 * @returns - global settings
 */
@@ -37902,7 +38409,7 @@ function getGlobalSettingsAsync() {
 function getDefaultConfigLoader() {
 	return getDefaultConfigLoaderInternal();
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Settings/Controller/configLoader/extractImportErrors.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Settings/Controller/configLoader/extractImportErrors.js
 function extractImportErrors(settings) {
 	const imports = mergeImportRefs(settings);
 	return !imports ? [] : [...imports.values()].filter(isImportFileRefWithError);
@@ -37918,14 +38425,14 @@ function mergeImportRefs(left, right = {}) {
 function isImportFileRefWithError(ref) {
 	return !!ref.error;
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Settings/Controller/configLoader/readSettings.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Settings/Controller/configLoader/readSettings.js
 async function readSettings(filename, relativeToOrPnP, pnpSettings) {
 	const loader = getDefaultConfigLoader();
 	const relativeTo = typeof relativeToOrPnP === "string" || relativeToOrPnP instanceof URL ? relativeToOrPnP : void 0;
 	const pnp = pnpSettings ? pnpSettings : !(typeof relativeToOrPnP === "string" || relativeToOrPnP instanceof URL) ? relativeToOrPnP : void 0;
 	return loader.readSettingsAsync(filename, relativeTo, pnp);
 }
-// ../node_modules/.pnpm/cspell-grammar@10.5.2/node_modules/cspell-grammar/dist/parser/grammarTypesHelpers.js
+// ../node_modules/.pnpm/cspell-grammar@10.7.0/node_modules/cspell-grammar/dist/parser/grammarTypesHelpers.js
 function isPatternInclude(p) {
 	return !!p.include;
 }
@@ -37949,7 +38456,7 @@ function isPatternBeginEnd(pattern) {
 function isPatternPatterns(p) {
 	return Array.isArray(p.patterns);
 }
-// ../node_modules/.pnpm/cspell-grammar@10.5.2/node_modules/cspell-grammar/dist/parser/matchResult.js
+// ../node_modules/.pnpm/cspell-grammar@10.7.0/node_modules/cspell-grammar/dist/parser/matchResult.js
 /**
 * Try to assign group names and numbers to segments of the matching text.
 * Note: this is NOT a perfect match. It tries its best given limited information.
@@ -38008,7 +38515,7 @@ function createSimpleMatchResult(match, input, index, lineNumber) {
 		lineNumber
 	};
 }
-// ../node_modules/.pnpm/cspell-grammar@10.5.2/node_modules/cspell-grammar/dist/parser/scope.js
+// ../node_modules/.pnpm/cspell-grammar@10.7.0/node_modules/cspell-grammar/dist/parser/scope.js
 var Scope = class Scope {
 	value;
 	parent;
@@ -38070,7 +38577,7 @@ var ScopePool = class {
 function isScopeLike(value) {
 	return typeof value === "object" && !Array.isArray(value) && value.value !== void 0;
 }
-// ../node_modules/.pnpm/cspell-grammar@10.5.2/node_modules/cspell-grammar/dist/parser/grammarNormalizer.js
+// ../node_modules/.pnpm/cspell-grammar@10.7.0/node_modules/cspell-grammar/dist/parser/grammarNormalizer.js
 function normalizeGrammar(grammar) {
 	return new ImplNGrammar(grammar);
 }
@@ -38316,15 +38823,15 @@ var ImplNPatternPatterns = class {
 		return rule.findNext?.(line);
 	}
 };
-// ../node_modules/.pnpm/cspell-grammar@10.5.2/node_modules/cspell-grammar/dist/parser/grammar.js
+// ../node_modules/.pnpm/cspell-grammar@10.7.0/node_modules/cspell-grammar/dist/parser/grammar.js
 function compileGrammar(grammar) {
 	return normalizeGrammar(grammar);
 }
-// ../node_modules/.pnpm/cspell-grammar@10.5.2/node_modules/cspell-grammar/dist/parser/util.js
+// ../node_modules/.pnpm/cspell-grammar@10.7.0/node_modules/cspell-grammar/dist/parser/util.js
 function isDefined$1(t) {
 	return t !== void 0 && t !== null;
 }
-// ../node_modules/.pnpm/cspell-grammar@10.5.2/node_modules/cspell-grammar/dist/parser/processors/procMatchingRule.js
+// ../node_modules/.pnpm/cspell-grammar@10.7.0/node_modules/cspell-grammar/dist/parser/processors/procMatchingRule.js
 /**
 * Apply the scopes to the line
 * @param line - line of text
@@ -38462,7 +38969,7 @@ function applyCaptures(rule, match, captures) {
 	}
 	return [...emit(merged)];
 }
-// ../node_modules/.pnpm/cspell-grammar@10.5.2/node_modules/cspell-grammar/dist/parser/tokenizeLine.js
+// ../node_modules/.pnpm/cspell-grammar@10.7.0/node_modules/cspell-grammar/dist/parser/tokenizeLine.js
 function tokenizeLine(line, rule) {
 	const text = line.text;
 	const lineLen = line.text.length;
@@ -38739,7 +39246,7 @@ const grammar = {
 		}
 	}
 };
-// ../node_modules/.pnpm/cspell-grammar@10.5.2/node_modules/cspell-grammar/dist/mappers/appendMappedText.js
+// ../node_modules/.pnpm/cspell-grammar@10.7.0/node_modules/cspell-grammar/dist/mappers/appendMappedText.js
 function appendParsedText(a, b) {
 	const adjacent = a.range[1] === b.range[0];
 	if (adjacent && !a.map && !b.map) return {
@@ -38762,7 +39269,7 @@ function appendParsedText(a, b) {
 		map
 	};
 }
-// ../node_modules/.pnpm/cspell-grammar@10.5.2/node_modules/cspell-grammar/dist/mappers/typescript.js
+// ../node_modules/.pnpm/cspell-grammar@10.7.0/node_modules/cspell-grammar/dist/mappers/typescript.js
 /**
 * Mappers for TypeScript and JavaScript
 */
@@ -38891,7 +39398,7 @@ function mapRawString(text) {
 		offsetMap: map
 	};
 }
-// ../node_modules/.pnpm/cspell-grammar@10.5.2/node_modules/cspell-grammar/dist/parser/parser.js
+// ../node_modules/.pnpm/cspell-grammar@10.7.0/node_modules/cspell-grammar/dist/parser/parser.js
 function mapTokenizedLine$1(tl) {
 	return tl.tokens.map((t) => ({
 		text: t.text,
@@ -38915,7 +39422,7 @@ function createParser(grammar, name, transform = mapTokenizedLines$1) {
 		parse
 	};
 }
-// ../node_modules/.pnpm/cspell-grammar@10.5.2/node_modules/cspell-grammar/dist/parsers/typescript/TypeScriptParser.js
+// ../node_modules/.pnpm/cspell-grammar@10.7.0/node_modules/cspell-grammar/dist/parsers/typescript/TypeScriptParser.js
 const tsGrammar = compileGrammar(grammar);
 const pool = new ScopePool();
 const useScope = /* @__PURE__ */ new WeakMap();
@@ -39005,9 +39512,9 @@ function absMapToRelMap(map) {
 	}
 	return relMap;
 }
-// ../node_modules/.pnpm/cspell-grammar@10.5.2/node_modules/cspell-grammar/dist/parsers/index.js
+// ../node_modules/.pnpm/cspell-grammar@10.7.0/node_modules/cspell-grammar/dist/parsers/index.js
 const parsers = [parser];
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Models/PatternRegExp.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Models/PatternRegExp.js
 var PatternRegExp = class extends RegExp {
 	constructor(pattern) {
 		super(pattern);
@@ -39016,7 +39523,7 @@ var PatternRegExp = class extends RegExp {
 		return this.toString();
 	}
 };
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Settings/LanguageSettings.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Settings/LanguageSettings.js
 const defaultLocale = "en";
 const defaultLanguageSettings = [];
 function getDefaultLanguageSettings() {
@@ -39029,8 +39536,8 @@ function stringToList(sList) {
 	return sList.replaceAll(/[|;]/g, ",").split(",").map((s) => s.trim()).filter((s) => !!s);
 }
 function memoize(resolver) {
-	const cache = createAutoResolveCache();
-	return (k) => cache.get(k, resolver);
+	const cache = new AutoResolveMap();
+	return (k) => cache.getOrInsertComputed(k, resolver);
 }
 const _normalizeLanguageId = memoize(__normalizeLanguageId);
 function __normalizeLanguageId(langId) {
@@ -39085,9 +39592,9 @@ function normalizeLocaleForIntl(locale) {
 	if (locales.length === 1) return locales[0];
 	return locales;
 }
-const cacheCalcSettingsForLanguage = createAutoResolveWeakCache();
+const cacheCalcSettingsForLanguage = new AutoResolveWeakMap();
 function calcSettingsForLanguage(languageSettings, languageId, locale) {
-	return cacheCalcSettingsForLanguage.get(languageSettings, () => new AutoResolveCache()).get(languageId, () => new AutoResolveCache()).get(locale, () => _calcSettingsForLanguage(languageSettings, languageId, locale));
+	return cacheCalcSettingsForLanguage.getOrInsertComputed(languageSettings, () => new AutoResolveMap()).getOrInsertComputed(languageId, () => new AutoResolveMap()).getOrInsertComputed(locale, () => _calcSettingsForLanguage(languageSettings, languageId, locale));
 }
 function _calcSettingsForLanguage(languageSettings, languageId, locale) {
 	languageId = languageId.toLowerCase();
@@ -39100,9 +39607,9 @@ function _calcSettingsForLanguage(languageSettings, languageId, locale) {
 	ls.locale = locale;
 	return ls;
 }
-const cacheDoesLanguageSettingMatchLanguageId = createAutoResolveWeakCache();
+const cacheDoesLanguageSettingMatchLanguageId = new AutoResolveWeakMap();
 function doesLanguageSettingMatchLanguageId(s, languageId) {
-	return cacheDoesLanguageSettingMatchLanguageId.get(s, () => new AutoResolveCache()).get(languageId, () => _doesLanguageSettingMatchLanguageId(s, languageId));
+	return cacheDoesLanguageSettingMatchLanguageId.getOrInsertComputed(s, () => new AutoResolveMap()).getOrInsertComputed(languageId, () => _doesLanguageSettingMatchLanguageId(s, languageId));
 }
 function _doesLanguageSettingMatchLanguageId(s, languageId) {
 	const languageSettingsLanguageIds = s.languageId;
@@ -39125,7 +39632,7 @@ function calcSettingsForLanguageId(baseSettings, languageId) {
 		return calcUserSettingsForLanguage(settings, languageId);
 	}, baseSettings);
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Settings/RegExpPatterns.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Settings/RegExpPatterns.js
 const regExMatchUrls = /(?:https?|ftp):\/\/[^\s"]+/gi;
 const regExHRef = /\bhref\s*=\s*".*?"/gi;
 const regExMatchCommonHexFormats = /(?:#[0-9a-f]{3,8})|(?:0x[0-9a-f]+)|(?:\\u[0-9a-f]{4})|(?:\\x\{[0-9a-f]{4}\})/gi;
@@ -39173,7 +39680,7 @@ const regExSha = /\bsha\d+-[a-z0-9+/]{25,}={0,3}/gi;
 * - `assertion` - use with jwt
 */
 const regExHashStrings = /(?:\b(?:sha\d+|md5|base64|crypt|bcrypt|scrypt|security-token|assertion)[-,:$=]|#code[/])[-\w/+%.]{25,}={0,3}(?:(['"])\s*\+?\s*\1?[-\w/+%.]+={0,3})*(?![-\w/+=%.])/gi;
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Settings/DefaultSettings.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Settings/DefaultSettings.js
 const defaultConfigFile = () => resolveConfigModule(defaultConfigFileModuleRef);
 const regExpSpellCheckerDisable = [
 	new PatternRegExp(regExSpellingGuardBlock),
@@ -39386,115 +39893,7 @@ const defaultSettingsLoader = new DefaultSettingsLoader();
 function getDefaultSettings(useDefaultDictionaries = true) {
 	return defaultSettingsLoader.getDefaultSettingsAsync(useDefaultDictionaries);
 }
-// ../node_modules/.pnpm/@cspell+strong-weak-map@10.5.2/node_modules/@cspell/strong-weak-map/dist/esm/StrongWeakMap.js
-var StrongWeakMap = class {
-	map;
-	constructor(init) {
-		this.map = new Map(init?.map(([k, v]) => [k, new WeakRef(v)]));
-	}
-	clear() {
-		this.map.clear();
-	}
-	/**
-	* @returns true if an element in the Map existed and has been removed, or false if the element does not exist.
-	*/
-	delete(key) {
-		return this.map.delete(key);
-	}
-	/**
-	* Executes a provided function once per each key/value pair in the Map, in insertion order.
-	*/
-	forEach(callbackfn, thisArg) {
-		if (thisArg) callbackfn = callbackfn.bind(thisArg);
-		for (const [key, value] of this) callbackfn(value, key, this);
-	}
-	/**
-	* Returns a specified element from the Map object. You will get a reference to the value object and any change made to that
-	* object will effectively modify it inside the Map.
-	* @returns Returns the element associated with the specified key.
-	*   If no element is associated with the specified key, undefined is returned.
-	*/
-	get(key) {
-		const ref = this.map.get(key);
-		if (!ref) return void 0;
-		const value = ref.deref();
-		if (!value) {
-			this.map.delete(key);
-			return;
-		}
-		return value;
-	}
-	/**
-	* Returns a specified element from the Map. If the element isn't found, the resolver function is called and the result is stored in the map and returned.
-	*/
-	autoGet(key, resolver) {
-		const found = this.get(key);
-		if (found) return found;
-		const created = resolver(key);
-		this.set(key, created);
-		return created;
-	}
-	/**
-	* Note: has will cause the value object to live longer.
-	* See: [WeakRef - JavaScript | MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WeakRef#notes_on_weakrefs)
-	* @returns boolean indicating whether an element with the specified key exists or not.
-	*/
-	has(key) {
-		return !!this.get(key);
-	}
-	/**
-	* Adds a new element with a specified key and value to the Map. If an element with the same key already exists, the element will be updated.
-	*/
-	set(key, value) {
-		this.map.set(key, new WeakRef(value));
-		return this;
-	}
-	/**
-	* @returns the number of elements in the Map. Note: it is possible that some of the values have been dereferenced
-	*/
-	get size() {
-		return this.map.size;
-	}
-	/** Returns an iterable of entries in the map. */
-	[Symbol.iterator]() {
-		return this.entries();
-	}
-	/**
-	* Returns an iterable of key, value pairs for every entry in the map.
-	*/
-	*entries() {
-		for (const key of this.map.keys()) {
-			const value = this.get(key);
-			if (!value) continue;
-			yield [key, value];
-		}
-	}
-	/**
-	* Returns an iterable of keys in the map
-	*
-	* Note: It is possible that the value associated with the key was released.
-	*/
-	keys() {
-		return this.map.keys();
-	}
-	/**
-	* Returns an iterable of values in the map
-	*/
-	*values() {
-		for (const [_, value] of this) yield value;
-	}
-	/**
-	* Removes any keys that reference released objects.
-	*/
-	cleanKeys() {
-		const keysToDel = [];
-		for (const [key, ref] of this.map.entries()) if (!ref.deref()) keysToDel.push(key);
-		for (const key of keysToDel) this.map.delete(key);
-		return this;
-	}
-	[Symbol.toStringTag] = "StrongWeakMap";
-};
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/perf/timer.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/perf/timer.js
 function createPerfTimer(name, onEnd, timeNowFn) {
 	return new SimpleTimer(name, onEnd, timeNowFn);
 }
@@ -39528,7 +39927,7 @@ var SimpleTimer = class {
 		this._running = true;
 	}
 };
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/util/simpleCache.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/util/simpleCache.js
 /**
 * This will cache between `size` and 3 x `size` items.
 * It has three stashes, L0, L1, and L2. Each can contain `size` items.
@@ -39603,7 +40002,7 @@ var AutoCache = class extends SimpleCache {
 		return val;
 	}
 };
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/SpellingDictionary/SpellingDictionaryError.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/SpellingDictionary/SpellingDictionaryError.js
 var SpellingDictionaryLoadError = class extends Error {
 	uri;
 	options;
@@ -39620,7 +40019,7 @@ var SpellingDictionaryLoadError = class extends Error {
 function isSpellingDictionaryLoadError(e) {
 	return e instanceof SpellingDictionaryLoadError;
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/SpellingDictionary/DictionaryController/DictionaryLoader.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/SpellingDictionary/DictionaryController/DictionaryLoader.js
 var __addDisposableResource$1 = function(env, value, async) {
 	if (value !== null && value !== void 0) {
 		if (typeof value !== "object" && typeof value !== "function") throw new TypeError("Object expected.");
@@ -39695,8 +40094,8 @@ var LoadingState;
 var DictionaryLoader = class {
 	fs;
 	dictionaryCache = new StrongWeakMap();
-	inlineDictionaryCache = new AutoResolveWeakCache();
-	dictionaryCacheByDef = new AutoResolveWeakWeakCache();
+	inlineDictionaryCache = new AutoResolveWeakMap();
+	dictionaryCacheByDef = new WeakWeakMap();
 	reader;
 	/** The keepAliveCache is to hold onto the most recently loaded dictionaries. */
 	keepAliveCache;
@@ -39809,7 +40208,7 @@ var DictionaryLoader = class {
 		};
 	}
 	loadInlineDict(def) {
-		return this.inlineDictionaryCache.get(def, (def) => createInlineSpellingDictionary(def, def.__source || "memory"));
+		return this.inlineDictionaryCache.getOrInsertComputed(def, (def) => createInlineSpellingDictionary(def, def.__source || "memory"));
 	}
 	loadSimpleDict(def) {
 		return createInlineSpellingDictionary({
@@ -39955,7 +40354,7 @@ function applyKind(options) {
 function toLines(content) {
 	return content.split(/\n|\r\n|\r/);
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/SpellingDictionary/DictionaryLoader.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/SpellingDictionary/DictionaryLoader.js
 let loader;
 function getDictionaryLoader(vfs) {
 	if (loader) return loader;
@@ -39964,7 +40363,7 @@ function getDictionaryLoader(vfs) {
 function loadDictionary(def) {
 	return getDictionaryLoader().loadDictionary(def);
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/SpellingDictionary/Dictionaries.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/SpellingDictionary/Dictionaries.js
 function loadDictionaryDefs(defsToLoad) {
 	return defsToLoad.map(loadDictionary);
 }
@@ -39997,9 +40396,20 @@ function getInlineConfigDictionaries(settings) {
 	].filter(isDefined$2);
 }
 function _getDictionaryInternal(settings, spellDictionaries) {
-	return createCollection([...spellDictionaries, ...getInlineConfigDictionaries(settings)], "dictionary collection");
+	return getCollection([...spellDictionaries, ...getInlineConfigDictionaries(settings)]);
 }
-// ../node_modules/.pnpm/@cspell+filetypes@10.5.2/node_modules/@cspell/filetypes/dist/definitions.js
+let numDictionaryIds = 0;
+const dictionaryIds = new AutoResolveWeakMap();
+/**
+* Collections by the ids of their dictionaries. Word lookups are cached per collection, so files that use the same
+* dictionaries share one. The collections are held weakly, to let their dictionaries be released.
+*/
+const collections = new StrongWeakMap();
+function getCollection(dictionaries) {
+	const key = dictionaries.map((dict) => dictionaryIds.getOrInsertComputed(dict, () => ++numDictionaryIds)).join(",");
+	return collections.getOrInsertComputed(key, () => createCollection(dictionaries, "dictionary collection"));
+}
+// ../node_modules/.pnpm/@cspell+filetypes@10.7.0/node_modules/@cspell/filetypes/dist/definitions.js
 const definitions = [
 	{
 		id: "ada",
@@ -41211,7 +41621,7 @@ const definitions = [
 		description: "Zig programming language package file"
 	}
 ];
-// ../node_modules/.pnpm/@cspell+filetypes@10.5.2/node_modules/@cspell/filetypes/dist/filetypes.js
+// ../node_modules/.pnpm/@cspell+filetypes@10.7.0/node_modules/@cspell/filetypes/dist/filetypes.js
 const binaryFormatIds = definitions.filter((d) => d.format === "Binary").map((d) => d.id);
 const binaryLanguages = /* @__PURE__ */ new Set([
 	"binary",
@@ -41293,13 +41703,6 @@ function findMatchingFileTypes(filename) {
 	filename = filename.replaceAll("\\", "/");
 	return _getLanguagesForFilename(filename) || _getLanguagesForFilename(filename.toLowerCase()) || [];
 }
-function autoResolve(map, key, resolve) {
-	const found = map.get(key);
-	if (found !== void 0 || map.has(key)) return found;
-	const value = resolve(key);
-	map.set(key, value);
-	return value;
-}
 function escapeRegEx$1(s) {
 	return s.replaceAll(/[|\\{}()[\]^$+*?.]/g, "\\$&").replaceAll("-", "\\x2d");
 }
@@ -41371,7 +41774,7 @@ function defToRegExp(def) {
 		id: def.id
 	};
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/util/Uri.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/util/Uri.js
 const STDIN_PROTOCOL = "stdin:";
 function toUri(uriOrFile) {
 	if (UriImpl.isUri(uriOrFile)) return uriOrFile;
@@ -41495,11 +41898,11 @@ function parseStdinUri(uri) {
 function documentUriToURL(uri) {
 	return toURL$2(uri instanceof URL ? uri : typeof uri === "string" ? toFileURL(uri) : new URL(uriFrom(uri).toString()));
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Document/normalizeLanguageIds.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Document/normalizeLanguageIds.js
 function normalizeLanguageIds(languageId) {
 	return (Array.isArray(languageId) ? languageId.join(",") : languageId).split(",").map((s) => s.trim());
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Document/isBinaryDoc.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Document/isBinaryDoc.js
 function isBinaryDoc(document) {
 	return isBinaryFile$1(toUri(document.uri), document.languageId, document.text);
 }
@@ -41761,7 +42164,7 @@ function getWellformedEdit(textEdit) {
 	};
 	return textEdit;
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Models/TextDocument.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Models/TextDocument.js
 var TextDocumentImpl = class {
 	languageId;
 	locale;
@@ -41857,12 +42260,12 @@ var TextDocumentImpl = class {
 		return this;
 	}
 };
-function createTextDocument({ uri, content, languageId, locale, version }) {
-	version = version ?? 1;
-	uri = toUri(uri);
-	languageId = languageId ?? findMatchingFileTypes(uri.path);
-	languageId = languageId.length === 0 ? "text" : languageId;
-	return new TextDocumentImpl(uri, content, languageId, locale, version);
+function createTextDocument(params) {
+	const version = params.version ?? 1;
+	const uri = toUri(params.uri);
+	const foundLanguageId = params.languageId ?? findMatchingFileTypes(uri.path);
+	const languageId = foundLanguageId.length === 0 ? "text" : foundLanguageId;
+	return new TextDocumentImpl(uri, params.content, languageId, params.locale, version);
 }
 function updateTextDocument(doc, edits, version) {
 	assert$3(isTextDocumentImpl(doc), "Unknown TextDocument type");
@@ -41871,7 +42274,7 @@ function updateTextDocument(doc, edits, version) {
 function isTextDocumentImpl(doc) {
 	return doc instanceof TextDocumentImpl;
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Document/resolveDocument.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Document/resolveDocument.js
 const defaultEncoding = "utf8";
 function fileToDocument(file, text, languageId, locale) {
 	return clean$1({
@@ -41913,7 +42316,7 @@ async function readDocumentFromUrl(uri, encoding = defaultEncoding) {
 function isDocumentWithText(doc) {
 	return doc.text !== void 0;
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/FeatureFlags/FeatureFlags.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/FeatureFlags/FeatureFlags.js
 let systemFeatureFlags;
 /**
 * Feature Flags are used to turn on/off features.
@@ -41984,7 +42387,7 @@ function toBool(value) {
 	if (typeof value !== "string") return value;
 	return boolValues[value.toLowerCase()];
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/presets/nestedWorktrees.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/presets/nestedWorktrees.js
 /**
 * Find the linked worktrees inside a folder.
 *
@@ -42037,7 +42440,7 @@ async function readGitPath(file, relativeTo, fs) {
 function ifExists(url, fs) {
 	return fs.stat(url).then(() => url, () => void 0);
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/presets/ignorePathPresets.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/presets/ignorePathPresets.js
 const source = "ignorePathPresets.git";
 const nestedWorktreesSource = "ignorePathPresets.nestedWorktrees";
 const gitIgnorePaths = ["/**/.git/!(*MSG|EDIT_DESCRIPTION|worktrees)", "/**/.git/worktrees/*/!(*MSG|EDIT_DESCRIPTION)"];
@@ -42100,7 +42503,7 @@ function isGitFileInRoot(url, root) {
 function isGitMessageFile(name) {
 	return name.endsWith("MSG") || name === "EDIT_DESCRIPTION";
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/util/search.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/util/search.js
 /**
 * Search for an item in a sorted array.
 * The value returned is either the position of the item or where it should be inserted.
@@ -42115,7 +42518,7 @@ function binarySearch(arr, item, leftOffset, rightOffset) {
 	}
 	return left;
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/util/text.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/util/text.js
 function splitWordWithOffset(wo, regExpWordBreaks) {
 	const wText = wo.text;
 	const absOffset = wo.offset;
@@ -42251,7 +42654,7 @@ function numCharacters(text) {
 	for (let i = 0; i < len; ++i, ++n) if ((text.codePointAt(i) || 0) > 65535) ++i;
 	return n;
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Settings/InDocSettings.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Settings/InDocSettings.js
 const regExMatchRegEx = /\/.*\/[gimuy]*/;
 const regExCSpellInDocDirective = /\b(?:spell-?checker|c?spell)::?(.*)/gi;
 const regExCSpellDirectiveKey = /(?<=\b(?:spell-?checker|c?spell)::?)(?!:)(.*)/i;
@@ -42532,7 +42935,7 @@ function parseEnable(acc, _match) {
 function parseDisable(acc, _match) {
 	return acc;
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Settings/TextDocumentSettings.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Settings/TextDocumentSettings.js
 function combineTextAndLanguageSettings(settings, text, languageId) {
 	if (!text) return toInternalSettings(calcSettingsForLanguageId(settings, languageId));
 	const docSettings = extractSettingsFromText(text);
@@ -42541,7 +42944,7 @@ function combineTextAndLanguageSettings(settings, text, languageId) {
 function extractSettingsFromText(text) {
 	return getInDocumentSettings(text);
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/textValidation/determineTextDocumentSettings.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/textValidation/determineTextDocumentSettings.js
 /**
 * Combines all relevant setting values into a final configuration to be used for spell checking.
 * It applies any overrides and appropriate language settings by taking into account the document type (languageId)
@@ -42561,7 +42964,7 @@ async function determineTextDocumentSettings(doc, settings) {
 	if (doc.locale) fileSettings.language = doc.locale;
 	return combineTextAndLanguageSettings(fileSettings, doc.text, languageIds);
 }
-// ../node_modules/.pnpm/@cspell+cspell-types@10.5.2/node_modules/@cspell/cspell-types/dist/index.mjs
+// ../node_modules/.pnpm/@cspell+cspell-types@10.7.0/node_modules/@cspell/cspell-types/dist/index.mjs
 let IssueType = /* @__PURE__ */ function(IssueType) {
 	IssueType[IssueType["spelling"] = 0] = "spelling";
 	IssueType[IssueType["directive"] = 1] = "directive";
@@ -42647,7 +43050,7 @@ function isTitleCase(word) {
 function isAllCaps(word) {
 	return regExpIsAllCaps.test(word);
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Transform/SourceMap.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Transform/SourceMap.js
 var SourceMapCursorImpl = class {
 	sourceMap;
 	idx;
@@ -42923,7 +43326,8 @@ function advanceCursors(cursor1, cursor2, target) {
 		return cursor2.next(true);
 	}
 	if (cursor2.done) {
-		const adjustment = cursor2.end0 - cursor2.p0 - (cursor2.end1 - cursor2.p1);
+		const adjB = cursor2.end0 - cursor2.p0;
+		const adjustment = cursor2.end1 - cursor2.p1 - adjB;
 		const dA = cursor1.end0 - cursor1.p0;
 		const dC = cursor1.end1 - cursor1.p1 + adjustment;
 		if (dA === dC && (!cursor1.linear || adjustment !== 0)) target.push(0, 0);
@@ -43018,7 +43422,7 @@ function sliceSourceMapToSourceRange(map, range) {
 	if (newMap[0] === newMap[1] && !startLinear) newMap.unshift(0, 0);
 	return newMap;
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Transform/Transformer.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Transform/Transformer.js
 function toMappedText(text) {
 	if (typeof text === "string") return {
 		text,
@@ -43037,7 +43441,7 @@ function chainTransformers(...transformers) {
 		}
 	};
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Transform/TextMapEdit.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Transform/TextMapEdit.js
 function applyEditsToMappedText(text, edits) {
 	const transformed = applyEditsToText(text.text, edits);
 	const rawText = text.rawText ?? text.text;
@@ -43073,7 +43477,7 @@ function applyEditsToText(text, edits) {
 		rawText: text
 	};
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Transform/IntlSegmentTextTransformer.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Transform/IntlSegmentTextTransformer.js
 const regExSplitWordCharacters = /(?<=[\p{L}\p{M}])[\p{L}\p{M}]/uy;
 var IntlSegmentTextTransformer = class {
 	#locale;
@@ -43110,7 +43514,7 @@ function segmentText(mText, segmenter) {
 function createIntlSegmentTextTransformer(locale) {
 	return new IntlSegmentTextTransformer(locale);
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Transform/TextMap.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Transform/TextMap.js
 /**
 * Extract a substring from a TextMap.
 * @param textMap - A text range with an optional map
@@ -43149,7 +43553,7 @@ function calculateRangeInSrc(srcMap, rangeOrigin) {
 	if (!cursor) return rangeOrigin;
 	return [cursor.mapOffsetToSrc(rangeOrigin[0]), cursor.mapOffsetToSrc(rangeOrigin[1])];
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Transform/parsedText.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Transform/parsedText.js
 function mapRangeBackToOriginalPos(offRange, map) {
 	if (!map || !map.length) return offRange;
 	return calculateRangeInSrc(map, offRange);
@@ -43185,7 +43589,7 @@ function createMappedTextSegmenter(includeRanges) {
 	}
 	return segmenter;
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Transform/SubstitutionTransformer.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Transform/SubstitutionTransformer.js
 var SubstitutionTransformer = class {
 	#trie;
 	constructor(subMap) {
@@ -43278,7 +43682,7 @@ function createSubstitutionTransformer(info) {
 		missing: missing && missing.length > 0 ? missing : void 0
 	};
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Transform/TextRange.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Transform/TextRange.js
 function toMatchRangeWithText(m) {
 	const range = m.indices?.[0];
 	const index = range?.[0] ?? (m.index || 0);
@@ -43388,7 +43792,7 @@ function flatten(data) {
 	}
 	return result;
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/util/regexHelper.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/util/regexHelper.js
 /**
 * Escape a string so it can be used as an exact match within a RegExp.
 * @param s - string to escape
@@ -43397,7 +43801,7 @@ function flatten(data) {
 function escapeRegEx(s) {
 	return s.replaceAll(/[|\\{}()[\]^$+*?.]/g, "\\$&").replaceAll("-", "\\x2d");
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/Transform/WordBreakTextTransformer.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Transform/WordBreakTextTransformer.js
 var SoftWordBreakTextTransformer = class {
 	#patterns;
 	constructor(settings) {
@@ -43488,7 +43892,7 @@ function mergeEdits(edits) {
 	}
 	return merged;
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/util/clone.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/util/clone.js
 /**
 * Clones the properties from src to dst using the provided handlers.
 * @param src
@@ -43557,7 +43961,7 @@ function copy1(src, dst, key) {
 	}
 	dst[key] = value;
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/textValidation/cleanValidationIssue.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/textValidation/cleanValidationIssue.js
 function cleanValidationIssue(issue) {
 	const cleanIssue = {};
 	cloneInto(issue, cleanIssue, ValidationIssueHandlers);
@@ -43577,7 +43981,7 @@ const ValidationIssueHandlers = {
 	suggestions: copy1,
 	suggestionsEx: copy1
 };
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/textValidation/docValidatorPreparations.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/textValidation/docValidatorPreparations.js
 /**
 * The include ranges, and the segmenter built from them, are calculated on first use. A document that
 * is never checked never pays for them.
@@ -43744,7 +44148,7 @@ function genSymbolBreaks(line) {
 function mergeSortedBreaks(...maps) {
 	return maps.flat().sort((a, b) => a.offset - b.offset);
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/util/PairingHeap.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/util/PairingHeap.js
 var PairingHeap = class {
 	compare;
 	_heap;
@@ -43823,7 +44227,7 @@ function mergeSiblings(compare, n) {
 	const m = merge$1(compare, n, s);
 	return ss ? merge$1(compare, m, mergeSiblings(compare, ss)) : m;
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/util/wordSplitter/wordSplitter.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/util/wordSplitter/wordSplitter.js
 var __addDisposableResource = function(env, value, async) {
 	if (value !== null && value !== void 0) {
 		if (typeof value !== "object" && typeof value !== "function") throw new TypeError("Object expected.");
@@ -44006,7 +44410,8 @@ function removeSoftHyphen(word) {
 	word.text = word.text.replaceAll("­", "");
 	return word;
 }
-function findNextWordText({ text, offset }) {
+function findNextWordText(textOffset) {
+	const { text, offset } = textOffset;
 	const reg = new RegExp(regExWordsAndDigits);
 	reg.lastIndex = offset;
 	const m = reg.exec(text);
@@ -44205,7 +44610,7 @@ function splitIntoWords(lineSeg, breaks, checkTextRange) {
 	if (result.length === 2 && result.every((r) => !r.isFound) && regExFirstUpper.test(wholeWord.text)) return [wholeWord];
 	return result;
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/textValidation/isRandomString.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/textValidation/isRandomString.js
 const maxRadio = .5;
 /**
 * Try to detect if a string is a random string of characters or is it camel case / snake case words.
@@ -44241,7 +44646,7 @@ function extractHexSequences(s, minLength = MIN_HEX_SEQUENCE_LENGTH$1) {
 		offset: m.index
 	}));
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/textValidation/isWordValid.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/textValidation/isWordValid.js
 function hasWordCheck(dict, word) {
 	word = word.includes("\\") ? word.replaceAll("\\", "") : word;
 	return dict.has(word);
@@ -44249,7 +44654,7 @@ function hasWordCheck(dict, word) {
 function isWordValidWithEscapeRetry(dict, wo, line) {
 	return hasWordCheck(dict, wo.text) || line.text[wo.offset - line.offset - 1] === "\\" && hasWordCheck(dict, wo.text.slice(1));
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/textValidation/lineValidatorFactory.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/textValidation/lineValidatorFactory.js
 const MIN_HEX_SEQUENCE_LENGTH = 8;
 function lineValidatorFactory(sDict, options) {
 	const { minWordLength = 4, flagWords = [], allowCompoundWords = false, ignoreCase = true, ignoreRandomStrings = defaultCSpellSettings.ignoreRandomStrings, minRandomLength = defaultCSpellSettings.minRandomLength, unknownWords = unknownWordsChoices.ReportAll, numSuggestions } = options;
@@ -44292,12 +44697,12 @@ function lineValidatorFactory(sDict, options) {
 	}
 	const cacheGetPreferredSuggestions = /* @__PURE__ */ new Map();
 	function getPreferredSuggestions(word) {
-		return autoResolve$1(cacheGetPreferredSuggestions, word, () => dictCol.getPreferredSuggestions(word));
+		return autoResolve(cacheGetPreferredSuggestions, word, () => dictCol.getPreferredSuggestions(word));
 	}
 	const cacheHasSimpleSuggestions = /* @__PURE__ */ new Map();
 	function getSimpleSuggestions(word) {
 		const numSug = numSuggestions ?? 5;
-		return autoResolve$1(cacheHasSimpleSuggestions, word, () => {
+		return autoResolve(cacheHasSimpleSuggestions, word, () => {
 			const sugs = dictCol.suggest(word, {
 				numSuggestions: 1,
 				compoundMethod: 0,
@@ -44606,7 +45011,7 @@ function filterExcludedTextOffsets(issues, excluded) {
 	if (i < issues.length) keep.push(...issues.slice(i));
 	return keep;
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/textValidation/settingsToValidateOptions.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/textValidation/settingsToValidateOptions.js
 function settingsToValidateOptions(settings) {
 	return {
 		allowCompoundWords: settings.allowCompoundWords,
@@ -44625,7 +45030,7 @@ function settingsToValidateOptions(settings) {
 		unknownWords: settings.unknownWords || "report-all"
 	};
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/textValidation/textValidator.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/textValidation/textValidator.js
 function calcTextInclusionRanges(text, options, transformer) {
 	const { ignoreRegExpList = [], includeRegExpList = [] } = options;
 	const filteredIncludeList = includeRegExpList.filter((a) => !!a);
@@ -44639,7 +45044,7 @@ function isFullySubstitutedRange(text, range, transformer) {
 	const transformed = transformer.transform(source);
 	return transformed.text !== source && transformed.map?.length === 2 && transformed.map[0] === source.length;
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/textValidation/traceWord.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/textValidation/traceWord.js
 function traceWord(word, dictCollection, config) {
 	const opts = {
 		ignoreCase: config.ignoreCase ?? true,
@@ -44739,7 +45144,7 @@ var CTraceResult = class extends Array {
 		super(...items);
 	}
 };
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/textValidation/docValidator.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/textValidation/docValidator.js
 const ERROR_NOT_PREPARED = "Validator Must be prepared before calling this function.";
 var DocumentValidator = class DocumentValidator {
 	settings;
@@ -44794,7 +45199,7 @@ var DocumentValidator = class DocumentValidator {
 		const resolveImportsRelativeTo = toFileURL(options.resolveImportsRelativeTo || toFileURL("./virtual.settings.json"));
 		const settings = rawSettings.import?.length ? await resolveSettingsImports(rawSettings, resolveImportsRelativeTo) : rawSettings;
 		const useSearchForConfig = !options.noConfigSearch && !settings.noConfigSearch || options.noConfigSearch === false;
-		const pLocalConfig = options.configFile ? loadConfig(options.configFile, settings) : useSearchForConfig ? timePromise(this.perfTiming, "__searchForDocumentConfig", searchForDocumentConfig(this._document, settings, settings)) : void 0;
+		const pLocalConfig = options.configFile ? loadConfig(options.configFile, settings) : useSearchForConfig ? timePromise(this.perfTiming, "__searchForDocumentConfig", searchForDocumentConfig(this._document, settings, options.stopConfigSearchAt)) : void 0;
 		if (pLocalConfig) timePromise(this.perfTiming, "_loadConfig", pLocalConfig).catch(() => void 0);
 		const localConfig = await catchPromiseError(pLocalConfig, (e) => this.addPossibleError(e)) || {};
 		extractImportErrors(localConfig).forEach((e) => this.addPossibleError(e.error));
@@ -45157,12 +45562,15 @@ function sanitizeSuggestion(sug) {
 	};
 	return { word };
 }
-async function searchForDocumentConfig(document, defaultConfig, pnpSettings) {
+/**
+* @param settings - the settings to fall back on, and the PnP settings for the search.
+*/
+async function searchForDocumentConfig(document, settings, stopSearchAt) {
 	const url = documentUriToURL(document.uri);
 	try {
-		return await searchForConfig(url, pnpSettings).then((s) => s || defaultConfig);
+		return await searchForConfigWithResolvedStops(url, stopSearchAt, settings).then((s) => s || settings);
 	} catch (e) {
-		if (url.protocol !== "file:") return defaultConfig;
+		if (url.protocol !== "file:") return settings;
 		throw e;
 	}
 }
@@ -45200,7 +45608,7 @@ async function shouldCheckDocument(doc, options, settings) {
 	}
 	async function shouldCheck() {
 		const useSearchForConfig = !options.noConfigSearch && !settings.noConfigSearch || options.noConfigSearch === false;
-		const localConfig = await catchPromiseError(options.configFile ? loadConfig(options.configFile, settings) : useSearchForConfig ? searchForDocumentConfig(doc, settings, settings) : void 0, addPossibleError) || {};
+		const localConfig = await catchPromiseError(options.configFile ? loadConfig(options.configFile, settings) : useSearchForConfig ? searchForDocumentConfig(doc, settings, options.stopConfigSearchAt) : void 0, addPossibleError) || {};
 		extractImportErrors(localConfig).forEach((e) => addPossibleError(e.error));
 		const config = mergeSettings(settings, localConfig);
 		const matcher = getGlobMatcherForExcluding(localConfig?.ignorePaths);
@@ -45228,7 +45636,7 @@ function recordPerfTime(timings, name) {
 function timePromise(timings, name, p) {
 	return p.finally(recordPerfTime(timings, name));
 }
-// ../node_modules/.pnpm/cspell-lib@10.5.2/node_modules/cspell-lib/dist/lib/spellCheckFile.js
+// ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/spellCheckFile.js
 /**
 * Spell Check a Document.
 * @param document - document to be checked. If `document.text` is `undefined` the file will be loaded
@@ -46305,410 +46713,94 @@ const pattern = `${String.raw`\u001B\](?:P[\dA-Fa-f]{7}|R)(?:\u0007|${ST})?`}|${
 function ansiRegex({ onlyFirst = false } = {}) {
 	return new RegExp(pattern, onlyFirst ? void 0 : "g");
 }
-// ../node_modules/.pnpm/@streetsidesoftware+unindent@1.0.1/node_modules/@streetsidesoftware/unindent/dist/index.js
-/**
-* Remove the common leading whitespace from every line, keeping leading and trailing newlines.
-* Use {@link createUnindent} to drop them.
-*/
-const unindent = function unindent(templateOrString, ...values) {
-	return unindentAny(templateOrString, values);
+// ../node_modules/.pnpm/flatted@3.4.4/node_modules/flatted/esm/index.js
+const { parse: $parse, stringify: $stringify } = JSON;
+const { keys } = Object;
+const Primitive = String;
+const primitive = "string";
+const ignore = {};
+const object = "object";
+const noop = (_, value) => value;
+const primitives = (value) => value instanceof Primitive ? Primitive(value) : value;
+const Primitives = (_, value) => typeof value === primitive ? new Primitive(value) : value;
+const resolver = (input, lazy, parsed, $) => (output) => {
+	for (let ke = keys(output), { length } = ke, y = 0; y < length; y++) {
+		const k = ke[y];
+		const value = output[k];
+		if (value instanceof Primitive) {
+			const tmp = input[+value];
+			if (typeof tmp === object && !parsed.has(tmp)) {
+				parsed.add(tmp);
+				output[k] = ignore;
+				lazy.push({
+					o: output,
+					k,
+					r: tmp
+				});
+			} else output[k] = $.call(output, k, tmp);
+		} else if (output[k] !== ignore) output[k] = $.call(output, k, value);
+	}
+	return output;
+};
+const set = (known, input, value) => {
+	const index = Primitive(input.push(value) - 1);
+	known.set(value, index);
+	return index;
 };
 /**
-* Add padding to each line of a multi-line string. An empty line after the first stays empty.
-* @param str - multi-line string to indent
-* @param padding - the padding added to every line except the first
-* @param firstLinePadding - the padding added to the first line
-* @returns the indented string
+* Converts a specialized flatted string into a JS value.
+* @param {string} text
+* @param {(this: any, key: string, value: any) => any} [reviver]
+* @returns {any}
 */
-function indent(str, padding, firstLinePadding = "") {
-	const [first, ...rest] = str.split("\n");
-	const lines = [firstLinePadding + first];
-	for (const line of rest) lines.push(line === "" || line === "\r" ? line : padding + line);
-	return lines.join("\n");
-}
-function unindentAny(templateOrString, values) {
-	return unindentString(typeof templateOrString === "string" ? templateOrString : keepIndent(templateOrString, values));
-}
-function keepIndent(template, values) {
-	const adjValues = values.map((value, i) => indent(`${value}`, linePadding(template, i)));
-	return String.raw({ raw: template }, ...adjValues);
-}
-/** The leading whitespace of the template line that value `pos` is inserted on. */
-function linePadding(template, pos) {
-	while (pos > 0 && !template[pos]?.includes("\n")) --pos;
-	const chunk = template[pos] ?? "";
-	const line = chunk.slice(chunk.lastIndexOf("\n") + 1);
-	return line.slice(0, padLength(line));
-}
-/** The length of the leading whitespace, not counting a `\r`, so unindenting keeps CRLF line endings. */
-function padLength(s) {
-	return /^[^\S\r]*/.exec(s)?.[0].length ?? 0;
-}
-function unindentString(str) {
-	const lines = str.split("\n");
-	let curPad = str.length;
-	for (const line of lines) {
-		if (!line.trim()) continue;
-		curPad = Math.min(curPad, padLength(line));
+const parse = (text, reviver) => {
+	const input = $parse(text, Primitives).map(primitives);
+	const $ = reviver || noop;
+	let value = input[0];
+	if (typeof value === object && value) {
+		const lazy = [];
+		const revive = resolver(input, lazy, /* @__PURE__ */ new Set(), $);
+		value = revive(value);
+		let i = 0;
+		while (i < lazy.length) {
+			const { o, k, r } = lazy[i++];
+			o[k] = $.call(o, k, revive(r));
+		}
 	}
-	return lines.map((line) => line.slice(Math.min(curPad, padLength(line)))).join("\n");
-}
-// ../node_modules/.pnpm/cspell-gitignore@10.5.2/node_modules/cspell-gitignore/dist/findRepoRoot.js
-/**
-* Find the git repository root directory.
-* @param directory - directory to search up from.
-* @returns resolves to `.git` root or undefined
-*/
-async function findRepoRoot(directory, vfs) {
-	const found = await findRepoRootUrl(directory, vfs);
-	return found && toFilePathOrHref(found);
-}
-/**
-* Find the git repository root directory.
-* @param directory - directory to search up from.
-* @returns resolves to the url of the directory holding `.git`, or undefined.
-*/
-async function findRepoRootUrl(directory, vfs) {
-	const from = toFileDirURL(directory);
-	const fs = vfs || getDefaultVirtualFs().getFS(from);
-	const found = await fs.findUp((dir) => findDotGit(fs, dir), from);
-	return found && new URL(".", found);
-}
-/**
-* Check if a directory is the root of a git repository, clone or worktree.
-* @param directory - directory to check.
-* @returns resolves to true when the directory has a `.git` file or directory.
-*/
-async function isRepoRoot(directory, vfs) {
-	const dir = toFileDirURL(directory);
-	if (!dir.pathname.startsWith("/")) return false;
-	return !!await findDotGit(vfs || getDefaultVirtualFs().getFS(dir), dir);
-}
-/**
-* Look for `.git` in a single directory, without caring whether it is a file or a directory.
-*
-* A clone marks its root with a `.git` directory and a worktree marks its root with a `.git` file,
-* so both have to count. A worktree checked out inside its own clone has one of each above it,
-* which is why the nearest match has to win rather than one type of match.
-* @param fs - file system to stat with.
-* @param dir - directory to look in.
-* @returns resolves to the url of `.git`, or undefined when the directory does not have one.
-*/
-function findDotGit(fs, dir) {
-	const url = new URL(".git", dir);
-	return fs.stat(url).then(() => url, () => void 0);
-}
-// ../node_modules/.pnpm/cspell-gitignore@10.5.2/node_modules/cspell-gitignore/dist/utils.js
-function isDefined(v) {
-	return v !== void 0 && v !== null;
-}
-/**
-* Compares only the paths, not the scheme or host.
-* VS Code can send the URL of a file with a scheme other than `file:`,
-* and it must still match a parent found through `file:`.
-*/
-function isParentOf(parent, child) {
-	parent = toFileDirURL(parent);
-	return child.pathname.startsWith(parent.pathname);
-}
-function makeRelativeTo(child, parent) {
-	const c = toFileURL(child);
-	const rel = urlRelative(toFileDirURL(parent), c);
-	if (rel.startsWith("../")) return void 0;
-	return rel;
-}
-// ../node_modules/.pnpm/cspell-gitignore@10.5.2/node_modules/cspell-gitignore/dist/GitIgnoreFile.js
-/**
-* Represents an instance of a .gitignore file.
-*/
-var GitIgnoreFile = class GitIgnoreFile {
-	matcher;
-	gitignore;
-	constructor(matcher, gitignore) {
-		this.matcher = matcher;
-		this.gitignore = gitignore;
-	}
-	get root() {
-		return this.matcher.root;
-	}
-	isIgnored(file) {
-		return this.matcher.match(file.toString());
-	}
-	isIgnoredEx(file) {
-		const m = this.matcher.matchEx(file.toString());
-		const { matched } = m;
-		const partial = m;
-		const pattern = partial.pattern;
-		const glob = pattern?.rawGlob ?? partial.glob;
-		const root = partial.root;
-		const line = pattern?.line;
-		return {
-			glob,
-			matched,
-			gitIgnoreFile: toFilePathOrHref(this.gitignore),
-			root,
-			line
-		};
-	}
-	getGlobPatters() {
-		return this.matcher.patterns;
-	}
-	getGlobs(relativeToDir) {
-		return this.getGlobPatters().map((pat) => globToString(pat, relativeToDir)).filter(isDefined);
-	}
-	static parseGitignore(content, gitignoreFilename) {
-		gitignoreFilename = toFileURL(gitignoreFilename);
-		const options = { root: urlDirname(gitignoreFilename).href };
-		const globMatcher = new GlobMatcher(content.split(/\r?\n/g).map((glob, index) => ({
-			glob: glob.replace(/^#.*/, ""),
-			source: gitignoreFilename.toString(),
-			line: index + 1
-		})).filter((g) => !!g.glob), options);
-		return new GitIgnoreFile(globMatcher, gitignoreFilename);
-	}
-	static async loadGitignore(gitignore, vfs) {
-		gitignore = toFileURL(gitignore);
-		const file = await vfs.readFile(gitignore, "utf8");
-		return this.parseGitignore(file.getText(), gitignore);
-	}
+	return $.call({ "": value }, "", value);
 };
 /**
-* A collection of nested GitIgnoreFiles to be evaluated from top to bottom.
+* Converts a JS value into a specialized flatted string.
+* @param {any} value
+* @param {((this: any, key: string, value: any) => any) | (string | number)[] | null | undefined} [replacer]
+* @param {string | number | undefined} [space]
+* @returns {string}
 */
-var GitIgnoreHierarchy = class {
-	gitIgnoreChain;
-	constructor(gitIgnoreChain) {
-		this.gitIgnoreChain = gitIgnoreChain;
-		mustBeHierarchical(gitIgnoreChain);
+const stringify = (value, replacer, space) => {
+	const $ = replacer && typeof replacer === object ? (k, v) => k === "" || -1 < replacer.indexOf(k) ? v : void 0 : replacer || noop;
+	const known = /* @__PURE__ */ new Map();
+	const input = [];
+	const output = [];
+	let i = +set(known, input, $.call({ "": value }, "", value));
+	let firstRun = !i;
+	while (i < input.length) {
+		firstRun = true;
+		output[i] = $stringify(input[i++], replace, space);
 	}
-	isIgnored(file) {
-		for (const git of this.gitIgnoreChain) if (git.isIgnored(file)) return true;
-		return false;
-	}
-	/**
-	* Check to see which `.gitignore` file ignored the given file.
-	* @param file - fsPath to check.
-	* @returns IsIgnoredExResult of the match or undefined if there was no match.
-	*/
-	isIgnoredEx(file) {
-		for (const git of this.gitIgnoreChain) {
-			const r = git.isIgnoredEx(file);
-			if (r.matched) return r;
+	return "[" + output.join(",") + "]";
+	function replace(key, value) {
+		if (firstRun) {
+			firstRun = !firstRun;
+			return value;
 		}
-	}
-	getGlobPatters() {
-		return this.gitIgnoreChain.flatMap((gf) => gf.getGlobPatters());
-	}
-	getGlobs(relativeTo) {
-		return this.gitIgnoreChain.flatMap((gf) => gf.getGlobs(relativeTo));
+		const after = $.call(this, key, value);
+		switch (typeof after) {
+			case object: if (after === null) return after;
+			case primitive: return known.get(after) || set(known, input, after);
+		}
+		return after;
 	}
 };
-async function loadGitIgnore(dir, vfs) {
-	dir = toFileDirURL(dir);
-	if (!dir.pathname.startsWith("/")) return void 0;
-	vfs ??= getDefaultVirtualFs().getFS(dir);
-	const file = new URL(".gitignore", dir);
-	try {
-		return await GitIgnoreFile.loadGitignore(file, vfs);
-	} catch {
-		return;
-	}
-}
-function mustBeHierarchical(chain) {
-	let root = "";
-	for (const file of chain) {
-		if (!file.root.startsWith(root)) throw new Error("Hierarchy violation - files are not nested");
-		root = file.root;
-	}
-}
-function globToString(glob, relativeToDir) {
-	if (glob.isGlobalPattern) return glob.glob;
-	relativeToDir = toFileDirURL(relativeToDir);
-	const root = toFileDirURL(glob.root);
-	if (isParentOf(root, relativeToDir) && glob.glob.startsWith("**/")) return glob.glob;
-	const base = makeRelativeTo(root, relativeToDir);
-	if (base === void 0) return void 0;
-	return (base ? base + "/" : "") + glob.glob;
-}
-// ../node_modules/.pnpm/cspell-gitignore@10.5.2/node_modules/cspell-gitignore/dist/gitmodules.js
-/**
-* Read the submodule folders listed in a repository's `.gitmodules` file.
-* @param repoRoot - the repository's root directory.
-* @param vfs - file system to read with.
-* @returns the URLs of the submodule folders, as strings, empty when there is no `.gitmodules` file.
-*/
-async function readSubmoduleFolders(repoRoot, vfs) {
-	const fs = vfs || getDefaultVirtualFs().getFS(repoRoot);
-	try {
-		const file = await fs.readFile(new URL(".gitmodules", repoRoot), "utf8");
-		return new Set(parseSubmodulePaths(file.getText()).map((p) => toFileDirURL(toFileURL(p, repoRoot)).href));
-	} catch {
-		return /* @__PURE__ */ new Set();
-	}
-}
-/**
-* Extract the `path` values of the `[submodule]` sections of a `.gitmodules` file.
-* @param content - the text of the file, in git's config format.
-* @returns the paths, relative to the repository root.
-*/
-function parseSubmodulePaths(content) {
-	const paths = [];
-	let inSubmodule = false;
-	for (const line of content.split("\n").map((text) => text.trim())) {
-		if (line.startsWith("[")) {
-			inSubmodule = line.toLowerCase().startsWith("[submodule");
-			continue;
-		}
-		if (!inSubmodule) continue;
-		const path = line.match(/^path\s*=\s*(.*)$/)?.[1].replace(/^"(.*)"$/, "$1");
-		if (path) paths.push(path);
-	}
-	return paths;
-}
-// ../node_modules/.pnpm/cspell-gitignore@10.5.2/node_modules/cspell-gitignore/dist/GitIgnore.js
-/**
-* Class to cache and process `.gitignore` file queries.
-*/
-var GitIgnore = class {
-	resolvedGitIgnoreHierarchies = /* @__PURE__ */ new Map();
-	knownGitIgnoreHierarchies = /* @__PURE__ */ new Map();
-	/** The submodule folders of each repository, by the href of its root. */
-	submoduleFolders = /* @__PURE__ */ new Map();
-	_roots;
-	_sortedRoots;
-	_vfs;
-	/**
-	* @param roots - (search roots) an optional array of root paths to prevent searching for `.gitignore` files above the root.
-	*   If a file is under multiple roots, the closest root will apply. If a file is not in a repository and not under
-	*   any root, then the search for `.gitignore` will go all the way to the system root of the file.
-	*
-	*   The search stops at the root of the file's git repository (a directory with a `.git` directory or file), as
-	*   git does. A repository nested below a root is seen from the repository around it: if that repository's
-	*   `.gitignore` files ignore its folder, it is ignored, unless `.gitmodules` lists it as a submodule.
-	*/
-	constructor(roots = [], vfs) {
-		this._vfs = vfs;
-		this._sortedRoots = resolveAndSortRoots(roots);
-		this._roots = new Set(this._sortedRoots);
-	}
-	findResolvedGitIgnoreHierarchy(directory) {
-		return this.resolvedGitIgnoreHierarchies.get(toFileDirURL(directory).href);
-	}
-	isIgnoredQuick(file) {
-		const uFile = toFileURL(file);
-		return this.findResolvedGitIgnoreHierarchy(getDir(uFile))?.isIgnored(uFile);
-	}
-	async isIgnored(file) {
-		const uFile = toFileURL(file);
-		return (await this.findGitIgnoreHierarchy(getDir(uFile))).isIgnored(uFile);
-	}
-	async isIgnoredEx(file) {
-		const uFile = toFileURL(file);
-		return (await this.findGitIgnoreHierarchy(getDir(uFile))).isIgnoredEx(uFile);
-	}
-	async findGitIgnoreHierarchy(directory) {
-		directory = toFileDirURL(directory).href;
-		const known = this.knownGitIgnoreHierarchies.get(directory);
-		if (known) return known;
-		const find = this._findGitIgnoreHierarchy(directory);
-		this.knownGitIgnoreHierarchies.set(directory, find);
-		const found = await find;
-		this.resolvedGitIgnoreHierarchies.set(directory, found);
-		return find;
-	}
-	filterOutIgnored(files) {
-		const iter = this.filterOutIgnoredAsync(files);
-		return isAsyncIterable(files) ? iter : asyncIterableToArray(iter);
-	}
-	async *filterOutIgnoredAsync(files) {
-		for await (const file of files) if (!(this.isIgnoredQuick(file) ?? await this.isIgnored(file))) yield file;
-	}
-	get roots() {
-		return this._sortedRoots;
-	}
-	addRoots(roots) {
-		const rootsToAdd = roots.map((r) => toFileDirURL(r).href).filter((r) => !this._roots.has(r));
-		if (!rootsToAdd.length) return;
-		rootsToAdd.forEach((r) => this._roots.add(r));
-		this._sortedRoots = resolveAndSortRoots([...this._roots]);
-		this.cleanCachedEntries();
-	}
-	peekGitIgnoreHierarchy(directory) {
-		directory = toFileDirURL(directory).href;
-		return this.knownGitIgnoreHierarchies.get(directory);
-	}
-	async getGlobs(directory) {
-		return (await this.findGitIgnoreHierarchy(directory)).getGlobs(directory);
-	}
-	cleanCachedEntries() {
-		this.knownGitIgnoreHierarchies.clear();
-		this.resolvedGitIgnoreHierarchies.clear();
-	}
-	async _findGitIgnoreHierarchy(directory) {
-		directory = toFileDirURL(directory);
-		const root = this.determineRoot(directory);
-		const parent = urlDirname(directory);
-		const hasParent = parent.href !== directory.href && isParentOf(root, parent);
-		let parentHierarchy;
-		if (hasParent && !await isRepoRoot(directory, this._vfs)) parentHierarchy = await this.findGitIgnoreHierarchy(parent);
-		else if (hasParent && this._roots.has(root)) {
-			const outer = await this.findGitIgnoreHierarchy(parent);
-			if (outer.isIgnored(directory) && !await this.isSubmodule(directory, parent, outer)) return outer;
-		}
-		const git = await loadGitIgnore(directory, this._vfs);
-		if (!git) return parentHierarchy || new GitIgnoreHierarchy([]);
-		return new GitIgnoreHierarchy(parentHierarchy ? [...parentHierarchy.gitIgnoreChain, git] : [git]);
-	}
-	async isSubmodule(directory, parent, outer) {
-		const repoRoot = await findRepoRootUrl(parent, this._vfs);
-		if (!repoRoot || outer.isIgnored(repoRoot)) return false;
-		let folders = this.submoduleFolders.get(repoRoot.href);
-		if (!folders) {
-			folders = readSubmoduleFolders(repoRoot, this._vfs);
-			this.submoduleFolders.set(repoRoot.href, folders);
-		}
-		return (await folders).has(directory.href);
-	}
-	determineRoot(directory) {
-		const uDir = toFileDirURL(directory);
-		const roots = this.roots;
-		for (let i = roots.length - 1; i >= 0; --i) {
-			const r = roots[i];
-			if (uDir.href.startsWith(r)) return r;
-		}
-		return uDir.pathname.startsWith("/") ? new URL("/", uDir).href : uDir.href;
-	}
-};
-/**
-* Convert the roots into urls strings.
-* @param roots
-* @returns
-*/
-function resolveAndSortRoots(roots) {
-	const sortedRoots = roots.map((a) => toFileDirURL(a).href);
-	sortRoots(sortedRoots);
-	Object.freeze(sortedRoots);
-	return sortedRoots;
-}
-function getDir(file) {
-	return urlDirname(toFileURL(file));
-}
-/**
-* Sorts root paths based upon their length.
-* @param roots - array to be sorted
-*/
-function sortRoots(roots) {
-	roots.sort((a, b) => a.length - b.length || a.localeCompare(b));
-	return roots;
-}
-function isAsyncIterable(i) {
-	return typeof i[Symbol.asyncIterator] === "function";
-}
-async function asyncIterableToArray(iter) {
-	const r = [];
-	for await (const t of iter) r.push(t);
-	return r;
-}
 // ../node_modules/.pnpm/fdir@6.5.0_picomatch@4.0.7/node_modules/fdir/dist/index.mjs
 var __require = /* @__PURE__ */ createRequire$1(import.meta.url);
 function cleanPath(path) {
@@ -47492,95 +47584,411 @@ async function glob(globInput, options) {
 	const [crawler, relative] = getCrawler(globInput, options);
 	return crawler ? formatPaths(await crawler.withPromise(), relative) : [];
 }
-// ../node_modules/.pnpm/flatted@3.4.4/node_modules/flatted/esm/index.js
-const { parse: $parse, stringify: $stringify } = JSON;
-const { keys } = Object;
-const Primitive = String;
-const primitive = "string";
-const ignore = {};
-const object = "object";
-const noop = (_, value) => value;
-const primitives = (value) => value instanceof Primitive ? Primitive(value) : value;
-const Primitives = (_, value) => typeof value === primitive ? new Primitive(value) : value;
-const resolver = (input, lazy, parsed, $) => (output) => {
-	for (let ke = keys(output), { length } = ke, y = 0; y < length; y++) {
-		const k = ke[y];
-		const value = output[k];
-		if (value instanceof Primitive) {
-			const tmp = input[+value];
-			if (typeof tmp === object && !parsed.has(tmp)) {
-				parsed.add(tmp);
-				output[k] = ignore;
-				lazy.push({
-					o: output,
-					k,
-					r: tmp
-				});
-			} else output[k] = $.call(output, k, tmp);
-		} else if (output[k] !== ignore) output[k] = $.call(output, k, value);
-	}
-	return output;
-};
-const set = (known, input, value) => {
-	const index = Primitive(input.push(value) - 1);
-	known.set(value, index);
-	return index;
+// ../node_modules/.pnpm/@streetsidesoftware+unindent@1.0.1/node_modules/@streetsidesoftware/unindent/dist/index.js
+/**
+* Remove the common leading whitespace from every line, keeping leading and trailing newlines.
+* Use {@link createUnindent} to drop them.
+*/
+const unindent = function unindent(templateOrString, ...values) {
+	return unindentAny(templateOrString, values);
 };
 /**
-* Converts a specialized flatted string into a JS value.
-* @param {string} text
-* @param {(this: any, key: string, value: any) => any} [reviver]
-* @returns {any}
+* Add padding to each line of a multi-line string. An empty line after the first stays empty.
+* @param str - multi-line string to indent
+* @param padding - the padding added to every line except the first
+* @param firstLinePadding - the padding added to the first line
+* @returns the indented string
 */
-const parse = (text, reviver) => {
-	const input = $parse(text, Primitives).map(primitives);
-	const $ = reviver || noop;
-	let value = input[0];
-	if (typeof value === object && value) {
-		const lazy = [];
-		const revive = resolver(input, lazy, /* @__PURE__ */ new Set(), $);
-		value = revive(value);
-		let i = 0;
-		while (i < lazy.length) {
-			const { o, k, r } = lazy[i++];
-			o[k] = $.call(o, k, revive(r));
-		}
+function indent(str, padding, firstLinePadding = "") {
+	const [first, ...rest] = str.split("\n");
+	const lines = [firstLinePadding + first];
+	for (const line of rest) lines.push(line === "" || line === "\r" ? line : padding + line);
+	return lines.join("\n");
+}
+function unindentAny(templateOrString, values) {
+	return unindentString(typeof templateOrString === "string" ? templateOrString : keepIndent(templateOrString, values));
+}
+function keepIndent(template, values) {
+	const adjValues = values.map((value, i) => indent(`${value}`, linePadding(template, i)));
+	return String.raw({ raw: template }, ...adjValues);
+}
+/** The leading whitespace of the template line that value `pos` is inserted on. */
+function linePadding(template, pos) {
+	while (pos > 0 && !template[pos]?.includes("\n")) --pos;
+	const chunk = template[pos] ?? "";
+	const line = chunk.slice(chunk.lastIndexOf("\n") + 1);
+	return line.slice(0, padLength(line));
+}
+/** The length of the leading whitespace, not counting a `\r`, so unindenting keeps CRLF line endings. */
+function padLength(s) {
+	return /^[^\S\r]*/.exec(s)?.[0].length ?? 0;
+}
+function unindentString(str) {
+	const lines = str.split("\n");
+	let curPad = str.length;
+	for (const line of lines) {
+		if (!line.trim()) continue;
+		curPad = Math.min(curPad, padLength(line));
 	}
-	return $.call({ "": value }, "", value);
+	return lines.map((line) => line.slice(Math.min(curPad, padLength(line)))).join("\n");
+}
+// ../node_modules/.pnpm/cspell-gitignore@10.7.0/node_modules/cspell-gitignore/dist/findRepoRoot.js
+/**
+* Find the git repository root directory.
+* @param directory - directory to search up from.
+* @returns resolves to `.git` root or undefined
+*/
+async function findRepoRoot(directory, vfs) {
+	const found = await findRepoRootUrl(directory, vfs);
+	return found && toFilePathOrHref(found);
+}
+/**
+* Find the git repository root directory.
+* @param directory - directory to search up from.
+* @returns resolves to the url of the directory holding `.git`, or undefined.
+*/
+async function findRepoRootUrl(directory, vfs) {
+	const from = toFileDirURL(directory);
+	const fs = vfs || getDefaultVirtualFs().getFS(from);
+	const found = await fs.findUp((dir) => findDotGit(fs, dir), from);
+	return found && new URL(".", found);
+}
+/**
+* Check if a directory is the root of a git repository, clone or worktree.
+* @param directory - directory to check.
+* @returns resolves to true when the directory has a `.git` file or directory.
+*/
+async function isRepoRoot(directory, vfs) {
+	const dir = toFileDirURL(directory);
+	if (!dir.pathname.startsWith("/")) return false;
+	return !!await findDotGit(vfs || getDefaultVirtualFs().getFS(dir), dir);
+}
+/**
+* Look for `.git` in a single directory, without caring whether it is a file or a directory.
+*
+* A clone marks its root with a `.git` directory and a worktree marks its root with a `.git` file,
+* so both have to count. A worktree checked out inside its own clone has one of each above it,
+* which is why the nearest match has to win rather than one type of match.
+* @param fs - file system to stat with.
+* @param dir - directory to look in.
+* @returns resolves to the url of `.git`, or undefined when the directory does not have one.
+*/
+function findDotGit(fs, dir) {
+	const url = new URL(".git", dir);
+	return fs.stat(url).then(() => url, () => void 0);
+}
+// ../node_modules/.pnpm/cspell-gitignore@10.7.0/node_modules/cspell-gitignore/dist/utils.js
+function isDefined(v) {
+	return v !== void 0 && v !== null;
+}
+/**
+* Compares only the paths, not the scheme or host.
+* VS Code can send the URL of a file with a scheme other than `file:`,
+* and it must still match a parent found through `file:`.
+*/
+function isParentOf(parent, child) {
+	parent = toFileDirURL(parent);
+	return child.pathname.startsWith(parent.pathname);
+}
+function makeRelativeTo(child, parent) {
+	const c = toFileURL(child);
+	const rel = urlRelative(toFileDirURL(parent), c);
+	if (rel.startsWith("../")) return void 0;
+	return rel;
+}
+// ../node_modules/.pnpm/cspell-gitignore@10.7.0/node_modules/cspell-gitignore/dist/GitIgnoreFile.js
+/**
+* Represents an instance of a .gitignore file.
+*/
+var GitIgnoreFile = class GitIgnoreFile {
+	matcher;
+	gitignore;
+	constructor(matcher, gitignore) {
+		this.matcher = matcher;
+		this.gitignore = gitignore;
+	}
+	get root() {
+		return this.matcher.root;
+	}
+	isIgnored(file) {
+		return this.matcher.match(file.toString());
+	}
+	isIgnoredEx(file) {
+		const m = this.matcher.matchEx(file.toString());
+		const { matched } = m;
+		const partial = m;
+		const pattern = partial.pattern;
+		const glob = pattern?.rawGlob ?? partial.glob;
+		const root = partial.root;
+		const line = pattern?.line;
+		return {
+			glob,
+			matched,
+			gitIgnoreFile: toFilePathOrHref(this.gitignore),
+			root,
+			line
+		};
+	}
+	getGlobPatters() {
+		return this.matcher.patterns;
+	}
+	getGlobs(relativeToDir) {
+		return this.getGlobPatters().map((pat) => globToString(pat, relativeToDir)).filter(isDefined);
+	}
+	static parseGitignore(content, gitignoreFilename) {
+		gitignoreFilename = toFileURL(gitignoreFilename);
+		const options = { root: urlDirname(gitignoreFilename).href };
+		const globMatcher = new GlobMatcher(content.split(/\r?\n/g).map((glob, index) => ({
+			glob: glob.replace(/^#.*/, ""),
+			source: gitignoreFilename.toString(),
+			line: index + 1
+		})).filter((g) => !!g.glob), options);
+		return new GitIgnoreFile(globMatcher, gitignoreFilename);
+	}
+	static async loadGitignore(gitignore, vfs) {
+		gitignore = toFileURL(gitignore);
+		const file = await vfs.readFile(gitignore, "utf8");
+		return this.parseGitignore(file.getText(), gitignore);
+	}
 };
 /**
-* Converts a JS value into a specialized flatted string.
-* @param {any} value
-* @param {((this: any, key: string, value: any) => any) | (string | number)[] | null | undefined} [replacer]
-* @param {string | number | undefined} [space]
-* @returns {string}
+* A collection of nested GitIgnoreFiles to be evaluated from top to bottom.
 */
-const stringify = (value, replacer, space) => {
-	const $ = replacer && typeof replacer === object ? (k, v) => k === "" || -1 < replacer.indexOf(k) ? v : void 0 : replacer || noop;
-	const known = /* @__PURE__ */ new Map();
-	const input = [];
-	const output = [];
-	let i = +set(known, input, $.call({ "": value }, "", value));
-	let firstRun = !i;
-	while (i < input.length) {
-		firstRun = true;
-		output[i] = $stringify(input[i++], replace, space);
+var GitIgnoreHierarchy = class {
+	gitIgnoreChain;
+	constructor(gitIgnoreChain) {
+		this.gitIgnoreChain = gitIgnoreChain;
+		mustBeHierarchical(gitIgnoreChain);
 	}
-	return "[" + output.join(",") + "]";
-	function replace(key, value) {
-		if (firstRun) {
-			firstRun = !firstRun;
-			return value;
+	isIgnored(file) {
+		for (const git of this.gitIgnoreChain) if (git.isIgnored(file)) return true;
+		return false;
+	}
+	/**
+	* Check to see which `.gitignore` file ignored the given file.
+	* @param file - fsPath to check.
+	* @returns IsIgnoredExResult of the match or undefined if there was no match.
+	*/
+	isIgnoredEx(file) {
+		for (const git of this.gitIgnoreChain) {
+			const r = git.isIgnoredEx(file);
+			if (r.matched) return r;
 		}
-		const after = $.call(this, key, value);
-		switch (typeof after) {
-			case object: if (after === null) return after;
-			case primitive: return known.get(after) || set(known, input, after);
-		}
-		return after;
+	}
+	getGlobPatters() {
+		return this.gitIgnoreChain.flatMap((gf) => gf.getGlobPatters());
+	}
+	getGlobs(relativeTo) {
+		return this.gitIgnoreChain.flatMap((gf) => gf.getGlobs(relativeTo));
 	}
 };
-// ../node_modules/.pnpm/cspell@10.5.2/node_modules/cspell/dist/esm/application-DLk5_3HR.js
+async function loadGitIgnore(dir, vfs) {
+	dir = toFileDirURL(dir);
+	if (!dir.pathname.startsWith("/")) return void 0;
+	vfs ??= getDefaultVirtualFs().getFS(dir);
+	const file = new URL(".gitignore", dir);
+	try {
+		return await GitIgnoreFile.loadGitignore(file, vfs);
+	} catch {
+		return;
+	}
+}
+function mustBeHierarchical(chain) {
+	let root = "";
+	for (const file of chain) {
+		if (!file.root.startsWith(root)) throw new Error("Hierarchy violation - files are not nested");
+		root = file.root;
+	}
+}
+function globToString(glob, relativeToDir) {
+	if (glob.isGlobalPattern) return glob.glob;
+	relativeToDir = toFileDirURL(relativeToDir);
+	const root = toFileDirURL(glob.root);
+	if (isParentOf(root, relativeToDir) && glob.glob.startsWith("**/")) return glob.glob;
+	const base = makeRelativeTo(root, relativeToDir);
+	if (base === void 0) return void 0;
+	return (base ? base + "/" : "") + glob.glob;
+}
+// ../node_modules/.pnpm/cspell-gitignore@10.7.0/node_modules/cspell-gitignore/dist/gitmodules.js
+/**
+* Read the submodule folders listed in a repository's `.gitmodules` file.
+* @param repoRoot - the repository's root directory.
+* @param vfs - file system to read with.
+* @returns the URLs of the submodule folders, as strings, empty when there is no `.gitmodules` file.
+*/
+async function readSubmoduleFolders(repoRoot, vfs) {
+	const fs = vfs || getDefaultVirtualFs().getFS(repoRoot);
+	try {
+		const file = await fs.readFile(new URL(".gitmodules", repoRoot), "utf8");
+		return new Set(parseSubmodulePaths(file.getText()).map((p) => toFileDirURL(toFileURL(p, repoRoot)).href));
+	} catch {
+		return /* @__PURE__ */ new Set();
+	}
+}
+/**
+* Extract the `path` values of the `[submodule]` sections of a `.gitmodules` file.
+* @param content - the text of the file, in git's config format.
+* @returns the paths, relative to the repository root.
+*/
+function parseSubmodulePaths(content) {
+	const paths = [];
+	let inSubmodule = false;
+	for (const line of content.split("\n").map((text) => text.trim())) {
+		if (line.startsWith("[")) {
+			inSubmodule = line.toLowerCase().startsWith("[submodule");
+			continue;
+		}
+		if (!inSubmodule) continue;
+		const path = line.match(/^path\s*=\s*(.*)$/)?.[1].replace(/^"(.*)"$/, "$1");
+		if (path) paths.push(path);
+	}
+	return paths;
+}
+// ../node_modules/.pnpm/cspell-gitignore@10.7.0/node_modules/cspell-gitignore/dist/GitIgnore.js
+/**
+* Class to cache and process `.gitignore` file queries.
+*/
+var GitIgnore = class {
+	resolvedGitIgnoreHierarchies = /* @__PURE__ */ new Map();
+	knownGitIgnoreHierarchies = /* @__PURE__ */ new Map();
+	/** The submodule folders of each repository, by the href of its root. */
+	submoduleFolders = /* @__PURE__ */ new Map();
+	_roots;
+	_sortedRoots;
+	_vfs;
+	/**
+	* @param roots - (search roots) an optional array of root paths to prevent searching for `.gitignore` files above the root.
+	*   If a file is under multiple roots, the closest root will apply. If a file is not in a repository and not under
+	*   any root, then the search for `.gitignore` will go all the way to the system root of the file.
+	*
+	*   The search stops at the root of the file's git repository (a directory with a `.git` directory or file), as
+	*   git does. A repository nested below a root is seen from the repository around it: if that repository's
+	*   `.gitignore` files ignore its folder, it is ignored, unless `.gitmodules` lists it as a submodule.
+	*/
+	constructor(roots = [], vfs) {
+		this._vfs = vfs;
+		this._sortedRoots = resolveAndSortRoots(roots);
+		this._roots = new Set(this._sortedRoots);
+	}
+	findResolvedGitIgnoreHierarchy(directory) {
+		return this.resolvedGitIgnoreHierarchies.get(toFileDirURL(directory).href);
+	}
+	isIgnoredQuick(file) {
+		const uFile = toFileURL(file);
+		return this.findResolvedGitIgnoreHierarchy(getDir(uFile))?.isIgnored(uFile);
+	}
+	async isIgnored(file) {
+		const uFile = toFileURL(file);
+		return (await this.findGitIgnoreHierarchy(getDir(uFile))).isIgnored(uFile);
+	}
+	async isIgnoredEx(file) {
+		const uFile = toFileURL(file);
+		return (await this.findGitIgnoreHierarchy(getDir(uFile))).isIgnoredEx(uFile);
+	}
+	async findGitIgnoreHierarchy(directory) {
+		directory = toFileDirURL(directory).href;
+		const known = this.knownGitIgnoreHierarchies.get(directory);
+		if (known) return known;
+		const find = this._findGitIgnoreHierarchy(directory);
+		this.knownGitIgnoreHierarchies.set(directory, find);
+		const found = await find;
+		this.resolvedGitIgnoreHierarchies.set(directory, found);
+		return find;
+	}
+	filterOutIgnored(files) {
+		const iter = this.filterOutIgnoredAsync(files);
+		return isAsyncIterable(files) ? iter : asyncIterableToArray(iter);
+	}
+	async *filterOutIgnoredAsync(files) {
+		for await (const file of files) if (!(this.isIgnoredQuick(file) ?? await this.isIgnored(file))) yield file;
+	}
+	get roots() {
+		return this._sortedRoots;
+	}
+	addRoots(roots) {
+		const rootsToAdd = roots.map((r) => toFileDirURL(r).href).filter((r) => !this._roots.has(r));
+		if (!rootsToAdd.length) return;
+		rootsToAdd.forEach((r) => this._roots.add(r));
+		this._sortedRoots = resolveAndSortRoots([...this._roots]);
+		this.cleanCachedEntries();
+	}
+	peekGitIgnoreHierarchy(directory) {
+		directory = toFileDirURL(directory).href;
+		return this.knownGitIgnoreHierarchies.get(directory);
+	}
+	async getGlobs(directory) {
+		return (await this.findGitIgnoreHierarchy(directory)).getGlobs(directory);
+	}
+	cleanCachedEntries() {
+		this.knownGitIgnoreHierarchies.clear();
+		this.resolvedGitIgnoreHierarchies.clear();
+	}
+	async _findGitIgnoreHierarchy(directory) {
+		directory = toFileDirURL(directory);
+		const root = this.determineRoot(directory);
+		const parent = urlDirname(directory);
+		const hasParent = parent.href !== directory.href && isParentOf(root, parent);
+		let parentHierarchy;
+		if (hasParent && !await isRepoRoot(directory, this._vfs)) parentHierarchy = await this.findGitIgnoreHierarchy(parent);
+		else if (hasParent && this._roots.has(root)) {
+			const outer = await this.findGitIgnoreHierarchy(parent);
+			if (outer.isIgnored(directory) && !await this.isSubmodule(directory, parent, outer)) return outer;
+		}
+		const git = await loadGitIgnore(directory, this._vfs);
+		if (!git) return parentHierarchy || new GitIgnoreHierarchy([]);
+		return new GitIgnoreHierarchy(parentHierarchy ? [...parentHierarchy.gitIgnoreChain, git] : [git]);
+	}
+	async isSubmodule(directory, parent, outer) {
+		const repoRoot = await findRepoRootUrl(parent, this._vfs);
+		if (!repoRoot || outer.isIgnored(repoRoot)) return false;
+		let folders = this.submoduleFolders.get(repoRoot.href);
+		if (!folders) {
+			folders = readSubmoduleFolders(repoRoot, this._vfs);
+			this.submoduleFolders.set(repoRoot.href, folders);
+		}
+		return (await folders).has(directory.href);
+	}
+	determineRoot(directory) {
+		const uDir = toFileDirURL(directory);
+		const roots = this.roots;
+		for (let i = roots.length - 1; i >= 0; --i) {
+			const r = roots[i];
+			if (uDir.href.startsWith(r)) return r;
+		}
+		return uDir.pathname.startsWith("/") ? new URL("/", uDir).href : uDir.href;
+	}
+};
+/**
+* Convert the roots into urls strings.
+* @param roots
+* @returns
+*/
+function resolveAndSortRoots(roots) {
+	const sortedRoots = roots.map((a) => toFileDirURL(a).href);
+	sortRoots(sortedRoots);
+	Object.freeze(sortedRoots);
+	return sortedRoots;
+}
+function getDir(file) {
+	return urlDirname(toFileURL(file));
+}
+/**
+* Sorts root paths based upon their length.
+* @param roots - array to be sorted
+*/
+function sortRoots(roots) {
+	roots.sort((a, b) => a.length - b.length || a.localeCompare(b));
+	return roots;
+}
+function isAsyncIterable(i) {
+	return typeof i[Symbol.asyncIterator] === "function";
+}
+async function asyncIterableToArray(iter) {
+	const r = [];
+	for await (const t of iter) r.push(t);
+	return r;
+}
+// ../node_modules/.pnpm/cspell@10.7.0/node_modules/cspell/dist/esm/application-DpBCJl6m.js
 var ImplChannel = class {
 	stream;
 	constructor(stream) {
@@ -47646,6 +48054,12 @@ var IOError = class extends ApplicationError {
 		return this.cause.code === "ENOENT";
 	}
 };
+/**
+* For a user's mistake: the CLI prints only the message, with no stack.
+*/
+function applicationAssert(value, message) {
+	if (!value) throw new ApplicationError(message);
+}
 function toError$1(e) {
 	if (isError(e)) return e;
 	if (isErrorLike(e)) {
@@ -48410,526 +48824,92 @@ function assertCheckTemplate(template) {
 function getFeatureFlags() {
 	return getSystemFeatureFlags();
 }
-const environmentKeys = {
-	CSPELL_ENABLE_DICTIONARY_LOGGING: "CSPELL_ENABLE_DICTIONARY_LOGGING",
-	CSPELL_ENABLE_DICTIONARY_LOG_FILE: "CSPELL_ENABLE_DICTIONARY_LOG_FILE",
-	CSPELL_ENABLE_DICTIONARY_LOG_FIELDS: "CSPELL_ENABLE_DICTIONARY_LOG_FIELDS",
-	CSPELL_GLOB_ROOT: "CSPELL_GLOB_ROOT",
-	CSPELL_CONFIG_PATH: "CSPELL_CONFIG_PATH",
-	CSPELL_DEFAULT_CONFIG_PATH: "CSPELL_DEFAULT_CONFIG_PATH",
-	CSPELL_FOLLOW_SYMLINKS: "CSPELL_FOLLOW_SYMLINKS",
-	CSPELL_GLOB_SYMLINKS: "CSPELL_GLOB_SYMLINKS"
-};
-function setEnvironmentVariable(key, value) {
-	process.env[key] = value;
+/**
+* The cache's context tag for a run, so a cached result is only reused by a run with the same options.
+* `undefined` when none are set.
+*/
+function calcCacheFingerprint(options, root) {
+	const { languageId, locale, report, showSuggestions, validateDirectives, stopConfigSearchAt, configUrls, configSearch, defaultConfiguration, dictionary, disableDictionary, forceCheck, maxFileSize } = options;
+	const values = {
+		languageId: languageId || void 0,
+		locale: locale || void 0,
+		report: report || void 0,
+		showSuggestions,
+		validateDirectives,
+		stopConfigSearchAt: stopConfigSearchAt?.length ? relativeStopFolders(stopConfigSearchAt, root) : void 0,
+		config: configUrls?.length ? configUrls.map((url) => relativeConfigPath(url, root)) : void 0,
+		configSearch: configSearch === false ? false : void 0,
+		defaultConfiguration: defaultConfiguration === false ? false : void 0,
+		dictionary: dictionary?.length ? dictionary : void 0,
+		disableDictionary: disableDictionary?.length ? disableDictionary : void 0,
+		forceCheck: forceCheck || void 0,
+		maxFileSize: maxFileSize || void 0
+	};
+	const json = JSON.stringify(values);
+	return json === "{}" ? void 0 : json;
 }
-function getEnvironmentVariable(key) {
-	return process.env[key];
+function relativeStopFolders(folders, root) {
+	return folders.map((folder) => relativeToRoot(toFilePathOrHref(folder), root)).sort();
 }
-function truthy(value) {
-	switch (value?.toLowerCase().trim()) {
-		case "t":
-		case "true":
-		case "on":
-		case "yes":
-		case "1": return true;
-	}
-	return false;
-}
-let _dirname;
-try {
-	if (typeof import.meta.url !== "string") throw new TypeError("assert");
-	_dirname = fileURLToPath(new URL(".", import.meta.url));
-} catch {
-	_dirname = __dirname;
-}
-const pkgDir = _dirname;
-const npmPackage = {
-	name: "cspell",
-	version: "10.5.2",
-	engines: { node: ">=22.18.0" }
-};
-function filterFeatureIssues(features, issue, reportOptions) {
-	if (issue.issueType === IssueType.directive) return features?.issueType && reportOptions?.validateDirectives || false;
-	if (features?.unknownWords) return true;
-	if (!reportOptions) return true;
-	if (issue.isFlagged || !reportOptions.unknownWords || reportOptions.unknownWords === unknownWordsChoices.ReportAll) return true;
-	if (issue.hasPreferredSuggestions && reportOptions.unknownWords !== unknownWordsChoices.ReportFlagged) return true;
-	if (issue.hasSimpleSuggestions && reportOptions.unknownWords === unknownWordsChoices.ReportSimple) return true;
-	return false;
-}
-function handleIssue(reporter, issue, reportOptions) {
-	if (!reporter.issue) return;
-	if (!filterFeatureIssues(reporter.features, issue, reportOptions)) return;
-	if (!reporter.features?.contextGeneration && !issue.context) {
-		issue = { ...issue };
-		issue.context = issue.line;
-	}
-	return reporter.issue(issue, reportOptions);
+function relativeConfigPath(url, root) {
+	const filePath = toFilePathOrHref(url);
+	return isUrlLike(filePath) ? filePath : relativeToRoot(filePath, root);
 }
 /**
-* Loads reporter modules configured in cspell config file
+* Relative to the root with `/` separators, so a shared cache matches on another machine.
 */
-async function loadReporters(reporters, defaultReporter, config) {
-	async function loadReporter(reporterSettings) {
-		if (reporterSettings === "default") return defaultReporter;
-		if (!Array.isArray(reporterSettings)) reporterSettings = [reporterSettings];
-		const [moduleName, settings] = reporterSettings;
-		try {
-			const { getReporter } = await dynamicImportFrom(moduleName, [process.cwd(), pkgDir]);
-			return getReporter(settings, config);
-		} catch (e) {
-			throw new ApplicationError(`Failed to load reporter ${moduleName}: ${toError$1(e).message}`);
-		}
-	}
-	reporters = !reporters || !reporters.length ? ["default"] : [...reporters];
-	return (await Promise.all(reporters.map(loadReporter))).filter((v) => v !== void 0);
+function relativeToRoot(file, root) {
+	return Path.relative(root, file).split(Path.sep).join("/") || ".";
 }
-function finalizeReporter(reporter) {
-	if (!reporter) return void 0;
-	if (reporterIsFinalized(reporter)) return reporter;
+const DEFAULT_CACHE_LOCATION = ".cspellcache";
+const versionSuffix = "";
+/**
+* The cache settings for a lint run.
+* @param config - The run's settings, merged with the command line.
+* @param options - The command-line options, plus the loaded config file and the search stops for the context tag.
+* @param root - Command-line paths are relative to it.
+* @param version - The cspell version.
+*/
+async function calcCacheSettings(config, options, root, version) {
+	const cs = config.cache ?? {};
+	const useCache = options.cache ?? cs.useCache ?? false;
+	const cacheLocation = await resolveCacheLocation(Path.resolve(root, options.cacheLocation ?? cs.cacheLocation ?? ".cspellcache"));
+	const cacheStrategy = options.cacheStrategy ?? cs.cacheStrategy ?? "content";
+	const cacheFormat = options.cacheFormat ?? cs.cacheFormat ?? "universal";
+	const optionals = {};
+	if (options.cacheReset) optionals.reset = true;
+	const contextTag = calcCacheFingerprint({
+		...options,
+		configSearch: !config.noConfigSearch,
+		defaultConfiguration: config.loadDefaultConfiguration ?? true
+	}, root);
+	if (contextTag) optionals.contextTag = contextTag;
 	return {
-		issue: (...params) => reporter.issue?.(...params),
-		info: (...params) => reporter.info?.(...params),
-		debug: (...params) => reporter.debug?.(...params),
-		progress: (...params) => reporter.progress?.(...params),
-		error: (...params) => reporter.error?.(...params),
-		result: (...params) => reporter.result?.(...params),
-		features: reporter.features
+		...optionals,
+		useCache,
+		cacheLocation,
+		cacheStrategy,
+		version: normalizeVersion(version),
+		cacheFormat
 	};
 }
-function reporterIsFinalized(reporter) {
-	return !!reporter && reporter.features && typeof reporter.issue === "function" && typeof reporter.info === "function" && typeof reporter.debug === "function" && typeof reporter.error === "function" && typeof reporter.progress === "function" && typeof reporter.result === "function" || false;
-}
-const reportIssueOptionsKeyMap = {
-	unknownWords: "unknownWords",
-	validateDirectives: "validateDirectives",
-	showContext: "showContext"
-};
-function setValue(options, key, value) {
-	if (value !== void 0) options[key] = value;
-}
-function extractReporterIssueOptions(settings) {
-	const src = settings;
-	const options = {};
-	for (const key in reportIssueOptionsKeyMap) {
-		const k = key;
-		setValue(options, k, src[k]);
-	}
-	return options;
-}
-function mergeReportIssueOptions(a, b) {
-	const options = extractReporterIssueOptions(a);
-	if (!b) return options;
-	for (const key in reportIssueOptionsKeyMap) {
-		const k = key;
-		setValue(options, k, b[k]);
-	}
-	return options;
-}
-var LintReporter = class {
-	defaultReporter;
-	#reporters = [];
-	#config;
-	#finalized = false;
-	constructor(defaultReporter, config) {
-		this.defaultReporter = defaultReporter;
-		this.#config = config;
-		if (defaultReporter) this.#reporters.push(finalizeReporter(defaultReporter));
-	}
-	get config() {
-		return this.#config;
-	}
-	set config(config) {
-		assert$3(!this.#finalized, "Cannot change the configuration of a finalized reporter");
-		this.#config = config;
-	}
-	issue(issue, reportOptions) {
-		for (const reporter of this.#reporters) handleIssue(reporter, issue, reportOptions);
-	}
-	info(...params) {
-		for (const reporter of this.#reporters) reporter.info(...params);
-	}
-	debug(...params) {
-		for (const reporter of this.#reporters) reporter.debug(...params);
-	}
-	error(...params) {
-		for (const reporter of this.#reporters) reporter.error(...params);
-	}
-	progress(...params) {
-		for (const reporter of this.#reporters) reporter.progress(...params);
-	}
-	async result(result) {
-		await Promise.all(this.#reporters.map((reporter) => reporter.result?.(result)));
-	}
-	get features() {
-		return {
-			unknownWords: true,
-			issueType: true
-		};
-	}
-	async loadReportersAndFinalize(reporters) {
-		assert$3(!this.#finalized, "Cannot change the configuration of a finalized reporter");
-		const loaded = await loadReporters(reporters, this.defaultReporter, this.config);
-		this.#reporters = [...new Set(loaded)].map((reporter) => finalizeReporter(reporter));
-	}
-	emitProgressBegin(filename, fileNum, fileCount) {
-		this.progress({
-			type: "ProgressFileBegin",
-			fileNum,
-			fileCount,
-			filename
-		});
-	}
-	emitProgressComplete(filename, fileNum, fileCount, result) {
-		const numIssues = result.issues.filter((issue) => filterFeatureIssues({ issueType: true }, issue, result.reportIssueOptions)).length;
-		for (const reporter of this.#reporters) {
-			const progress = clean({
-				type: "ProgressFileComplete",
-				fileNum,
-				fileCount,
-				filename,
-				elapsedTimeMs: result.elapsedTimeMs,
-				processed: result.processed,
-				skippedReason: result.skippedReason,
-				numErrors: numIssues || result.errors,
-				cached: result.cached,
-				perf: result.perf,
-				issues: reporter.features && result.issues,
-				reportIssueOptions: reporter.features && result.reportIssueOptions
-			});
-			reporter.progress(progress);
-		}
-		result.issues.forEach((issue) => this.issue(issue, result.reportIssueOptions));
-		return numIssues;
-	}
-};
-var ReportItemCollector = class {
-	#collection;
-	constructor(collection) {
-		this.#collection = collection;
-	}
-	get #items() {
-		if (!this.#collection.reportItems) this.#collection.reportItems = [];
-		return this.#collection.reportItems;
-	}
-	get items() {
-		return this.#collection.reportItems;
-	}
-	info(...params) {
-		this.#items.push({
-			type: "info",
-			payload: params
-		});
-	}
-	debug(...params) {
-		this.#items.push({
-			type: "debug",
-			payload: params
-		});
-	}
-	error(...params) {
-		this.#items.push({
-			type: "error",
-			payload: params
-		});
-	}
-};
-function replayReportItems(reportItemsCollection, reporter) {
-	const items = reportItemsCollection.reportItems;
-	if (!items) return;
-	for (const item of items) switch (item.type) {
-		case "info":
-			reporter.info(...item.payload);
-			break;
-		case "debug":
-			reporter.debug(...item.payload);
-			break;
-		case "error": reporter.error(...item.payload);
-	}
-}
-const asyncMap = operators.opMapAsync;
-operators.opFilterAsync;
-const asyncAwait = operators.opAwaitAsync;
-const asyncFlatten = operators.opFlattenAsync;
-const defaultExcludeGlobs = ["node_modules/**"];
-/**
-*
-* @param pattern - glob patterns and NOT file paths. It can be a file path turned into a glob.
-* @param options - search options.
-*/
-async function globP(pattern, options) {
-	const cwd = options?.root || options?.cwd || process.cwd();
-	const ignore = (typeof options?.ignore === "string" ? [options.ignore] : options?.ignore)?.filter((g) => !g.startsWith("../"));
-	const onlyFiles = options?.nodir;
-	const dot = options?.dot;
-	const patterns = typeof pattern === "string" ? [pattern] : pattern;
-	const useOptions = clean({
-		cwd,
-		onlyFiles,
-		dot,
-		ignore,
-		absolute: true,
-		followSymbolicLinks: options?.followSymlinks ?? false,
-		expandDirectories: false
-	});
-	const compare = new Intl.Collator("en").compare;
-	return (await glob(patterns, useOptions)).sort(compare).map((absFilename) => path.relative(cwd, absFilename));
-}
-function calcGlobs(commandLineExclude) {
-	const commandLineExcludes = {
-		globs: [...new Set((commandLineExclude || []).flatMap((glob) => glob.split(/(?<!\\)\s+/g)).map((g) => g.replaceAll("\\ ", " ")))],
-		source: "arguments"
-	};
-	const defaultExcludes = {
-		globs: defaultExcludeGlobs,
-		source: "default"
-	};
-	return commandLineExcludes.globs.length ? commandLineExcludes : defaultExcludes;
-}
-function extractPatterns(globs) {
-	return globs.reduce((info, g) => {
-		const source = g.source;
-		const patterns = g.matcher.patternsNormalizedToRoot;
-		return [...info, ...patterns.map((glob) => ({
-			glob,
-			source
-		}))];
-	}, []);
-}
-function calcExcludeGlobInfo(root, commandLineExclude) {
-	commandLineExclude = typeof commandLineExclude === "string" ? [commandLineExclude] : commandLineExclude;
-	const choice = calcGlobs(commandLineExclude);
-	return [{
-		matcher: new GlobMatcher(choice.globs, {
-			root,
-			dot: true
-		}),
-		source: choice.source
-	}];
-}
-/**
-* Build GlobMatcher from command line or config file globs.
-* @param globs Glob patterns or file paths
-* @param root - directory to use as the root
-*/
-function buildGlobMatcher(globs, root, isExclude) {
-	return new GlobMatcher(globs.map((g) => {
-		return {
-			source: typeof g === "string" ? "command line" : void 0,
-			...fileOrGlobToGlob(g, root)
-		};
-	}), {
-		root,
-		mode: isExclude ? "exclude" : "include"
-	});
-}
-function extractGlobsFromMatcher(globMatcher) {
-	return globMatcher.patternsNormalizedToRoot.map((g) => g.glob);
-}
-function normalizeGlobsToRoot(globs, root, isExclude) {
-	return [globs.filter((g) => typeof g === "string" && isPossibleUrlRegExp.test(g)), extractGlobsFromMatcher(buildGlobMatcher(globs.filter((g) => typeof g !== "string" || !isPossibleUrlRegExp.test(g)), root, isExclude))].flat();
-}
-const isPossibleGlobRegExp = /[()*?[{}]/;
-const isPossibleUrlRegExp = /^[\d_a-z-]{3,}:\/\//;
-/**
-* If a 'glob' is a path to a directory, then append `**` so that
-* directory searches work.
-* @param glob - a glob, file, or directory
-* @param root - root to use.
-* @returns `**` is appended directories.
-*/
-async function adjustPossibleDirectory(glob, root) {
-	const g = typeof glob === "string" ? {
-		glob,
-		root
-	} : {
-		glob: glob.glob,
-		root: glob.root ?? root
-	};
-	if (isPossibleGlobRegExp.test(g.glob)) return glob;
-	if (isPossibleUrlRegExp.test(g.glob)) return glob;
-	const dirPath = path.resolve(g.root, g.glob);
+async function resolveCacheLocation(cacheLocation) {
 	try {
-		if ((await promises.stat(dirPath)).isDirectory()) {
-			const useGlob = globInFolder(posixPath(g.glob), "**");
-			return typeof glob === "string" ? useGlob : {
-				...glob,
-				glob: useGlob
-			};
-		}
-	} catch {
-		return glob;
-	}
-	return glob;
-}
-function posixPath(p) {
-	return path.sep === "\\" ? p.replaceAll("\\", "/") : p;
-}
-async function normalizeFileOrGlobsToRoot(globs, root) {
-	return normalizeGlobsToRoot(await Promise.all(globs.map((g) => adjustPossibleDirectory(g, root))), root, false);
-}
-async function* readStdin() {
-	const rl = readline.createInterface(process.stdin);
-	try {
-		yield* rl;
-	} catch (e) {
-		if (!isReadlineClosedError(e)) throw e;
-	}
-}
-function isReadlineClosedError(e) {
-	return e instanceof Error && e.message.includes("closed");
-}
-function isStdinUrl(url) {
-	if (url instanceof URL) return url.protocol === STDINProtocol;
-	return url.startsWith(STDINProtocol);
-}
-/**
-* Normalize and resolve a stdin url.
-* @param url - stdin url to resolve.
-* @param cwd - file path to resolve relative paths against.
-* @returns
-*/
-function resolveStdinUrl(url, cwd) {
-	assert$3(url.startsWith(STDINProtocol), `Expected url to start with ${STDINProtocol}`);
-	const path = decodeURIComponent(url).slice(6).replace(/^\/\//, "").replace(/^\/([a-z]:)/i, "$1");
-	const fileUrl = toFileURL(path, cwd);
-	return new URL(fileUrl.toString().replace(/^file:/, STDINProtocol) + (path ? "" : "/"));
-}
-function fileInfoToDocument(fileInfo, languageId, locale) {
-	const { filename, text } = fileInfo;
-	languageId = languageId || void 0;
-	locale = locale || void 0;
-	const uri = filenameToUrl(filename);
-	if (uri.href.startsWith("stdin:")) return clean({
-		uri: uri.href,
-		text,
-		languageId,
-		locale
-	});
-	return fileToDocument(uri.href, text, languageId, locale);
-}
-function filenameToUrl(filename, cwd = ".") {
-	if (filename instanceof URL) return filename;
-	const cwdURL = toFileDirURL(cwd);
-	if (filename === "stdin") return new URL("stdin:///");
-	if (isStdinUrl(filename)) return new URL(resolveStdinUrl(filename, cwd));
-	return toFileURL(filename, cwdURL);
-}
-function filenameToUri(filename, cwd) {
-	return toURL$2(filenameToUrl(filename, cwd));
-}
-function isBinaryFile(url) {
-	if (url.protocol.startsWith("stdin")) return false;
-	return isBinaryFile$1(url);
-}
-function resolveFilenameToUrl(filename, cwd) {
-	if (filename instanceof URL) return filename;
-	if (filename === "stdin") return new URL(STDINUrlPrefix);
-	if (filename.startsWith("file:///")) return new URL(filename);
-	const cwdUrl = toFileDirURL(cwd || process.cwd());
-	if (filename.startsWith("file://")) return new URL(filename.slice(7), cwdUrl);
-	if (isStdinUrl(filename)) return resolveStdinUrl(filename, cwdUrl);
-	return toFileURL(filename, cwdUrl);
-}
-function resolveFilename(filename, cwd) {
-	return toFilePathOrHref(resolveFilenameToUrl(filename, cwd));
-}
-function readFileInfo(filename, encoding = UTF8, handleNotFound = false) {
-	filename = resolveFilename(filename);
-	return (filename.startsWith("stdin:") ? streamConsumers.text(process.stdin) : readFileText(filename, encoding)).then((text) => ({
-		text,
-		filename
-	}), (e) => {
-		const error = toError$1(e);
-		return handleNotFound && error.code === "EISDIR" ? Promise.resolve({
-			text: "",
-			filename,
-			errorCode: error.code
-		}) : handleNotFound && error.code === "ENOENT" ? Promise.resolve({
-			text: "",
-			filename,
-			errorCode: error.code
-		}) : Promise.reject(new IOError(`Error reading file: "${filename}"`, error));
-	});
-}
-async function getFileSize(filename) {
-	const s = await getStat(filename);
-	if (!(s instanceof Error)) return s.size;
-	throw s;
-}
-function readFile(filename, encoding = UTF8) {
-	return readFileInfo(filename, encoding).then((info) => info.text);
-}
-/**
-* Looks for matching glob patterns or stdin
-* @param globPatterns patterns or stdin
-*/
-async function findFiles(globPatterns, options) {
-	const stdin = [];
-	const globPats = globPatterns.filter((filename) => !isStdin(filename) && !filename.startsWith("file://") ? true : (stdin.push(filename), false));
-	const globResults = globPats.length ? await globP(globPats, options) : [];
-	const cwd = options.cwd || process.cwd();
-	return [...stdin, ...globResults].map((filename) => resolveFilename(filename, cwd));
-}
-const resolveFilenames = asyncMap(resolveFilename);
-/**
-* Read
-* @param listFiles - array of file paths to read that will contain a list of files. Paths contained in each
-*   file will be resolved relative to the containing file.
-* @returns - a list of files to be processed.
-*/
-function readFileListFiles(listFiles) {
-	let useStdin = false;
-	const found = pipeAsync(listFiles.filter((file) => {
-		const isStdin = file === "stdin";
-		useStdin = useStdin || isStdin;
-		return !isStdin;
-	}), asyncMap((file) => readFileListFile(file)), asyncAwait(), asyncFlatten());
-	const stdin = useStdin ? readStdin() : [];
-	return pipeAsync(toAsyncIterable(found, stdin), resolveFilenames);
-}
-/**
-* Read a `listFile` and return the containing file paths resolved relative to the `listFile`.
-* @param listFiles - array of file paths to read that will contain a list of files. Paths contained in each
-*   file will be resolved relative to the containing file.
-* @returns - a list of files to be processed.
-*/
-async function readFileListFile(listFile) {
-	try {
-		const relTo = path.resolve(path.dirname(listFile));
-		return (await readFile(listFile)).split("\n").map((a) => a.trimEnd()).filter((a) => !!a).map((file) => path.resolve(relTo, file));
+		if ((await stat$1(cacheLocation)).isFile()) return cacheLocation;
+		return Path.join(cacheLocation, DEFAULT_CACHE_LOCATION);
 	} catch (err) {
-		throw toApplicationError(err, `Error reading file list from: "${listFile}"`);
+		if (isErrorLike(err) && err.code === "ENOENT") return cacheLocation;
+		throw err;
 	}
 }
-function isStdin(filename) {
-	return filename === "stdin" || isStdinUrl(filename);
-}
-async function isFile(filename) {
-	if (isStdin(filename)) return true;
-	try {
-		return (await promises.stat(filename)).isFile();
-	} catch {
-		return false;
-	}
-}
-async function isDir(filename) {
-	try {
-		return (await promises.stat(filename)).isDirectory();
-	} catch {
-		return false;
-	}
-}
-function isNotDir(filename) {
-	return isDir(filename).then((a) => !a);
-}
-function relativeToCwd(filename, cwd = process.cwd()) {
-	const urlCwd = toFileDirURL(cwd);
-	const url = toFileURL(filename, urlCwd);
-	const rel = urlRelative(urlCwd, url);
-	if (rel.startsWith("..")) return toFilePathOrHref(url);
-	return rel;
+/**
+* Normalizes the version and return only `major.minor + versionSuffix`
+* @param version The cspell semantic version.
+*/
+function normalizeVersion(version) {
+	const parts = version.split(".").slice(0, 2);
+	assert$3(parts.length === 2);
+	return parts.join(".") + versionSuffix;
 }
 var FlatCache = class {
 	cacheFilename;
@@ -49183,7 +49163,7 @@ const META_DATA_VERSION_SUFFIX = "-1-" + Object.keys({
 	d: "d"
 }).join("|");
 /**
-* Caches cspell results on disk
+* Stores each file's data on disk.
 */
 var DiskCache = class {
 	cacheFileLocation;
@@ -49191,64 +49171,47 @@ var DiskCache = class {
 	cspellVersion;
 	useUniversalCache;
 	fileEntryCache;
-	optionsKey;
+	contextTag;
 	cacheDir;
 	dependencyCache = /* @__PURE__ */ new Map();
 	dependencyCacheTree = {};
 	objectCollection = new ShallowObjectCollection();
-	ocCacheFileResult = new ShallowObjectCollection();
+	ocData = new ShallowObjectCollection();
 	version;
-	constructor(cacheFileLocation, useCheckSum, cspellVersion, useUniversalCache, fileEntryCache, optionsKey) {
+	constructor(cacheFileLocation, useCheckSum, cspellVersion, useUniversalCache, fileEntryCache, contextTag) {
 		this.cacheFileLocation = cacheFileLocation;
 		this.useCheckSum = useCheckSum;
 		this.cspellVersion = cspellVersion;
 		this.useUniversalCache = useUniversalCache;
 		this.fileEntryCache = fileEntryCache;
-		this.optionsKey = optionsKey;
+		this.contextTag = contextTag;
 		this.cacheDir = fileURLToPath(new URL("./", cacheFileLocation));
 		this.version = calcVersion(cspellVersion);
 	}
-	async getCachedLintResults(filename) {
+	async get(filename) {
 		filename = normalizePath(filename);
 		const fileDescriptor = await this.fileEntryCache.getFileDescriptor(filename);
 		const meta = fileDescriptor.meta;
 		const data = meta?.data;
 		const result = data?.r;
 		const versionMatches = this.version === data?.v;
-		const optionsMatch = this.optionsKey === data?.o;
-		if (fileDescriptor.notFound || fileDescriptor.changed || !meta || !result || !versionMatches || !optionsMatch || !await this.checkDependencies(data.d)) return;
+		const contextMatches = this.contextTag === data?.o;
+		if (fileDescriptor.notFound || fileDescriptor.changed || !meta || !result || !versionMatches || !contextMatches || !await this.checkDependencies(data.d)) return;
 		const dd = { ...data };
 		if (dd.d) dd.d = setTreeEntry(this.dependencyCacheTree, dd.d);
-		dd.r = dd.r && this.normalizeResult(dd.r);
+		dd.r = this.ocData.get(result);
 		meta.data = this.objectCollection.get(dd);
-		const hasErrors = !!result && (result.errors > 0 || result.configErrors > 0 || result.issues.length > 0);
-		const cached = true;
-		const shouldReadFile = hasErrors;
-		const uri = toFileURL(filename).href;
-		return {
-			...result,
-			issues: result.issues.map((issue) => ({
-				...issue,
-				uri
-			})),
-			elapsedTimeMs: void 0,
-			fileInfo: shouldReadFile ? await readFileInfo(filename) : { filename },
-			cached
-		};
+		return dd.r;
 	}
-	async setCachedLintResults({ fileInfo, elapsedTimeMs: _, cached: __, ...result }, dependsUponFiles) {
-		const fileDescriptor = await this.fileEntryCache.getFileDescriptor(fileInfo.filename);
+	async set(filename, data, dependsUponFiles) {
+		const fileDescriptor = await this.fileEntryCache.getFileDescriptor(filename);
 		const meta = fileDescriptor.meta;
 		if (fileDescriptor.notFound || !meta) return;
-		const issues = result.issues.map(({ uri: _, ...issue }) => issue);
 		meta.data = this.objectCollection.get({
 			v: this.version,
-			r: this.normalizeResult({
-				...result,
-				issues
-			}),
+			r: this.ocData.get(data),
 			d: await this.calcDependencyHashes(dependsUponFiles),
-			...this.optionsKey ? { o: this.optionsKey } : {}
+			...this.contextTag ? { o: this.contextTag } : {}
 		});
 	}
 	async reconcile() {
@@ -49259,18 +49222,7 @@ var DiskCache = class {
 		this.dependencyCache.clear();
 		this.dependencyCacheTree = {};
 		this.objectCollection = new ShallowObjectCollection();
-		this.ocCacheFileResult = new ShallowObjectCollection();
-	}
-	normalizeResult(result) {
-		const { issues, processed, errors, configErrors, reportIssueOptions, ...rest } = result;
-		if (!Object.keys(rest).length) return this.ocCacheFileResult.get(result);
-		return this.ocCacheFileResult.get({
-			issues,
-			processed,
-			errors,
-			configErrors,
-			reportIssueOptions
-		});
+		this.ocData = new ShallowObjectCollection();
 	}
 	async calcDependencyHashes(dependsUponFiles) {
 		dependsUponFiles.sort();
@@ -49350,8 +49302,8 @@ async function getDependencyForUrl(remoteUrl) {
 		};
 	}
 }
-async function createDiskCache(cacheFileLocation, useCheckSum, cspellVersion, useUniversalCache, optionsKey) {
-	return new DiskCache(cacheFileLocation, useCheckSum, cspellVersion, useUniversalCache, await createFromFile(cacheFileLocation, useCheckSum, useUniversalCache), optionsKey);
+async function createDiskCache(cacheFileLocation, useCheckSum, cspellVersion, useUniversalCache, contextTag) {
+	return new DiskCache(cacheFileLocation, useCheckSum, cspellVersion, useUniversalCache, await createFromFile(cacheFileLocation, useCheckSum, useUniversalCache), contextTag);
 }
 function getTreeEntry(tree, keys) {
 	let r = tree;
@@ -49388,14 +49340,11 @@ function normalizePath(filePath) {
 	if (sep === "/") return filePath;
 	return filePath.split(sep).join("/");
 }
-/**
-* Dummy cache implementation that should be usd if caching option is disabled.
-*/
-var DummyCache = class {
-	getCachedLintResults() {
+var NoOpFileDataCache = class {
+	get() {
 		return Promise.resolve(void 0);
 	}
-	setCachedLintResults() {
+	set() {
 		return Promise.resolve();
 	}
 	reconcile() {
@@ -49405,106 +49354,40 @@ var DummyCache = class {
 		return Promise.resolve();
 	}
 };
-const DEFAULT_CACHE_LOCATION = ".cspellcache";
-const versionSuffix = "";
 /**
-* Creates CSpellLintResultCache (disk cache if caching is enabled in config or dummy otherwise)
+* Creates a cache that stores each file's data on disk.
 */
-async function createCache(options) {
-	const { useCache, cacheLocation, cacheStrategy, reset } = options;
-	const location = toFileURL(cacheLocation);
-	const useChecksum = cacheStrategy === "content";
-	const version = normalizeVersion(options.version);
-	const useUniversal = options.cacheFormat === "universal";
-	const cache = useCache ? await createDiskCache(location, useChecksum, version, useUniversal, options.optionsKey) : new DummyCache();
+async function createDiskFileDataCache(options) {
+	const { cacheLocation, cacheStrategy, reset, version } = options;
+	const cache = await createDiskCache(toFileURL(cacheLocation), cacheStrategy === "content", version, options.cacheFormat === "universal", options.contextTag);
 	if (reset) await cache.reset();
 	return cache;
 }
-async function calcCacheSettings(config, cacheOptions, root) {
-	const cs = config.cache ?? {};
-	const useCache = cacheOptions.cache ?? cs.useCache ?? false;
-	const cacheLocation = await resolveCacheLocation(Path.resolve(root, cacheOptions.cacheLocation ?? cs.cacheLocation ?? ".cspellcache"));
-	const cacheStrategy = cacheOptions.cacheStrategy ?? cs.cacheStrategy ?? "content";
-	const cacheFormat = cacheOptions.cacheFormat ?? cs.cacheFormat ?? "universal";
-	const optionals = {};
-	if (cacheOptions.cacheReset) optionals.reset = true;
-	const optionsKey = calcOptionsKey(cacheOptions);
-	if (optionsKey) optionals.optionsKey = optionsKey;
-	return {
-		...optionals,
-		useCache,
-		cacheLocation,
-		cacheStrategy,
-		version: cacheOptions.version,
-		cacheFormat
-	};
+/**
+* Creates a cache that stores nothing.
+*/
+function createNoOpFileDataCache() {
+	return new NoOpFileDataCache();
 }
-function calcOptionsKey(cacheOptions) {
-	const { languageId, locale, report, showSuggestions, validateDirectives } = cacheOptions;
-	const set = Object.entries({
-		languageId: languageId || void 0,
-		locale: locale || void 0,
-		report: report || void 0,
-		showSuggestions,
-		validateDirectives
-	}).filter(([, value]) => value !== void 0);
-	return set.length ? JSON.stringify(Object.fromEntries(set)) : void 0;
-}
-async function resolveCacheLocation(cacheLocation) {
-	try {
-		if ((await stat$1(cacheLocation)).isFile()) return cacheLocation;
-		return Path.join(cacheLocation, DEFAULT_CACHE_LOCATION);
-	} catch (err) {
-		if (isErrorLike(err) && err.code === "ENOENT") return cacheLocation;
-		throw err;
-	}
+const asyncMap = operators.opMapAsync;
+operators.opFilterAsync;
+const asyncAwait = operators.opAwaitAsync;
+const asyncFlatten = operators.opFlattenAsync;
+function isStdinUrl(url) {
+	if (url instanceof URL) return url.protocol === STDINProtocol;
+	return url.startsWith(STDINProtocol);
 }
 /**
-* Normalizes the version and return only `major.minor + versionSuffix`
-* @param version The cspell semantic version.
+* Normalize and resolve a stdin url.
+* @param url - stdin url to resolve.
+* @param cwd - file path to resolve relative paths against.
+* @returns
 */
-function normalizeVersion(version) {
-	const parts = version.split(".").slice(0, 2);
-	assert$3(parts.length === 2);
-	return parts.join(".") + versionSuffix;
-}
-async function readConfig(configFile, root, stopConfigSearchAt) {
-	configFile ??= getEnvironmentVariable(environmentKeys.CSPELL_CONFIG_PATH);
-	if (configFile) return configFileToConfigInfo(typeof configFile === "string" ? await readConfigHandleError(configFile) : configFile);
-	const config = await searchForConfig(root, { stopSearchAt: stopConfigSearchAt });
-	const defaultConfigFile = getEnvironmentVariable(environmentKeys.CSPELL_DEFAULT_CONFIG_PATH);
-	if (!config && defaultConfigFile) {
-		const cfgFile = await readConfigFile(defaultConfigFile).catch(() => void 0);
-		if (cfgFile) return configFileToConfigInfo(cfgFile);
-	}
-	return {
-		source: config?.__importRef?.filename || "None found",
-		config: config || {}
-	};
-}
-async function configFileToConfigInfo(cfgFile) {
-	const config = await resolveConfigFileImports(cfgFile);
-	return {
-		source: toFilePathOrHref(cfgFile.url),
-		config
-	};
-}
-function readConfigFile(filename) {
-	return readConfigFile$1(filename);
-}
-async function readConfigHandleError(filename) {
-	try {
-		return await readConfigFile(filename);
-	} catch (e) {
-		const settings = { __importRef: {
-			filename: filename.toString(),
-			error: e
-		} };
-		return {
-			url: filenameToUrl(filename),
-			settings
-		};
-	}
+function resolveStdinUrl(url, cwd) {
+	assert$3(url.startsWith(STDINProtocol), `Expected url to start with ${STDINProtocol}`);
+	const path = decodeURIComponent(url).slice(6).replace(/^\/\//, "").replace(/^\/([a-z]:)/i, "$1");
+	const fileUrl = toFileURL(path, cwd);
+	return new URL(fileUrl.toString().replace(/^file:/, STDINProtocol) + (path ? "" : "/"));
 }
 function createSymlinkChecker(root) {
 	const rootPath = path.resolve(root);
@@ -49531,20 +49414,857 @@ function createSymlinkChecker(root) {
 		return false;
 	}
 	async function isGlobReachedThroughSymlink(pattern) {
-		const segments = pattern.split("/");
-		const fixed = [];
-		for (const segment of segments) {
-			if (isDynamicPattern(segment)) break;
-			fixed.push(segment);
-		}
-		const base = fixed.join("/");
+		const base = getGlobFixedPath(pattern);
 		if (!base) return false;
 		return isReachedThroughSymlink(path.resolve(rootPath, base));
 	}
+	async function isBrokenSymlink(filename) {
+		return await isSymlink(filename) && await hasMissingTarget(filename);
+	}
+	async function findBrokenSymlinkInGlob(pattern) {
+		const base = getGlobFixedPath(pattern);
+		if (!base) return void 0;
+		for (let filename = path.resolve(rootPath, base); filename !== rootPath; filename = path.dirname(filename)) {
+			if (filename === path.dirname(filename)) break;
+			const link = await promises.lstat(filename).then((stat) => stat.isSymbolicLink(), (error) => isMissingPathError(error) ? void 0 : false);
+			if (link !== void 0) return link && await hasMissingTarget(filename) ? filename : void 0;
+		}
+	}
 	return {
 		isReachedThroughSymlink,
-		isGlobReachedThroughSymlink
+		isGlobReachedThroughSymlink,
+		isBrokenSymlink,
+		findBrokenSymlinkInGlob
 	};
+}
+function getGlobFixedPath(pattern) {
+	const fixed = [];
+	for (const segment of pattern.split("/")) {
+		if (isDynamicPattern(segment)) break;
+		fixed.push(segment);
+	}
+	return fixed.join("/");
+}
+function hasMissingTarget(filename) {
+	return promises.stat(filename).then(() => false, isMissingPathError);
+}
+function isMissingPathError(error) {
+	return isError(error) && (error.code === "ENOENT" || error.code === "ENOTDIR");
+}
+const defaultExcludeGlobs = ["node_modules/**"];
+/**
+*
+* @param pattern - glob patterns and NOT file paths. It can be a file path turned into a glob.
+* @param options - search options.
+*/
+async function globP(pattern, options) {
+	const cwd = options?.root || options?.cwd || process.cwd();
+	const ignore = (typeof options?.ignore === "string" ? [options.ignore] : options?.ignore)?.filter((g) => !g.startsWith("../"));
+	const onlyFiles = options?.nodir;
+	const dot = options?.dot;
+	const patterns = typeof pattern === "string" ? [pattern] : pattern;
+	const useOptions = clean({
+		cwd,
+		onlyFiles,
+		dot,
+		ignore,
+		absolute: true,
+		followSymbolicLinks: options?.followSymlinks ?? false,
+		expandDirectories: false
+	});
+	const onBrokenSymlink = options?.followSymlinks ? options.onBrokenSymlink : void 0;
+	const unresolvedLinks = onBrokenSymlink ? /* @__PURE__ */ new Set() : void 0;
+	if (unresolvedLinks) {
+		const observeRealpath = (filename, callback) => realpath$1(filename, (error, resolvedPath) => {
+			if (isMissingPathError(error)) unresolvedLinks.add(path.resolve(filename));
+			callback(error, resolvedPath);
+		});
+		useOptions.fs = { realpath: observeRealpath };
+	}
+	const compare = new Intl.Collator("en").compare;
+	const absolutePaths = (await glob(patterns, useOptions)).sort(compare);
+	if (unresolvedLinks && onBrokenSymlink) {
+		const symlinks = createSymlinkChecker(cwd);
+		const matcher = new GlobMatcher(patterns.map((glob) => ({
+			...fileOrGlobToGlob(glob, cwd),
+			isGlobalPattern: false
+		})), {
+			root: cwd,
+			mode: "include",
+			dot: dot ?? false
+		});
+		const broken = /* @__PURE__ */ new Set();
+		for (const filename of unresolvedLinks) if (matcher.matchEx(filename).matched && await symlinks.isBrokenSymlink(filename)) broken.add(filename);
+		for (const glob of patterns) {
+			const filename = await symlinks.findBrokenSymlinkInGlob(glob);
+			if (filename) broken.add(filename);
+		}
+		[...broken].sort(compare).forEach(onBrokenSymlink);
+	}
+	return absolutePaths.map((absFilename) => path.relative(cwd, absFilename));
+}
+function calcGlobs(commandLineExclude) {
+	const commandLineExcludes = {
+		globs: [...new Set((commandLineExclude || []).flatMap((glob) => glob.split(/(?<!\\)\s+/g)).map((g) => g.replaceAll("\\ ", " ")))],
+		source: "arguments"
+	};
+	const defaultExcludes = {
+		globs: defaultExcludeGlobs,
+		source: "default"
+	};
+	return commandLineExcludes.globs.length ? commandLineExcludes : defaultExcludes;
+}
+function extractPatterns(globs) {
+	return globs.reduce((info, g) => {
+		const source = g.source;
+		const patterns = g.matcher.patternsNormalizedToRoot;
+		return [...info, ...patterns.map((glob) => ({
+			glob,
+			source
+		}))];
+	}, []);
+}
+function calcExcludeGlobInfo(root, commandLineExclude) {
+	commandLineExclude = typeof commandLineExclude === "string" ? [commandLineExclude] : commandLineExclude;
+	const choice = calcGlobs(commandLineExclude);
+	return [{
+		matcher: new GlobMatcher(choice.globs, {
+			root,
+			dot: true
+		}),
+		source: choice.source
+	}];
+}
+/**
+* Build GlobMatcher from command line or config file globs.
+* @param globs Glob patterns or file paths
+* @param root - directory to use as the root
+*/
+function buildGlobMatcher(globs, root, isExclude) {
+	return new GlobMatcher(globs.map((g) => {
+		return {
+			source: typeof g === "string" ? "command line" : void 0,
+			...fileOrGlobToGlob(g, root)
+		};
+	}), {
+		root,
+		mode: isExclude ? "exclude" : "include"
+	});
+}
+function extractGlobsFromMatcher(globMatcher) {
+	return globMatcher.patternsNormalizedToRoot.map((g) => g.glob);
+}
+function normalizeGlobsToRoot(globs, root, isExclude) {
+	return [globs.filter((g) => typeof g === "string" && isPossibleUrlRegExp.test(g)), extractGlobsFromMatcher(buildGlobMatcher(globs.filter((g) => typeof g !== "string" || !isPossibleUrlRegExp.test(g)), root, isExclude))].flat();
+}
+const isPossibleGlobRegExp = /[()*?[{}]/;
+const isPossibleUrlRegExp = /^[\d_a-z-]{3,}:\/\//;
+/**
+* If a 'glob' is a path to a directory, then append `**` so that
+* directory searches work.
+* @param glob - a glob, file, or directory
+* @param root - root to use.
+* @returns `**` is appended directories.
+*/
+async function adjustPossibleDirectory(glob, root) {
+	const g = typeof glob === "string" ? {
+		glob,
+		root
+	} : {
+		glob: glob.glob,
+		root: glob.root ?? root
+	};
+	if (isPossibleGlobRegExp.test(g.glob)) return glob;
+	if (isPossibleUrlRegExp.test(g.glob)) return glob;
+	const dirPath = path.resolve(g.root, g.glob);
+	try {
+		if ((await promises.stat(dirPath)).isDirectory()) {
+			const useGlob = globInFolder(posixPath(g.glob), "**");
+			return typeof glob === "string" ? useGlob : {
+				...glob,
+				glob: useGlob
+			};
+		}
+	} catch {
+		return glob;
+	}
+	return glob;
+}
+function posixPath(p) {
+	return path.sep === "\\" ? p.replaceAll("\\", "/") : p;
+}
+async function normalizeFileOrGlobsToRoot(globs, root) {
+	return normalizeGlobsToRoot(await Promise.all(globs.map((g) => adjustPossibleDirectory(g, root))), root, false);
+}
+async function* readStdin() {
+	const rl = readline.createInterface(process.stdin);
+	try {
+		yield* rl;
+	} catch (e) {
+		if (!isReadlineClosedError(e)) throw e;
+	}
+}
+function isReadlineClosedError(e) {
+	return e instanceof Error && e.message.includes("closed");
+}
+function fileInfoToDocument(fileInfo, languageId, locale) {
+	const { filename, text } = fileInfo;
+	languageId = languageId || void 0;
+	locale = locale || void 0;
+	const uri = filenameToUrl(filename);
+	if (uri.href.startsWith("stdin:")) return clean({
+		uri: uri.href,
+		text,
+		languageId,
+		locale
+	});
+	return fileToDocument(uri.href, text, languageId, locale);
+}
+function filenameToUrl(filename, cwd = ".") {
+	if (filename instanceof URL) return filename;
+	const cwdURL = toFileDirURL(cwd);
+	if (filename === "stdin") return new URL("stdin:///");
+	if (isStdinUrl(filename)) return new URL(resolveStdinUrl(filename, cwd));
+	return toFileURL(filename, cwdURL);
+}
+function filenameToUri(filename, cwd) {
+	return toURL$2(filenameToUrl(filename, cwd));
+}
+function isBinaryFile(url) {
+	if (url.protocol.startsWith("stdin")) return false;
+	return isBinaryFile$1(url);
+}
+function resolveFilenameToUrl(filename, cwd) {
+	if (filename instanceof URL) return filename;
+	if (filename === "stdin") return new URL(STDINUrlPrefix);
+	if (filename.startsWith("file:///")) return new URL(filename);
+	const cwdUrl = toFileDirURL(cwd || process.cwd());
+	if (filename.startsWith("file://")) return new URL(filename.slice(7), cwdUrl);
+	if (isStdinUrl(filename)) return resolveStdinUrl(filename, cwdUrl);
+	return toFileURL(filename, cwdUrl);
+}
+function resolveFilename(filename, cwd) {
+	return toFilePathOrHref(resolveFilenameToUrl(filename, cwd));
+}
+function readFileInfo(filename, encoding = UTF8, handleNotFound = false) {
+	filename = resolveFilename(filename);
+	return (filename.startsWith("stdin:") ? streamConsumers.text(process.stdin) : readFileText(filename, encoding)).then((text) => ({
+		text,
+		filename
+	}), (e) => {
+		const error = toError$1(e);
+		return handleNotFound && error.code === "EISDIR" ? Promise.resolve({
+			text: "",
+			filename,
+			errorCode: error.code
+		}) : handleNotFound && error.code === "ENOENT" ? Promise.resolve({
+			text: "",
+			filename,
+			errorCode: error.code
+		}) : Promise.reject(new IOError(`Error reading file: "${filename}"`, error));
+	});
+}
+async function getFileSize(filename) {
+	const s = await getStat(filename);
+	if (!(s instanceof Error)) return s.size;
+	throw s;
+}
+function readFile(filename, encoding = UTF8) {
+	return readFileInfo(filename, encoding).then((info) => info.text);
+}
+/**
+* Looks for matching glob patterns or stdin
+* @param globPatterns patterns or stdin
+*/
+async function findFiles(globPatterns, options) {
+	const stdin = [];
+	const globPats = globPatterns.filter((filename) => !isStdin(filename) && !filename.startsWith("file://") ? true : (stdin.push(filename), false));
+	const globResults = globPats.length ? await globP(globPats, options) : [];
+	const cwd = options.cwd || process.cwd();
+	return [...stdin, ...globResults].map((filename) => resolveFilename(filename, cwd));
+}
+const resolveFilenames = asyncMap(resolveFilename);
+/**
+* Read
+* @param listFiles - array of file paths to read that will contain a list of files. Paths contained in each
+*   file will be resolved relative to the containing file.
+* @returns - a list of files to be processed.
+*/
+function readFileListFiles(listFiles) {
+	let useStdin = false;
+	const found = pipeAsync(listFiles.filter((file) => {
+		const isStdin = file === "stdin";
+		useStdin = useStdin || isStdin;
+		return !isStdin;
+	}), asyncMap((file) => readFileListFile(file)), asyncAwait(), asyncFlatten());
+	const stdin = useStdin ? readStdin() : [];
+	return pipeAsync(toAsyncIterable(found, stdin), resolveFilenames);
+}
+/**
+* Read a `listFile` and return the containing file paths resolved relative to the `listFile`.
+* @param listFiles - array of file paths to read that will contain a list of files. Paths contained in each
+*   file will be resolved relative to the containing file.
+* @returns - a list of files to be processed.
+*/
+async function readFileListFile(listFile) {
+	try {
+		const relTo = path.resolve(path.dirname(listFile));
+		return (await readFile(listFile)).split("\n").map((a) => a.trimEnd()).filter((a) => !!a).map((file) => path.resolve(relTo, file));
+	} catch (err) {
+		throw toApplicationError(err, `Error reading file list from: "${listFile}"`);
+	}
+}
+function isStdin(filename) {
+	return filename === "stdin" || isStdinUrl(filename);
+}
+async function isFile(filename) {
+	if (isStdin(filename)) return true;
+	try {
+		return (await promises.stat(filename)).isFile();
+	} catch {
+		return false;
+	}
+}
+async function isDir(filename) {
+	try {
+		return (await promises.stat(filename)).isDirectory();
+	} catch {
+		return false;
+	}
+}
+function isNotDir(filename) {
+	return isDir(filename).then((a) => !a);
+}
+function relativeToCwd(filename, cwd = process.cwd()) {
+	const urlCwd = toFileDirURL(cwd);
+	const url = toFileURL(filename, urlCwd);
+	const rel = urlRelative(urlCwd, url);
+	if (rel.startsWith("..")) return toFilePathOrHref(url);
+	return rel;
+}
+function prefCharIndex(text, offset, count = 1) {
+	if (offset - count < 0) return 0;
+	for (; count > 0 && offset > 0; count--) {
+		let code = text.charCodeAt(--offset) || 0;
+		if (code === 65039) code = text.charCodeAt(--offset) || 0;
+		offset -= (code & 64512) === 56320 ? 1 : 0;
+	}
+	return offset < 0 ? 0 : offset;
+}
+function nextCharIndex(text, offset, count = 1) {
+	if (offset + count >= text.length) return text.length;
+	for (; count > 0 && offset < text.length; count--) {
+		const code = text.charCodeAt(offset++) || 0;
+		offset += (code & 64512) === 55296 ? 1 : 0;
+		if (text.charCodeAt(offset) === 65039) offset++;
+	}
+	return offset > text.length ? text.length : offset;
+}
+function lineContext(lineText, start, end, contextRange) {
+	let left = prefCharIndex(lineText, start, contextRange);
+	let right = nextCharIndex(lineText, end, contextRange);
+	const isLetter = /^\p{L}$/u;
+	const isMark = /^\p{M}$/u;
+	for (let n = contextRange / 2; n > 0 && left > 0; n--, left--) {
+		const c = lineText[left - 1];
+		if (isMark.test(c)) {
+			if (!isLetter.test(lineText[left - 2])) break;
+			left--;
+			continue;
+		}
+		if (!isLetter.test(lineText[left - 1])) break;
+	}
+	for (let n = contextRange / 2; n > 0 && right < lineText.length; n--, right++) {
+		if (!isLetter.test(lineText[right])) break;
+		if (isMark.test(lineText[right + 1])) right++;
+	}
+	left = left < 0 ? 0 : left;
+	const t0 = lineText.slice(left, right);
+	const tLeft = t0.trimStart();
+	left = Math.min(left + t0.length - tLeft.length, start);
+	return {
+		text: tLeft.trimEnd(),
+		offset: left
+	};
+}
+function extractContext(tdo, contextRange) {
+	const { line, offset, text } = tdo;
+	const start = offset - line.offset;
+	const context = lineContext(line.text, start, start + text.length, contextRange);
+	context.offset += line.offset;
+	return context;
+}
+function toCachedLintResult(result) {
+	const documentText = result.fileInfo.text;
+	return {
+		processed: result.processed,
+		errors: result.errors,
+		configErrors: result.configErrors,
+		reportIssueOptions: result.reportIssueOptions && toCachedReportIssueOptions(result.reportIssueOptions),
+		issues: result.issues.map((issue) => toCachedIssue(issue, documentText))
+	};
+}
+/**
+* Tells whether restoring the result needs the document's text.
+* It does when the cache left out the text of a line.
+*/
+function needsDocumentText(cached) {
+	return cached.issues.some((issue) => issue.line.text === void 0);
+}
+/**
+* @param documentText - the text of the unchanged document, used when {@link needsDocumentText} is true.
+* @param showContext - the number of characters of context to show on each side of an issue, `0` for none.
+*/
+function fromCachedLintResult(filename, cached, documentText, showContext) {
+	const uri = toFileURL(filename).href;
+	return {
+		fileInfo: { filename },
+		processed: cached.processed,
+		issues: cached.issues.map((issue) => fromCachedIssue(issue, uri, documentText, showContext)),
+		errors: cached.errors,
+		configErrors: cached.configErrors,
+		elapsedTimeMs: void 0,
+		cached: true,
+		reportIssueOptions: cached.reportIssueOptions && fromCachedReportIssueOptions(cached.reportIssueOptions)
+	};
+}
+function toCachedIssue(issue, documentText) {
+	return {
+		text: issue.text,
+		offset: issue.offset,
+		length: issue.length,
+		row: issue.row,
+		line: toCachedLine(issue.line, documentText),
+		isFlagged: issue.isFlagged,
+		suggestionsEx: issue.suggestionsEx?.map(toCachedSuggestion),
+		issueType: issue.issueType,
+		message: issue.message,
+		hasSimpleSuggestions: issue.hasSimpleSuggestions,
+		hasPreferredSuggestions: issue.hasPreferredSuggestions
+	};
+}
+function fromCachedIssue(issue, uri, documentText, showContext) {
+	const { text, offset } = issue;
+	const line = fromCachedLine(issue.line, documentText);
+	const suggestionsEx = issue.suggestionsEx?.map(fromCachedSuggestion);
+	return clean({
+		uri,
+		text,
+		offset,
+		length: issue.length,
+		row: issue.row,
+		col: offset - line.offset + 1,
+		line,
+		context: showContext ? extractContext({
+			line,
+			offset,
+			text
+		}, showContext) : void 0,
+		isFlagged: issue.isFlagged,
+		suggestions: suggestionsEx?.map((s) => s.word),
+		suggestionsEx,
+		issueType: issue.issueType,
+		message: issue.message,
+		hasSimpleSuggestions: issue.hasSimpleSuggestions,
+		hasPreferredSuggestions: issue.hasPreferredSuggestions
+	});
+}
+function toCachedLine(line, documentText) {
+	const docLength = line.length ?? line.text.length;
+	if (docLength === line.text.length && documentText?.startsWith(line.text, line.offset)) return {
+		offset: line.offset,
+		length: docLength
+	};
+	return {
+		text: line.text,
+		offset: line.offset,
+		length: line.length
+	};
+}
+function fromCachedLine(line, documentText) {
+	if (line.text === void 0) return {
+		text: documentText.slice(line.offset, line.offset + (line.length ?? 0)),
+		offset: line.offset
+	};
+	return clean({
+		text: line.text,
+		offset: line.offset,
+		length: line.length
+	});
+}
+function toCachedSuggestion(suggestion) {
+	return {
+		word: suggestion.word,
+		wordAdjustedToMatchCase: suggestion.wordAdjustedToMatchCase,
+		isPreferred: suggestion.isPreferred
+	};
+}
+function fromCachedSuggestion(suggestion) {
+	return clean({
+		word: suggestion.word,
+		wordAdjustedToMatchCase: suggestion.wordAdjustedToMatchCase,
+		isPreferred: suggestion.isPreferred
+	});
+}
+function toCachedReportIssueOptions(options) {
+	const { unknownWords, validateDirectives, showContext } = options;
+	return {
+		unknownWords,
+		validateDirectives,
+		showContext
+	};
+}
+function fromCachedReportIssueOptions(options) {
+	const { unknownWords, validateDirectives, showContext } = options;
+	return clean({
+		unknownWords,
+		validateDirectives,
+		showContext
+	});
+}
+/**
+* Creates the lint result cache: on disk when `useCache` is set, otherwise one that stores nothing.
+* @param showContext - the run's number of characters of context to show on each side of an issue, `0` for none.
+*/
+async function createLintResultCache(settings, showContext) {
+	return lintResultCache(settings.useCache ? await createDiskFileDataCache(settings) : createNoOpFileDataCache(), showContext);
+}
+function lintResultCache(cache, showContext) {
+	return {
+		getCachedLintResults: async (filename) => {
+			const data = await cache.get(filename);
+			if (!data) return void 0;
+			return fromCachedLintResult(filename, data, needsDocumentText(data) ? (await readFileInfo(filename)).text : "", showContext);
+		},
+		setCachedLintResults: (result, dependsUponFiles) => cache.set(result.fileInfo.filename, toCachedLintResult(result), dependsUponFiles),
+		reconcile: () => cache.reconcile(),
+		reset: () => cache.reset()
+	};
+}
+const environmentKeys = {
+	CSPELL_ENABLE_DICTIONARY_LOGGING: "CSPELL_ENABLE_DICTIONARY_LOGGING",
+	CSPELL_ENABLE_DICTIONARY_LOG_FILE: "CSPELL_ENABLE_DICTIONARY_LOG_FILE",
+	CSPELL_ENABLE_DICTIONARY_LOG_FIELDS: "CSPELL_ENABLE_DICTIONARY_LOG_FIELDS",
+	CSPELL_GLOB_ROOT: "CSPELL_GLOB_ROOT",
+	CSPELL_CONFIG_PATH: "CSPELL_CONFIG_PATH",
+	CSPELL_DEFAULT_CONFIG_PATH: "CSPELL_DEFAULT_CONFIG_PATH",
+	CSPELL_FOLLOW_SYMLINKS: "CSPELL_FOLLOW_SYMLINKS",
+	CSPELL_GLOB_SYMLINKS: "CSPELL_GLOB_SYMLINKS"
+};
+function setEnvironmentVariable(key, value) {
+	process.env[key] = value;
+}
+function getEnvironmentVariable(key) {
+	return process.env[key];
+}
+function truthy(value) {
+	switch (value?.toLowerCase().trim()) {
+		case "t":
+		case "true":
+		case "on":
+		case "yes":
+		case "1": return true;
+	}
+	return false;
+}
+let _dirname;
+try {
+	if (typeof import.meta.url !== "string") throw new TypeError("assert");
+	_dirname = fileURLToPath(new URL(".", import.meta.url));
+} catch {
+	_dirname = __dirname;
+}
+const pkgDir = _dirname;
+const npmPackage = {
+	name: "cspell",
+	version: "10.7.0",
+	engines: { node: ">=22.18.0" }
+};
+function filterFeatureIssues(features, issue, reportOptions) {
+	if (issue.issueType === IssueType.directive) return features?.issueType && reportOptions?.validateDirectives || false;
+	if (features?.unknownWords) return true;
+	if (!reportOptions) return true;
+	if (issue.isFlagged || !reportOptions.unknownWords || reportOptions.unknownWords === unknownWordsChoices.ReportAll) return true;
+	if (issue.hasPreferredSuggestions && reportOptions.unknownWords !== unknownWordsChoices.ReportFlagged) return true;
+	if (issue.hasSimpleSuggestions && reportOptions.unknownWords === unknownWordsChoices.ReportSimple) return true;
+	return false;
+}
+function handleIssue(reporter, issue, reportOptions) {
+	if (!reporter.issue) return;
+	if (!filterFeatureIssues(reporter.features, issue, reportOptions)) return;
+	if (!reporter.features?.contextGeneration && !issue.context) {
+		issue = { ...issue };
+		issue.context = issue.line;
+	}
+	return reporter.issue(issue, reportOptions);
+}
+/**
+* Loads reporter modules configured in cspell config file
+*/
+async function loadReporters(reporters, defaultReporter, config) {
+	async function loadReporter(reporterSettings) {
+		if (reporterSettings === "default") return defaultReporter;
+		if (!Array.isArray(reporterSettings)) reporterSettings = [reporterSettings];
+		const [moduleName, settings] = reporterSettings;
+		try {
+			const { getReporter } = await dynamicImportFrom(moduleName, [process.cwd(), pkgDir]);
+			return getReporter(settings, config);
+		} catch (e) {
+			throw new ApplicationError(`Failed to load reporter ${moduleName}: ${toError$1(e).message}`);
+		}
+	}
+	reporters = !reporters || !reporters.length ? ["default"] : [...reporters];
+	return (await Promise.all(reporters.map(loadReporter))).filter((v) => v !== void 0);
+}
+function finalizeReporter(reporter) {
+	if (!reporter) return void 0;
+	if (reporterIsFinalized(reporter)) return reporter;
+	return {
+		issue: (...params) => reporter.issue?.(...params),
+		info: (...params) => reporter.info?.(...params),
+		debug: (...params) => reporter.debug?.(...params),
+		progress: (...params) => reporter.progress?.(...params),
+		error: (...params) => reporter.error?.(...params),
+		result: (...params) => reporter.result?.(...params),
+		features: reporter.features
+	};
+}
+function reporterIsFinalized(reporter) {
+	return !!reporter && reporter.features && typeof reporter.issue === "function" && typeof reporter.info === "function" && typeof reporter.debug === "function" && typeof reporter.error === "function" && typeof reporter.progress === "function" && typeof reporter.result === "function" || false;
+}
+const reportIssueOptionsKeyMap = {
+	unknownWords: "unknownWords",
+	validateDirectives: "validateDirectives",
+	showContext: "showContext"
+};
+function setValue(options, key, value) {
+	if (value !== void 0) options[key] = value;
+}
+function extractReporterIssueOptions(settings) {
+	const src = settings;
+	const options = {};
+	for (const key in reportIssueOptionsKeyMap) {
+		const k = key;
+		setValue(options, k, src[k]);
+	}
+	return options;
+}
+function mergeReportIssueOptions(a, b) {
+	const options = extractReporterIssueOptions(a);
+	if (!b) return options;
+	for (const key in reportIssueOptionsKeyMap) {
+		const k = key;
+		setValue(options, k, b[k]);
+	}
+	return options;
+}
+var LintReporter = class {
+	defaultReporter;
+	#reporters = [];
+	#config;
+	#finalized = false;
+	constructor(defaultReporter, config) {
+		this.defaultReporter = defaultReporter;
+		this.#config = config;
+		if (defaultReporter) this.#reporters.push(finalizeReporter(defaultReporter));
+	}
+	get config() {
+		return this.#config;
+	}
+	set config(config) {
+		assert$3(!this.#finalized, "Cannot change the configuration of a finalized reporter");
+		this.#config = config;
+	}
+	issue(issue, reportOptions) {
+		for (const reporter of this.#reporters) handleIssue(reporter, issue, reportOptions);
+	}
+	info(...params) {
+		for (const reporter of this.#reporters) reporter.info(...params);
+	}
+	debug(...params) {
+		for (const reporter of this.#reporters) reporter.debug(...params);
+	}
+	error(...params) {
+		for (const reporter of this.#reporters) reporter.error(...params);
+	}
+	progress(...params) {
+		for (const reporter of this.#reporters) reporter.progress(...params);
+	}
+	async result(result) {
+		await Promise.all(this.#reporters.map((reporter) => reporter.result?.(result)));
+	}
+	get features() {
+		return {
+			unknownWords: true,
+			issueType: true
+		};
+	}
+	async loadReportersAndFinalize(reporters) {
+		assert$3(!this.#finalized, "Cannot change the configuration of a finalized reporter");
+		const loaded = await loadReporters(reporters, this.defaultReporter, this.config);
+		this.#reporters = [...new Set(loaded)].map((reporter) => finalizeReporter(reporter));
+	}
+	emitProgressBegin(filename, fileNum, fileCount) {
+		this.progress({
+			type: "ProgressFileBegin",
+			fileNum,
+			fileCount,
+			filename
+		});
+	}
+	emitProgressComplete(filename, fileNum, fileCount, result) {
+		const numIssues = result.issues.filter((issue) => filterFeatureIssues({ issueType: true }, issue, result.reportIssueOptions)).length;
+		for (const reporter of this.#reporters) {
+			const progress = clean({
+				type: "ProgressFileComplete",
+				fileNum,
+				fileCount,
+				filename,
+				elapsedTimeMs: result.elapsedTimeMs,
+				processed: result.processed,
+				skippedReason: result.skippedReason,
+				numErrors: numIssues || result.errors,
+				cached: result.cached,
+				perf: result.perf,
+				issues: reporter.features && result.issues,
+				reportIssueOptions: reporter.features && result.reportIssueOptions
+			});
+			reporter.progress(progress);
+		}
+		result.issues.forEach((issue) => this.issue(issue, result.reportIssueOptions));
+		return numIssues;
+	}
+};
+var ReportItemCollector = class {
+	#collection;
+	constructor(collection) {
+		this.#collection = collection;
+	}
+	get #items() {
+		if (!this.#collection.reportItems) this.#collection.reportItems = [];
+		return this.#collection.reportItems;
+	}
+	get items() {
+		return this.#collection.reportItems;
+	}
+	info(...params) {
+		this.#items.push({
+			type: "info",
+			payload: params
+		});
+	}
+	debug(...params) {
+		this.#items.push({
+			type: "debug",
+			payload: params
+		});
+	}
+	error(...params) {
+		this.#items.push({
+			type: "error",
+			payload: params
+		});
+	}
+};
+function replayReportItems(reportItemsCollection, reporter) {
+	const items = reportItemsCollection.reportItems;
+	if (!items) return;
+	for (const item of items) switch (item.type) {
+		case "info":
+			reporter.info(...item.payload);
+			break;
+		case "debug":
+			reporter.debug(...item.payload);
+			break;
+		case "error": reporter.error(...item.payload);
+	}
+}
+/**
+* Resolve the `--stop-config-search-at` folders against the current directory, spelled as on disk.
+*/
+async function resolveStopFolders(folders, lookup) {
+	if (!folders?.length) return void 0;
+	const stops = [];
+	for (const folder of folders) stops.push(await resolveStopFolder(folder, lookup));
+	return stops;
+}
+async function resolveStopFolder(folder, lookup) {
+	const filePath = toFilePathOrHref(toFileDirURL(folder));
+	const found = isUrlLike(filePath) ? void 0 : await lookup.find(filePath);
+	applicationAssert(found, "Each --stop-config-search-at path must be an existing folder.");
+	return toFileDirURL(found);
+}
+/**
+* Work out where the search for each file's config stops.
+*
+* Unless the config loaded at startup was found by searching, the search stops at the root without looking in it. A
+* given stop at or above the root takes its place.
+*
+* When the search at startup found no config, the stop at the root changes nothing: that search already looked in the
+* root and above it.
+*
+* @param givenStops - the resolved `--stop-config-search-at` folders.
+* @param configFoundBySearch - the config loaded at startup was found by searching.
+*/
+function calcFileConfigSearchStops(givenStops, root, configFoundBySearch) {
+	const stops = givenStops ? [...givenStops] : [];
+	if (!configFoundBySearch && !givenStops?.some((given) => root.href.startsWith(given.href))) stops.push({
+		url: root,
+		exclusive: true
+	});
+	return stops.length ? stops : void 0;
+}
+/**
+* Read the config for a command. With a root, also work out where the search for each file's config stops.
+*
+* @param givenStops - the resolved `--stop-config-search-at` folders.
+*/
+async function readConfig(configFile, root, givenStops) {
+	const envConfigFile = getEnvironmentVariable(environmentKeys.CSPELL_CONFIG_PATH);
+	const given = toConfigList(configFile);
+	const named = given.length ? given : envConfigFile ? [envConfigFile] : [];
+	const rootUrl = root === void 0 ? void 0 : toFileDirURL(root);
+	if (named.length) return configFilesToConfigInfo(await Promise.all(named.map((cfg) => typeof cfg === "string" ? readConfigHandleError(cfg) : cfg)), rootUrl, givenStops);
+	const config = await searchForConfig(root, { stopSearchAt: givenStops });
+	const defaultConfigFile = getEnvironmentVariable(environmentKeys.CSPELL_DEFAULT_CONFIG_PATH);
+	if (!config && defaultConfigFile) {
+		const cfgFile = await readConfigFile(defaultConfigFile).catch(() => void 0);
+		if (cfgFile) return configFilesToConfigInfo([cfgFile], rootUrl, givenStops);
+	}
+	const filename = config?.__importRef?.filename;
+	return {
+		config: config || {},
+		urls: filename ? [filenameToUrl(filename)] : [],
+		stopConfigSearchAt: rootUrl && calcFileConfigSearchStops(givenStops, rootUrl, !!config)
+	};
+}
+async function configFilesToConfigInfo(cfgFiles, rootUrl, givenStops) {
+	return {
+		config: await resolveConfigFiles(cfgFiles),
+		urls: cfgFiles.map((cfgFile) => cfgFile.url),
+		stopConfigSearchAt: rootUrl && calcFileConfigSearchStops(givenStops, rootUrl, false)
+	};
+}
+function toConfigList(configFile) {
+	if (configFile === void 0) return [];
+	return Array.isArray(configFile) ? configFile : [configFile];
+}
+function readConfigFile(filename) {
+	return readConfigFile$1(filename);
+}
+async function readConfigHandleError(filename) {
+	try {
+		return await readConfigFile(filename);
+	} catch (e) {
+		const settings = { __importRef: {
+			filename: filename.toString(),
+			error: e
+		} };
+		return {
+			url: filenameToUrl(filename),
+			settings
+		};
+	}
 }
 function getTimeMeasurer() {
 	const timer = createPerfTimer("timer");
@@ -49604,58 +50324,6 @@ function writeStream(stream, data) {
 		});
 	});
 }
-function prefCharIndex(text, offset, count = 1) {
-	if (offset - count < 0) return 0;
-	for (; count > 0 && offset > 0; count--) {
-		let code = text.charCodeAt(--offset) || 0;
-		if (code === 65039) code = text.charCodeAt(--offset) || 0;
-		offset -= (code & 64512) === 56320 ? 1 : 0;
-	}
-	return offset < 0 ? 0 : offset;
-}
-function nextCharIndex(text, offset, count = 1) {
-	if (offset + count >= text.length) return text.length;
-	for (; count > 0 && offset < text.length; count--) {
-		const code = text.charCodeAt(offset++) || 0;
-		offset += (code & 64512) === 55296 ? 1 : 0;
-		if (text.charCodeAt(offset) === 65039) offset++;
-	}
-	return offset > text.length ? text.length : offset;
-}
-function lineContext(lineText, start, end, contextRange) {
-	let left = prefCharIndex(lineText, start, contextRange);
-	let right = nextCharIndex(lineText, end, contextRange);
-	const isLetter = /^\p{L}$/u;
-	const isMark = /^\p{M}$/u;
-	for (let n = contextRange / 2; n > 0 && left > 0; n--, left--) {
-		const c = lineText[left - 1];
-		if (isMark.test(c)) {
-			if (!isLetter.test(lineText[left - 2])) break;
-			left--;
-			continue;
-		}
-		if (!isLetter.test(lineText[left - 1])) break;
-	}
-	for (let n = contextRange / 2; n > 0 && right < lineText.length; n--, right++) {
-		if (!isLetter.test(lineText[right])) break;
-		if (isMark.test(lineText[right + 1])) right++;
-	}
-	left = left < 0 ? 0 : left;
-	const t0 = lineText.slice(left, right);
-	const tLeft = t0.trimStart();
-	left = Math.min(left + t0.length - tLeft.length, start);
-	return {
-		text: tLeft.trimEnd(),
-		offset: left
-	};
-}
-function extractContext(tdo, contextRange) {
-	const { line, offset, text } = tdo;
-	const start = offset - line.offset;
-	const context = lineContext(line.text, start, start + text.length, contextRange);
-	context.offset += line.offset;
-	return context;
-}
 var LinterError = class extends Error {
 	constructor(message) {
 		super(message);
@@ -49710,7 +50378,8 @@ async function processFile(file, cache, prefetch, processFileOptions) {
 			numSuggestions: configInfo.config.numSuggestions ?? 5,
 			validateDirectives,
 			skipValidation,
-			forceCheck
+			forceCheck,
+			stopConfigSearchAt: configInfo.stopConfigSearchAt
 		}), userSettings);
 		spellResult = r;
 		if (r.errors?.length) throw r.errors[0];
@@ -49729,7 +50398,8 @@ async function processFile(file, cache, prefetch, processFileOptions) {
 	const dep = calcDependencies(config);
 	await cache.setCachedLintResults(result, dep.files);
 	return result;
-	function mapIssue({ doc: _, ...tdo }) {
+	function mapIssue(issue) {
+		const { doc: _, ...tdo } = issue;
 		const context = cfg.showContext ? extractContext(tdo, cfg.showContext) : void 0;
 		return clean({
 			...tdo,
@@ -49743,10 +50413,11 @@ function reportCheckResult(result, _doc, spellResult, config, processFileOptions
 	const dictionaries = config.dictionaries || [];
 	const reporter = new ReportItemCollector(result);
 	if (verboseLevel > 1) {
+		const configUsed = spellResult.localConfigFilepath ? relativeToCwd(spellResult.localConfigFilepath, cfg.root) : configInfo.urls.map((url) => relativeToCwd(url, cfg.root)).join(", ") || "None found";
 		const dictsUsed = [...dictionaries].sort().map((name) => chalk.green(name)).join(", ");
 		const msg = unindent`
                     File type: ${config.languageId}, Language: ${config.language}, Issues: ${result.issues.length} ${elapsed.toFixed(2)}ms
-                    Config file Used: ${relativeToCwd(spellResult.localConfigFilepath || configInfo.source, cfg.root)}
+                    Config file Used: ${configUsed}
                     Dictionaries Used:
                       ${wordWrapAnsiText(dictsUsed, 70)}`;
 		reporter.info(indent(msg, "  "), MessageTypes.Info);
@@ -49898,7 +50569,10 @@ function prefetch(fileToProcess, cfg) {
 			uri: url.href,
 			languageId,
 			locale
-		}, { forceCheck: cfg.forceCheck }, cfg.config);
+		}, {
+			forceCheck: cfg.forceCheck,
+			stopConfigSearchAt: cfg.stopConfigSearchAt
+		}, cfg.config);
 		if (!checkResult.shouldCheck) return {
 			skip: true,
 			skipReason: checkResult.reason || "Ignored by configuration."
@@ -49923,7 +50597,7 @@ function prefetch(fileToProcess, cfg) {
 }
 async function processFiles(files, options) {
 	const status = runResult();
-	const cache = await createCache(options.cacheSettings);
+	const cache = await createLintResultCache(options.cacheSettings, options.cfg.showContext);
 	const failFast = options.cfg.options.failFast ?? options.configInfo.config.failFast ?? false;
 	const reporter = options.lintReporter;
 	const prefetchConfig = {
@@ -49931,6 +50605,7 @@ async function processFiles(files, options) {
 		rootUrl: toFileDirURL(options.cfg.root),
 		maxFileSize: options.cfg.maxFileSize,
 		forceCheck: !!options.cfg.options.forceCheck,
+		stopConfigSearchAt: options.configInfo.stopConfigSearchAt,
 		symlinks: options.symlinks ?? createSymlinkChecker(options.cfg.root),
 		followSymlinks: !!options.followSymlinks,
 		verbose: options.verboseLevel > 0,
@@ -50119,7 +50794,7 @@ async function runLint(cfg) {
 			var _usingCtx$1 = _usingCtx();
 			_usingCtx$1.u(measurePerf("runLint"));
 			if (cfg.options.root) setEnvironmentVariable(ENV_CSPELL_GLOB_ROOT, cfg.root);
-			const configInfo = await readConfig(cfg.configFile, cfg.root, cfg.options.stopConfigSearchAt);
+			const configInfo = await readConfig(cfg.configFile, cfg.root, cfg.stopConfigSearchAt);
 			const processFileOptions = getProcessFileOptions(configInfo);
 			if (cfg.options.defaultConfiguration !== void 0) configInfo.config.loadDefaultConfiguration = cfg.options.defaultConfiguration;
 			configInfo.config = mergeSettings(configInfo.config, cfg.cspellSettingsFromCliOptions);
@@ -50138,17 +50813,21 @@ async function runLint(cfg) {
 			const { fileGlobs, excludeGlobs } = globInfo;
 			const hasFileLists = !!cfg.fileLists.length;
 			if (!fileGlobs.length && !hasFileLists && !cfg.files?.length) return runResult();
-			header(fileGlobs, excludeGlobs);
+			header(fileGlobs, excludeGlobs.map(globPattern), configInfo);
 			checkGlobs(fileGlobs, reporter);
-			if (verboseLevel > 1) reporter.info(`Config Files Found:\n    ${relativeToCwd(configInfo.source)}\n`, MessageTypes.Info);
+			if (verboseLevel > 1) {
+				const configFiles = configInfo.urls.map((url) => relativeToCwd(url)).join("\n    ") || "None found";
+				reporter.info(`Config Files Found:\n    ${configFiles}\n`, MessageTypes.Info);
+			}
 			const configErrorCount = countConfigErrors(reporter, configInfo, processFileOptions);
 			if (configErrorCount && cfg.options.exitCode !== false && !cfg.options.continueOnError) return runResult({ errors: configErrorCount });
 			const { root } = cfg;
 			try {
 				const cacheSettings = await calcCacheSettings(configInfo.config, {
 					...cfg.options,
-					version
-				}, root);
+					configUrls: configInfo.urls,
+					stopConfigSearchAt: cfg.stopConfigSearchAt
+				}, root, version);
 				const symlinks = createSymlinkChecker(root);
 				const filesToCheck = await determineFilesToCheck(configInfo, cfg, reporter, globInfo, symlinks);
 				const processFilesOptions = {
@@ -50181,7 +50860,7 @@ async function runLint(cfg) {
 			_usingCtx$1.d();
 		}
 	}
-	function header(files, cliExcludes) {
+	function header(files, cliExcludes, configInfo) {
 		if (verboseLevel < 2) return;
 		const formattedFiles = files.length > 100 ? [...files.slice(0, 100), "..."] : files;
 		reporter.info(unindent`
@@ -50189,12 +50868,19 @@ async function runLint(cfg) {
                 Date: ${(/* @__PURE__ */ new Date()).toUTCString()}
                 Options:
                     verbose:   ${yesNo(!!cfg.options.verbose)}
-                    config:    ${cfg.configFile || "default"}
+                    config:    ${configOption(configInfo)}
                     exclude:   ${wordWrapAnsiText(cliExcludes.join(", "), 60, "  ")}
                     files:     ${formattedFiles}
                     wordsOnly: ${yesNo(!!cfg.options.wordsOnly)}
                     unique:    ${yesNo(!!cfg.options.unique)}
                 `, MessageTypes.Info);
+	}
+	function configOption(configInfo) {
+		const configFiles = Array.isArray(cfg.configFile) ? cfg.configFile : [cfg.configFile];
+		const [first] = configFiles;
+		if (first === void 0) return "default";
+		if (configFiles.length === 1 && typeof first === "string") return first;
+		return configInfo.urls.map((url) => relativeToCwd(url)).join(", ");
 	}
 	function getProcessFileOptions(configInfo) {
 		return {
@@ -50218,12 +50904,16 @@ async function determineGlobs(configInfo, cfg) {
 	const cliGlobs = cfg.fileGlobs;
 	const allGlobs = cliGlobs.length && cliGlobs || cfg.options.filterFiles !== false && configInfo.config.files || [];
 	const combinedGlobs = await normalizeFileOrGlobsToRoot(allGlobs, cfg.root);
-	const normalizedExcludes = normalizeGlobsToRoot(extractPatterns(cfg.excludes).map((p) => p.glob), cfg.root, true);
+	const cliExcludeGlobs = extractPatterns(cfg.excludes).map((p) => ({
+		...p.glob,
+		source: "command line"
+	}));
+	const normalizedExcludes = normalizeGlobsToRoot(cliExcludeGlobs, cfg.root, true);
 	return {
 		allGlobs,
 		gitIgnore,
 		fileGlobs: combinedGlobs.filter((g) => !g.startsWith("!")),
-		excludeGlobs: [...combinedGlobs.filter((g) => g.startsWith("!")).map((g) => g.slice(1)), ...normalizedExcludes],
+		excludeGlobs: [...combinedGlobs.filter((g) => g.startsWith("!")).map((g) => g.slice(1)), ...cliExcludeGlobs],
 		normalizedExcludes
 	};
 }
@@ -50297,18 +50987,25 @@ async function determineFilesToCheck(configInfo, cfg, reporter, globInfo, symlin
 		const enableGlobDot = cfg.enableGlobDot ?? configInfo.config.enableGlobDot;
 		if (enableGlobDot !== void 0) globOptions.dot = enableGlobDot;
 		const globSymlinks = cfg.options.globSymlinks ?? truthy(getEnvironmentVariable("CSPELL_GLOB_SYMLINKS"));
+		const verbose = calcVerboseLevel(cfg.options) > 0;
 		globOptions.followSymlinks = globSymlinks;
 		result.followSymlinks = globSymlinks;
+		const brokenSymlinks = [];
+		if (globSymlinks && verbose) globOptions.onBrokenSymlink = (filename) => brokenSymlinks.push(filename);
 		const opFilterExcludedFiles = opFilter(filterOutExcludedFilesFn(globMatcher));
 		const globsToSearch = [];
 		for (const glob of fileGlobs) {
 			if (!globSymlinks && await symlinks.isGlobReachedThroughSymlink(glob)) {
-				if (calcVerboseLevel(cfg.options) > 0) reporter.info(`Glob not searched: "${glob}" goes through a symbolic link.`, MessageTypes.Info);
+				if (verbose) reporter.info(`Glob not searched: "${glob}" goes through a symbolic link.`, MessageTypes.Info);
 				continue;
 			}
 			globsToSearch.push(glob);
 		}
 		const foundFiles = await findFiles(globsToSearch, globOptions);
+		if (brokenSymlinks.length) {
+			const paths = brokenSymlinks.filter((filename) => !globMatcher.matchEx(filename).matched);
+			for (const filename of gitIgnore ? await gitIgnore.filterOutIgnored(paths) : paths) reporter.info(`Broken symbolic link skipped: "${path.relative(root, filename)}".`, MessageTypes.Info);
+		}
 		const filtered = gitIgnore ? await gitIgnore.filterOutIgnored(foundFiles) : foundFiles;
 		return isAsyncIterable$1(filtered) ? pipeAsync(filtered, opFilterExcludedFiles, filesToProcessAsync, opFilter(countFiles())) : filesToProcess(pipeSync$1(filtered, opFilterExcludedFiles)).filter(countFiles());
 	}
@@ -50423,7 +51120,84 @@ function globPattern(g) {
 function calcVerboseLevel(options) {
 	return options.verboseLevel ?? (options.verbose ? 1 : 0);
 }
+/**
+* The current directory and its parents are known from the start. Each folder found is remembered under the spelling
+* it was given and its spelling on disk. A lookup only lists the folders below the deepest known one, so looking up one
+* folder at a time lets each use what the others found.
+*/
+function createFolderLookup() {
+	const known = currentDirectoryAndParents();
+	return { find: (folder) => findFolder(path.resolve(folder), known) };
+}
+/**
+* @param known - maps each folder, as given, to its spelling on disk.
+*/
+async function findFolder(absolute, known) {
+	const knownFolder = known.get(absolute);
+	if (knownFolder) return knownFolder;
+	if (!await isFolder(absolute)) return void 0;
+	const segments = [];
+	let given = absolute;
+	while (!known.has(given) && path.dirname(given) !== given) {
+		segments.push(path.basename(given));
+		given = path.dirname(given);
+	}
+	let found = known.get(given) ?? given;
+	for (const segment of segments.reverse()) {
+		given = path.join(given, segment);
+		found = path.join(found, await listedName(found, segment));
+		known.set(given, found);
+		known.set(found, found);
+	}
+	return found;
+}
+function currentDirectoryAndParents() {
+	let folder = process.cwd();
+	const known = /* @__PURE__ */ new Map([[folder, folder]]);
+	while (path.dirname(folder) !== folder) {
+		folder = path.dirname(folder);
+		known.set(folder, folder);
+	}
+	return known;
+}
+async function isFolder(folder) {
+	try {
+		return (await stat$1(folder)).isDirectory();
+	} catch {
+		return false;
+	}
+}
+/**
+* The folder exists, so a name in the parent matches the segment. When the parent can't be listed, or the file system
+* matches names in a way this doesn't, the segment is kept as given.
+*/
+async function listedName(parent, segment) {
+	let names;
+	try {
+		names = await readdir$1(parent);
+	} catch {
+		return segment;
+	}
+	if (names.includes(segment)) return segment;
+	const key = toNameKey(segment);
+	return names.find((name) => toNameKey(name) === key) ?? segment;
+}
+function toNameKey(name) {
+	return name.normalize("NFC").toLowerCase();
+}
 const defaultContextRange = 20;
+/**
+* Look up the root and the `--stop-config-search-at` folders on disk, then create the request.
+*/
+async function createLintRequest(fileGlobs, options, reporter) {
+	const lookup = createFolderLookup();
+	const root = await lookup.find(options.root || process.cwd());
+	applicationAssert(root, "The --root path must be an existing folder.");
+	return new LintRequest(fileGlobs, options, reporter, {
+		root,
+		stopConfigSearchAt: await resolveStopFolders(options.stopConfigSearchAt, lookup)
+	});
+}
 var LintRequest = class {
 	fileGlobs;
 	options;
@@ -50432,17 +51206,19 @@ var LintRequest = class {
 	configFile;
 	excludes;
 	root;
+	stopConfigSearchAt;
 	showContext;
 	enableGlobDot;
 	fileLists;
 	files;
 	cspellSettingsFromCliOptions;
 	maxFileSize;
-	constructor(fileGlobs, options, reporter) {
+	constructor(fileGlobs, options, reporter, folders) {
 		this.fileGlobs = fileGlobs;
 		this.options = options;
 		this.reporter = reporter;
-		this.root = path.resolve(options.root || process.cwd());
+		this.root = folders.root;
+		this.stopConfigSearchAt = folders.stopConfigSearchAt;
 		this.configFile = options.config;
 		this.excludes = calcExcludeGlobInfo(this.root, options.exclude);
 		this.locale = options.locale ?? options.local ?? "";
@@ -50497,7 +51273,7 @@ function fixLegacy(opts) {
 	if (local && !rest.locale) rest.locale = local;
 	return rest;
 }
-function lint$1(fileGlobs, options, reporter) {
+async function lint$1(fileGlobs, options, reporter) {
 	options = fixLegacy(options);
 	const unknownWordsConfig = extractUnknownWordsConfig(options);
 	const useOptions = {
@@ -50508,7 +51284,7 @@ function lint$1(fileGlobs, options, reporter) {
 		...useOptions,
 		console: console$2
 	};
-	return runLint(new LintRequest(fileGlobs, useOptions, finalizeReporter(reporter) ?? getReporter({
+	return runLint(await createLintRequest(fileGlobs, useOptions, finalizeReporter(reporter) ?? getReporter({
 		...useOptions,
 		fileGlobs
 	}, reporterOptions)));
