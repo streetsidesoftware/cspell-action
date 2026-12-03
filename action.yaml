@@ -16,7 +16,7 @@ inputs:
   config:
     description: >
       Path to CSpell configuration file, i.e. `cspell.json` or `cspell.config.yaml`.
-      Use a new line between paths to use multiple configuration files. Later files override earlier ones.
+      To use multiple configuration files, put one path per line in a YAML block (`config: |`). Later files override earlier ones.
       If not provided, the spell checker will search for the nearest configuration file.
     required: false
   root:
