@@ -66,6 +66,27 @@ describe('Validate Action', () => {
         await expect(action(context)).resolves.toBe(expected);
     });
 
+    // The search finds `fixtures/reporting/cspell.config.yaml`, which flags `blacklist` and reports only simple issues.
+    // cspell:ignore Functon countt colours errrrorrs
+    test.each`
+        configSearch | expectedWords
+        ${''}        | ${['Functon', 'countt', 'blacklist', 'colours']}
+        ${'true'}    | ${['Functon', 'countt', 'blacklist', 'colours']}
+        ${'false'}   | ${['Functon', 'countt', 'colours', 'errrrorrs']}
+    `('config_search $configSearch', async ({ configSearch, expectedWords }) => {
+        const warnings: string[] = [];
+        spyWarn.mockImplementation((_: string, msg: string) => warnings.push(msg));
+        const context = createContextFromFile('pull_request.json', {
+            INPUT_FILES: 'reporting/samples_with_errors/**',
+            INPUT_INCREMENTAL_FILES_ONLY: 'false',
+            INPUT_ROOT: path.resolve(sourceDir, 'fixtures'),
+            INPUT_CONFIG: path.resolve(sourceDir, 'fixtures/cspell.json'),
+            INPUT_CONFIG_SEARCH: configSearch,
+        });
+        await expect(action(context)).resolves.toBe(false);
+        expect(warnings.map((msg) => msg.match(/\((\w+)\)/)?.[1])).toEqual(expectedWords);
+    });
+
     test.each`
         files        | root                    | rootConfig              | expected
         ${'**'}      | ${'fixtures'}           | ${'cspell.json'}        | ${false}

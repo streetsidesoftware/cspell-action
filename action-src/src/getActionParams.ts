@@ -7,6 +7,7 @@ export function getActionParams(): ActionParamsInput {
         files: getInput('files'),
         incremental_files_only: tf(getInput('incremental_files_only')),
         config: getInput('config'),
+        config_search: tf(getInput('config_search')),
         root: getInput('root'),
         inline: getInput('inline').toLowerCase(),
         treat_flagged_words_as_errors: tf(getInput('treat_flagged_words_as_errors')),

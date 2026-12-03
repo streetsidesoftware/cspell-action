@@ -11,6 +11,13 @@ export interface LintOptions {
     root: string;
     config?: string | string[];
     /**
+     * Search for configuration files near each file checked.
+     * - `true` - search.
+     * - `false` - do not search.
+     * - `undefined` - use the CSpell default.
+     */
+    configSearch?: boolean | undefined;
+    /**
      * Check files and directories starting with `.`.
      * - `true` - glob searches will match against `.dot` files.
      * - `false` - `.dot` files will NOT be checked.
@@ -29,12 +36,13 @@ export interface LintOptions {
  * @param reporter - reporter to use.
  */
 export async function lint(globs: string[], lintOptions: LintOptions, reporter: CSpellReporter): Promise<void> {
-    const { root, config, checkDotFiles, files, showSuggestions, report } = lintOptions;
+    const { root, config, configSearch, checkDotFiles, files, showSuggestions, report } = lintOptions;
     // It is expected that `files` in the configuration will be used to filter the files.
     const mustFindFiles = !files;
     const options: CSpellApplicationOptions = {
         root,
         config,
+        configSearch,
         files,
         // filterFiles: files ? false : undefined,
         mustFindFiles,

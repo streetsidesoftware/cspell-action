@@ -92,6 +92,7 @@ describe('Validate Spell Checking', () => {
 
     const sampleConfig = resolveFile('fixtures/cspell.json', sourceDir);
     const sampleConfigTs = resolveFile('fixtures/sampleCode/ts/cspell.config.yaml', sourceDir);
+    const noConfigSearchConfig = resolveFile('fixtures/cspell-no-config-search.json', sourceDir);
 
     const sampleCodeTsOptions = {
         root: f('sampleCode/ts'),
@@ -149,6 +150,31 @@ describe('Validate Spell Checking', () => {
         reporter.onIssue = (issue) => issues.push(issue);
         await spell.lint(globs, opts, reporter.reporter);
         expect(reporter.result).toEqual({ ...defaultResult, ...expected });
+        expect(issues.map((issue) => issue.text)).toEqual(expectedIssues);
+    });
+
+    // The search finds `fixtures/reporting/cspell.config.yaml`, which flags `blacklist` and reports only simple issues.
+    // `fixtures/cspell-no-config-search.json` sets `noConfigSearch: true`.
+    test.each`
+        config                  | configSearch | expectedIssues
+        ${sampleConfig}         | ${undefined} | ${['Functon', 'countt', 'blacklist', 'colours']}
+        ${sampleConfig}         | ${true}      | ${['Functon', 'countt', 'blacklist', 'colours']}
+        ${sampleConfig}         | ${false}     | ${['Functon', 'countt', 'colours', 'errrrorrs']}
+        ${noConfigSearchConfig} | ${undefined} | ${['Functon', 'countt', 'colours', 'errrrorrs']}
+        ${noConfigSearchConfig} | ${true}      | ${['Functon', 'countt', 'blacklist', 'colours']}
+    `('Linting configSearch: $configSearch $config', async ({ config, configSearch, expectedIssues }) => {
+        const opts: spell.LintOptions = {
+            root,
+            config,
+            configSearch,
+            checkDotFiles: undefined,
+            files: resolveFiles(['fixtures/reporting/samples_with_errors/withErrors.ts'], sourceDir),
+        };
+        const issues: Issue[] = [];
+        const logger = mockLogger({ issueCommand: createIssueCommandCollector().issueCommand });
+        const reporter = new CSpellReporterForGithubAction('warning', { ...rOptions, verbose: false }, logger);
+        reporter.onIssue = (issue) => issues.push(issue);
+        await spell.lint([], opts, reporter.reporter);
         expect(issues.map((issue) => issue.text)).toEqual(expectedIssues);
     });
 });

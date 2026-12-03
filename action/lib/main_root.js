@@ -82,6 +82,7 @@ const defaultActionParams = {
 	files: "",
 	incremental_files_only: "true",
 	config: "",
+	config_search: void 0,
 	root: "",
 	inline: "warning",
 	treat_flagged_words_as_errors: "false",
@@ -131,6 +132,7 @@ function validateActionParams(params, logError) {
 	if (![
 		validateConfig,
 		validateRoot,
+		validateOptions("config_search", ["true", "false"], true),
 		validateOptions("inline", [
 			"error",
 			"warning",
@@ -51304,10 +51306,11 @@ async function lint$1(fileGlobs, options, reporter) {
 * @param reporter - reporter to use.
 */
 async function lint(globs, lintOptions, reporter) {
-	const { root, config, checkDotFiles, files, showSuggestions, report } = lintOptions;
+	const { root, config, configSearch, checkDotFiles, files, showSuggestions, report } = lintOptions;
 	const options = {
 		root,
 		config,
+		configSearch,
 		files,
 		mustFindFiles: !files,
 		showSuggestions,
@@ -51358,6 +51361,7 @@ async function checkSpelling(params, globs, files) {
 	const options = {
 		root: params.root || process.cwd(),
 		config: configFiles.length > 1 ? configFiles : configFiles[0],
+		configSearch: params.config_search ? params.config_search === "true" : void 0,
 		checkDotFiles: checkDotMap[params.check_dot_files],
 		files,
 		showSuggestions: params.suggestions === "true",
@@ -51395,6 +51399,7 @@ function getActionParams() {
 		files: getInput("files"),
 		incremental_files_only: tf(getInput("incremental_files_only")),
 		config: getInput("config"),
+		config_search: tf(getInput("config_search")),
 		root: getInput("root"),
 		inline: getInput("inline").toLowerCase(),
 		treat_flagged_words_as_errors: tf(getInput("treat_flagged_words_as_errors")),

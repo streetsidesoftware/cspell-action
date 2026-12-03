@@ -18,6 +18,13 @@ export interface ActionParams {
     files: string;
     incremental_files_only: TrueFalse;
     config: string;
+    /**
+     * Search for configuration files near each file checked.
+     * 'true' - search.
+     * 'false' - do not search.
+     * default: use the CSpell default.
+     */
+    config_search: TrueFalse | undefined;
     root: string;
     /**
      * @default 'warning'
@@ -83,6 +90,7 @@ const defaultActionParams: ActionParams = {
     files: '',
     incremental_files_only: 'true',
     config: '',
+    config_search: undefined,
     root: '',
     inline: 'warning',
     treat_flagged_words_as_errors: 'false',
@@ -160,6 +168,7 @@ export function validateActionParams(
     const validations: ValidationFunction[] = [
         validateConfig,
         validateRoot,
+        validateOptions('config_search', ['true', 'false'], true),
         validateOptions('inline', ['error', 'warning', 'none']),
         validateTrueFalse('treat_flagged_words_as_errors'),
         validateTrueFalse('strict'),
