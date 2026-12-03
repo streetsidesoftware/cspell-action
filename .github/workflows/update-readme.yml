@@ -7,10 +7,11 @@ on:
   push:
     branches:
       - main
+    # Not README.md: a release PR bumps the example in README.md before Dependabot bumps spellcheck.yaml, and
+    # injecting the older file would undo that bump.
     paths:
       - '.github/workflows/spellcheck.yaml'
       - '.github/workflows/update-readme.yml'
-      - 'README.md'
   workflow_dispatch:
 
 concurrency:
