@@ -4,28 +4,24 @@ Uses [cspell](https://github.com/streetsidesoftware/cspell/tree/main/packages/cs
 
 ## Installation
 
-Example `spellcheck.yaml`
+Add this step to a job, after `actions/checkout`:
+
+<!-- x-release-please-start-version -->
 
 ```yaml
-name: 'Check spelling'
-on: # rebuild any PRs and main branch changes
-  pull_request:
-  push:
-
-jobs:
-  spellcheck: # run the action
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          persist-credentials: false
-      - uses: streetsidesoftware/cspell-action@v9 # x-release-please-major
+- uses: streetsidesoftware/cspell-action@v9.3.0
 ```
+
+<!-- x-release-please-end -->
+
+See [Example](#example) for a complete workflow.
 
 ## Usage
 
+<!-- x-release-please-start-version -->
+
 ```yaml
-- uses: streetsidesoftware/cspell-action@v9 # x-release-please-major
+- uses: streetsidesoftware/cspell-action@v9.3.0
   with:
     # Define glob patterns to filter the files to be checked. Use a new line between patterns to define multiple patterns.
     # The default is to check ALL files that were changed in in the pull_request or push.
@@ -93,6 +89,41 @@ jobs:
     # Default: all
     report: all
 ```
+
+<!-- x-release-please-end -->
+
+## Example
+
+This repository runs the action with [`.github/workflows/spellcheck.yaml`](.github/workflows/spellcheck.yaml):
+
+<!-- x-release-please-start-version -->
+
+<!--- @@inject: .github/workflows/spellcheck.yaml --->
+
+```yaml
+name: 'Check spelling'
+on: # rebuild any PRs and main branch changes
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  spellcheck: # run the action
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: streetsidesoftware/cspell-action@v9.3.0
+```
+
+<!--- @@inject-end: .github/workflows/spellcheck.yaml --->
+
+<!-- x-release-please-end -->
 
 ## Yarn 2 - PlugNPlay
 
