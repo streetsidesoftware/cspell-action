@@ -47,12 +47,14 @@ var __exportAll = (all, flags) => {
 	return flags & 2 ? target : Object.preventExtensions(target);
 };
 var __copyProps = (to, from, except, desc) => {
-	if (from && typeof from === "object" || typeof from === "function") for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-		key = keys[i];
-		if (!__hasOwnProp.call(to, key) && key !== except) __defProp(to, key, {
-			get: ((k) => from[k]).bind(null, key),
-			enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
-		});
+	if (from && typeof from === "object" || typeof from === "function") {
+		for (let key of __getOwnPropNames(from)) if (!__hasOwnProp.call(to, key) && key !== except) {
+			desc = __getOwnPropDesc(from, key);
+			__defProp(to, key, {
+				get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+				enumerable: !desc || desc.enumerable
+			});
+		}
 	}
 	return to;
 };
@@ -46722,7 +46724,7 @@ const pattern = `${String.raw`\u001B\](?:P[\dA-Fa-f]{7}|R)(?:\u0007|${ST})?`}|${
 function ansiRegex({ onlyFirst = false } = {}) {
 	return new RegExp(pattern, onlyFirst ? void 0 : "g");
 }
-// ../node_modules/.pnpm/flatted@3.4.4/node_modules/flatted/esm/index.js
+// ../node_modules/.pnpm/flatted@3.5.0/node_modules/flatted/esm/index.js
 const { parse: $parse, stringify: $stringify } = JSON;
 const { keys } = Object;
 const Primitive = String;
@@ -46730,15 +46732,20 @@ const primitive = "string";
 const ignore = {};
 const object = "object";
 const noop = (_, value) => value;
-const primitives = (value) => value instanceof Primitive ? Primitive(value) : value;
-const Primitives = (_, value) => typeof value === primitive ? new Primitive(value) : value;
+const box = (value) => {
+	if (typeof value === object && value) for (let ke = keys(value), { length } = ke, y = 0; y < length; y++) {
+		const k = ke[y];
+		if (typeof value[k] === primitive) value[k] = new Primitive(value[k]);
+	}
+	return value;
+};
 const resolver = (input, lazy, parsed, $) => (output) => {
 	for (let ke = keys(output), { length } = ke, y = 0; y < length; y++) {
 		const k = ke[y];
 		const value = output[k];
 		if (value instanceof Primitive) {
 			const tmp = input[+value];
-			if (typeof tmp === object && !parsed.has(tmp)) {
+			if (typeof tmp === object && tmp && !parsed.has(tmp)) {
 				parsed.add(tmp);
 				output[k] = ignore;
 				lazy.push({
@@ -46763,7 +46770,7 @@ const set = (known, input, value) => {
 * @returns {any}
 */
 const parse = (text, reviver) => {
-	const input = $parse(text, Primitives).map(primitives);
+	const input = $parse(text).map(box);
 	const $ = reviver || noop;
 	let value = input[0];
 	if (typeof value === object && value) {
@@ -46771,9 +46778,10 @@ const parse = (text, reviver) => {
 		const revive = resolver(input, lazy, /* @__PURE__ */ new Set(), $);
 		value = revive(value);
 		let i = 0;
-		while (i < lazy.length) {
-			const { o, k, r } = lazy[i++];
-			o[k] = $.call(o, k, revive(r));
+		while (i < lazy.length) revive(lazy[i++].r);
+		while (i--) {
+			const { o, k, r } = lazy[i];
+			o[k] = $.call(o, k, r);
 		}
 	}
 	return $.call({ "": value }, "", value);
@@ -46786,11 +46794,19 @@ const parse = (text, reviver) => {
 * @returns {string}
 */
 const stringify = (value, replacer, space) => {
-	const $ = replacer && typeof replacer === object ? (k, v) => k === "" || -1 < replacer.indexOf(k) ? v : void 0 : replacer || noop;
+	const properties = Array.isArray(replacer) ? [] : null;
+	if (properties) for (let i = 0; i < replacer.length; i++) {
+		const key = replacer[i];
+		if (typeof key === primitive || typeof key === "number") properties.push(Primitive(key));
+	}
+	const root = { "": value };
+	const $ = properties ? function(k, v) {
+		return this === root || Array.isArray(this) || -1 < properties.indexOf(k) ? v : void 0;
+	} : replacer || noop;
 	const known = /* @__PURE__ */ new Map();
 	const input = [];
 	const output = [];
-	let i = +set(known, input, $.call({ "": value }, "", value));
+	let i = +set(known, input, $.call(root, "", value));
 	let firstRun = !i;
 	while (i < input.length) {
 		firstRun = true;
