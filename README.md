@@ -16,35 +16,6 @@ Add this step to a job, after `actions/checkout`:
 
 See [Example](#example) for a complete workflow.
 
-## Example
-
-This repository runs the action with [`.github/workflows/spellcheck.yaml`](.github/workflows/spellcheck.yaml):
-
-<!--- @@inject: .github/workflows/spellcheck.yaml --->
-
-```yaml
-name: 'Check spelling'
-on: # rebuild any PRs and main branch changes
-  pull_request:
-  push:
-    branches:
-      - main
-
-permissions:
-  contents: read
-
-jobs:
-  spellcheck: # run the action
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - uses: streetsidesoftware/cspell-action@v9.3.0
-```
-
-<!--- @@inject-end: .github/workflows/spellcheck.yaml --->
-
 ## Usage
 
 <!-- x-release-please-start-version -->
@@ -118,6 +89,39 @@ jobs:
     # Default: all
     report: all
 ```
+
+<!-- x-release-please-end -->
+
+## Example
+
+This repository runs the action with [`.github/workflows/spellcheck.yaml`](.github/workflows/spellcheck.yaml):
+
+<!-- x-release-please-start-version -->
+
+<!--- @@inject: .github/workflows/spellcheck.yaml --->
+
+```yaml
+name: 'Check spelling'
+on: # rebuild any PRs and main branch changes
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  spellcheck: # run the action
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: streetsidesoftware/cspell-action@v9.3.0
+```
+
+<!--- @@inject-end: .github/workflows/spellcheck.yaml --->
 
 <!-- x-release-please-end -->
 
