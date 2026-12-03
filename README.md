@@ -73,7 +73,8 @@ jobs:
     #   config: |
     #     cspell.json
     #     cspell.ci.json
-    config: '.'
+    # Default: search for the nearest configuration file
+    config: ''
 
     # Log progress and other information during the action execution.
     # Default: false
