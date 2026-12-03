@@ -39,6 +39,9 @@ describe('ActionParams', () => {
         params
         ${{ config: 'cspell.json' }}
         ${{ config: 'cspell.json\nfixtures/cspell.json' }}
+        ${{ config_search: '' }}
+        ${{ config_search: 'true' }}
+        ${{ config_search: 'false' }}
     `('validateActionParams $params', ({ params }) => {
         const logger = vi.fn();
         validateActionParams(ap(params), logger);

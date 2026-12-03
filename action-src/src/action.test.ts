@@ -70,6 +70,7 @@ describe('Validate Action', () => {
     // cspell:ignore Functon countt colours errrrorrs
     test.each`
         configSearch | expectedWords
+        ${''}        | ${['Functon', 'countt', 'blacklist', 'colours']}
         ${'true'}    | ${['Functon', 'countt', 'blacklist', 'colours']}
         ${'false'}   | ${['Functon', 'countt', 'colours', 'errrrorrs']}
     `('config_search $configSearch', async ({ configSearch, expectedWords }) => {

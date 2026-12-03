@@ -92,6 +92,7 @@ describe('Validate Spell Checking', () => {
 
     const sampleConfig = resolveFile('fixtures/cspell.json', sourceDir);
     const sampleConfigTs = resolveFile('fixtures/sampleCode/ts/cspell.config.yaml', sourceDir);
+    const noConfigSearchConfig = resolveFile('fixtures/cspell-no-config-search.json', sourceDir);
 
     const sampleCodeTsOptions = {
         root: f('sampleCode/ts'),
@@ -153,14 +154,18 @@ describe('Validate Spell Checking', () => {
     });
 
     // The search finds `fixtures/reporting/cspell.config.yaml`, which flags `blacklist` and reports only simple issues.
+    // `fixtures/cspell-no-config-search.json` sets `noConfigSearch: true`.
     test.each`
-        configSearch | expectedIssues
-        ${undefined} | ${['Functon', 'countt', 'blacklist', 'colours']}
-        ${false}     | ${['Functon', 'countt', 'colours', 'errrrorrs']}
-    `('Linting configSearch: $configSearch', async ({ configSearch, expectedIssues }) => {
+        config                  | configSearch | expectedIssues
+        ${sampleConfig}         | ${undefined} | ${['Functon', 'countt', 'blacklist', 'colours']}
+        ${sampleConfig}         | ${true}      | ${['Functon', 'countt', 'blacklist', 'colours']}
+        ${sampleConfig}         | ${false}     | ${['Functon', 'countt', 'colours', 'errrrorrs']}
+        ${noConfigSearchConfig} | ${undefined} | ${['Functon', 'countt', 'colours', 'errrrorrs']}
+        ${noConfigSearchConfig} | ${true}      | ${['Functon', 'countt', 'blacklist', 'colours']}
+    `('Linting configSearch: $configSearch $config', async ({ config, configSearch, expectedIssues }) => {
         const opts: spell.LintOptions = {
             root,
-            config: sampleConfig,
+            config,
             configSearch,
             checkDotFiles: undefined,
             files: resolveFiles(['fixtures/reporting/samples_with_errors/withErrors.ts'], sourceDir),

@@ -12,7 +12,8 @@ export interface LintOptions {
     config?: string | string[];
     /**
      * Search for configuration files near each file checked.
-     * - `false` - disable the search.
+     * - `true` - search.
+     * - `false` - do not search.
      * - `undefined` - use the CSpell default.
      */
     configSearch?: boolean | undefined;
