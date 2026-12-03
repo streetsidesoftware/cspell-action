@@ -27,6 +27,8 @@ name: 'Check spelling'
 on: # rebuild any PRs and main branch changes
   pull_request:
   push:
+    branches:
+      - main
 
 permissions:
   contents: read
