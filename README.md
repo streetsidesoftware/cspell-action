@@ -69,7 +69,7 @@ jobs:
     incremental_files_only: true
 
     # Path to `cspell.json`
-    # To use multiple configuration files, put one path per line in a block:
+    # To include multiple configuration files, list one per line:
     #   config: |
     #     cspell.json
     #     cspell.ci.json
