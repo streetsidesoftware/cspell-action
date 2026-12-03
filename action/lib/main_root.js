@@ -4,7 +4,7 @@ import * as nativeFs from "fs";
 import { existsSync, readFileSync, readdir, readdirSync, realpath, realpathSync, stat, statSync } from "fs";
 import fs, { constants, promises, readFileSync as readFileSync$1, realpath as realpath$1, realpathSync as realpathSync$1, statSync as statSync$1 } from "node:fs";
 import fs$1, { access, appendFile, readFile as readFile$2, readdir as readdir$1, stat as stat$1, writeFile as writeFile$2 } from "node:fs/promises";
-import { exec } from "node:child_process";
+import { execFile } from "node:child_process";
 import { format, formatWithOptions, inspect, promisify, stripVTControlCharacters } from "node:util";
 import assert$3 from "node:assert";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -407,7 +407,7 @@ const checkDotMap = {
 	explicit: void 0
 };
 // src/git.ts
-const execP = promisify(exec);
+const execFileP = promisify(execFile);
 async function gitListCommits(count = 100, _since) {
 	return (await runGit([
 		"rev-list",
@@ -470,7 +470,7 @@ var GitError = class extends Error {
 	}
 };
 async function runGit(args) {
-	const { stdout } = await execP(`git ${args.join(" ")}`);
+	const { stdout } = await execFileP("git", args);
 	return stdout;
 }
 // src/logger.ts

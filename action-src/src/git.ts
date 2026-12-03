@@ -1,9 +1,9 @@
-import { exec } from 'node:child_process';
+import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 
 import type { PullRequestEvent, PushEvent } from '@octokit/webhooks-types';
 
-const execP = promisify(exec);
+const execFileP = promisify(execFile);
 
 export async function gitListCommits(count = 100, _since?: Date): Promise<string[]> {
     const args = ['rev-list', 'HEAD', `-${count}`];
@@ -105,6 +105,6 @@ export class GitError extends Error {
 }
 
 async function runGit(args: string[]): Promise<string> {
-    const { stdout } = await execP(`git ${args.join(' ')}`);
+    const { stdout } = await execFileP('git', args);
     return stdout;
 }
