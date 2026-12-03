@@ -19,13 +19,13 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: streetsidesoftware/cspell-action@v8
+      - uses: streetsidesoftware/cspell-action@v9 # x-release-please-major
 ```
 
 ## Usage
 
 ```yaml
-- uses: streetsidesoftware/cspell-action@v8
+- uses: streetsidesoftware/cspell-action@v9 # x-release-please-major
   with:
     # Define glob patterns to filter the files to be checked. Use a new line between patterns to define multiple patterns.
     # The default is to check ALL files that were changed in in the pull_request or push.
