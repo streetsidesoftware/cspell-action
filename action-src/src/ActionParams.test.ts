@@ -17,6 +17,7 @@ describe('ActionParams', () => {
         ${{ incremental_files_only: 'sure' }}          | ${'Invalid incremental_files_only setting, must be one of (true, false)'}
         ${{ config: 'config_not_found' }}              | ${'Configuration file "config_not_found" not found.'}
         ${{ config: 'cspell.json\nconfig_not_found' }} | ${'Configuration file "config_not_found" not found.'}
+        ${{ config_search: 'sure' }}                   | ${'Invalid config_search setting, must be one of (true, false)'}
         ${{ root: 'root_not_found' }}                  | ${'Root path does not exist: "root_not_found"'}
         ${{ inline: 'swizzle' }}                       | ${'Invalid inline setting, must be one of (error, warning, none)'}
         ${{ strict: 'sure' }}                          | ${'Invalid strict setting, must be one of (true, false)'}

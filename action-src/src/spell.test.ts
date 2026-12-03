@@ -151,6 +151,27 @@ describe('Validate Spell Checking', () => {
         expect(reporter.result).toEqual({ ...defaultResult, ...expected });
         expect(issues.map((issue) => issue.text)).toEqual(expectedIssues);
     });
+
+    // The search finds `fixtures/reporting/cspell.config.yaml`, which flags `blacklist` and reports only simple issues.
+    test.each`
+        configSearch | expectedIssues
+        ${undefined} | ${['Functon', 'countt', 'blacklist', 'colours']}
+        ${false}     | ${['Functon', 'countt', 'colours', 'errrrorrs']}
+    `('Linting configSearch: $configSearch', async ({ configSearch, expectedIssues }) => {
+        const opts: spell.LintOptions = {
+            root,
+            config: sampleConfig,
+            configSearch,
+            checkDotFiles: undefined,
+            files: resolveFiles(['fixtures/reporting/samples_with_errors/withErrors.ts'], sourceDir),
+        };
+        const issues: Issue[] = [];
+        const logger = mockLogger({ issueCommand: createIssueCommandCollector().issueCommand });
+        const reporter = new CSpellReporterForGithubAction('warning', { ...rOptions, verbose: false }, logger);
+        reporter.onIssue = (issue) => issues.push(issue);
+        await spell.lint([], opts, reporter.reporter);
+        expect(issues.map((issue) => issue.text)).toEqual(expectedIssues);
+    });
 });
 
 function s<T>(...parts: T[]): Set<T> {

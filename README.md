@@ -76,6 +76,11 @@ jobs:
     # Default: search for the nearest configuration file
     config: ''
 
+    # Search for CSpell configuration files near each file checked.
+    # Allowed values are: true, false
+    # Default: true
+    config_search: true
+
     # Log progress and other information during the action execution.
     # Default: false
     verbose: false

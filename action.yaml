@@ -19,6 +19,12 @@ inputs:
       To include multiple configuration files, list one per line.
       If not provided, the spell checker will search for the nearest configuration file.
     required: false
+  config_search:
+    description: |
+      Search for CSpell configuration files near each file checked.
+      Allowed values are: true, false
+    default: 'true'
+    required: false
   root:
     description: >
       The point in the directory tree to start spell checking.
