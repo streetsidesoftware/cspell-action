@@ -1,9 +1,5 @@
-import * as path from 'node:path';
-import { fileURLToPath } from 'node:url';
-
-import type { CSpellApplicationOptions, CSpellReporter } from 'cspell';
-import { lint as cspellAppLint } from 'cspell';
-import { getDefaultConfigLoader } from 'cspell-lib';
+import type { CSpellReporter } from 'cspell';
+import { type CSpellApplicationOptions, lint as cspellAppLint } from 'cspell';
 
 export type ReportChoices =
     | 'all' // all issues are reported
@@ -13,7 +9,7 @@ export type ReportChoices =
     | undefined; // use default reporting;
 export interface LintOptions {
     root: string;
-    config?: string;
+    config?: string | string[];
     /**
      * Check files and directories starting with `.`.
      * - `true` - glob searches will match against `.dot` files.
@@ -38,7 +34,7 @@ export async function lint(globs: string[], lintOptions: LintOptions, reporter: 
     const mustFindFiles = !files;
     const options: CSpellApplicationOptions = {
         root,
-        config: await configFilesToLoad(root, config),
+        config,
         files,
         // filterFiles: files ? false : undefined,
         mustFindFiles,
@@ -53,17 +49,4 @@ export async function lint(globs: string[], lintOptions: LintOptions, reporter: 
     }
     // console.warn('lint: %o', { globs, lintOptions, options });
     await cspellAppLint(globs, options, reporter);
-}
-
-/**
- * The config files to name when `config` is set.
- *
- * Naming a config stops cspell from loading the nearest config in the root or the folders above it. Naming that
- * config after `config` keeps it merged on top of the named one.
- */
-export async function configFilesToLoad(root: string, config: string | undefined): Promise<string[] | undefined> {
-    if (!config) return undefined;
-    const found = await getDefaultConfigLoader().searchForConfigFile(root);
-    const foundFile = found && fileURLToPath(found.url);
-    return foundFile && foundFile !== path.resolve(config) ? [config, foundFile] : [config];
 }

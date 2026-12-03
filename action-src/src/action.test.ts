@@ -4,6 +4,7 @@ import * as process from 'node:process';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
 import { action } from './action.js';
+import { toConfigFiles } from './ActionParams.js';
 import { Context } from './actions/github/index.js';
 import { AppError } from './error.js';
 import { fetchGithubActionFixture, root, sourceDir } from './test/helper.js';
@@ -41,14 +42,17 @@ describe('Validate Action', () => {
         await expect(action(context)).rejects.toEqual(expected);
     });
 
+    // A config in the root is loaded only when it is named.
+    const withRootConfig = { INPUT_CONFIG: './fixtures/cspell.json\n./cspell.json' };
+
     test.each`
-        testName                                   | file                              | expected
-        ${'event pr 1594'}                         | ${'pr_1594_env.json'}             | ${true}
-        ${'event push main.js'}                    | ${'push.json'}                    | ${true}
-        ${'event pull_request main.js'}            | ${'pull_request.json'}            | ${true}
-        ${'event pull_request_with_files main.js'} | ${'pull_request_with_files.json'} | ${true}
-    `('$testName', async ({ file, expected }) => {
-        const context = createContextFromFile(file);
+        testName                                   | file                              | params            | expected
+        ${'event pr 1594'}                         | ${'pr_1594_env.json'}             | ${{}}             | ${true}
+        ${'event push main.js'}                    | ${'push.json'}                    | ${{}}             | ${true}
+        ${'event pull_request main.js'}            | ${'pull_request.json'}            | ${withRootConfig} | ${true}
+        ${'event pull_request_with_files main.js'} | ${'pull_request_with_files.json'} | ${withRootConfig} | ${true}
+    `('$testName', async ({ file, params, expected }) => {
+        const context = createContextFromFile(file, params);
         expect.assertions(1);
         await expect(action(context)).resolves.toBe(expected);
     });
@@ -63,17 +67,18 @@ describe('Validate Action', () => {
     });
 
     test.each`
-        files        | root                    | expected
-        ${'**'}      | ${'fixtures'}           | ${false}
-        ${'**/*.md'} | ${'fixtures'}           | ${true}
-        ${'**'}      | ${'fixtures/reporting'} | ${false}
-    `('check all $files $root', async ({ files, root, expected }) => {
+        files        | root                    | rootConfig              | expected
+        ${'**'}      | ${'fixtures'}           | ${'cspell.json'}        | ${false}
+        ${'**/*.md'} | ${'fixtures'}           | ${'cspell.json'}        | ${true}
+        ${'**'}      | ${'fixtures/reporting'} | ${'cspell.config.yaml'} | ${false}
+    `('check all $files $root', async ({ files, root, rootConfig, expected }) => {
         const warnings: string[] = [];
         spyWarn.mockImplementation((_: string, msg: string) => warnings.push(msg));
         const context = createContextFromFile('pull_request.json', {
             INPUT_FILES: files,
             INPUT_INCREMENTAL_FILES_ONLY: 'false',
             INPUT_ROOT: path.resolve(sourceDir, root),
+            INPUT_CONFIG: namedAndRootConfig(root, rootConfig),
         });
         await expect(action(context)).resolves.toBe(expected);
         expect(warnings).toMatchSnapshot();
@@ -94,6 +99,7 @@ describe('Validate Action', () => {
             INPUT_FILES: files,
             INPUT_INCREMENTAL_FILES_ONLY: 'false',
             INPUT_ROOT: path.resolve(sourceDir, root),
+            INPUT_CONFIG: namedAndRootConfig(root, 'cspell.config.yaml'),
             INPUT_REPORT: report,
         });
         await expect(action(context)).resolves.toBe(expected);
@@ -180,6 +186,13 @@ function cleanEnv() {
     }
 }
 
+/**
+ * The config the fixture events name, followed by the config in `root`.
+ */
+function namedAndRootConfig(root: string, rootConfig: string): string {
+    return ['./fixtures/cspell.json', path.resolve(sourceDir, root, rootConfig)].join('\n');
+}
+
 function createContextFromFile(filename: string, ...params: Record<string, string>[]): Context {
     return createContext(fetchGithubActionFixture(filename), ...params);
 }
@@ -188,7 +201,9 @@ function createContext(...params: Record<string, string>[]): Context {
     Object.assign(process.env, ...params);
     setEnvIfNotExist('INPUT_ROOT', root);
     setEnvIfNotExist('INPUT_CONFIG', configFile);
-    process.env.INPUT_CONFIG = path.resolve(root, process.env.INPUT_CONFIG || configFile);
+    process.env.INPUT_CONFIG = toConfigFiles(process.env.INPUT_CONFIG || configFile)
+        .map((file) => path.resolve(root, file))
+        .join('\n');
 
     const context = new Context();
 

@@ -165,20 +165,3 @@ function s<T>(...parts: T[]): Set<T> {
 function f(...parts: string[]): string {
     return path.resolve(fixturesLocation, ...parts);
 }
-
-describe('configFilesToLoad', () => {
-    const reportingDir = path.join(fixturesLocation, 'reporting');
-    const reportingConfig = path.join(reportingDir, 'cspell.config.yaml');
-    const namedConfig = path.join(root, 'fixtures/cspell.json');
-
-    test.each`
-        rootDir         | config                                           | expected
-        ${reportingDir} | ${undefined}                                     | ${undefined}
-        ${reportingDir} | ${namedConfig}                                   | ${[namedConfig, reportingConfig]}
-        ${reportingDir} | ${reportingConfig}                               | ${[reportingConfig]}
-        ${reportingDir} | ${path.relative(process.cwd(), reportingConfig)} | ${[path.relative(process.cwd(), reportingConfig)]}
-        ${sourceDir}    | ${namedConfig}                                   | ${[namedConfig, path.join(sourceDir, 'cspell.json')]}
-    `('configFilesToLoad $rootDir $config', async ({ rootDir, config, expected }) => {
-        await expect(spell.configFilesToLoad(rootDir, config)).resolves.toEqual(expected);
-    });
-});

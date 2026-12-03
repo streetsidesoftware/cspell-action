@@ -6,8 +6,8 @@ import fs, { constants, promises, readFileSync as readFileSync$1, realpath as re
 import fs$1, { access, appendFile, readFile as readFile$2, readdir as readdir$1, stat as stat$1, writeFile as writeFile$2 } from "node:fs/promises";
 import { exec } from "node:child_process";
 import { format, formatWithOptions, inspect, promisify, stripVTControlCharacters } from "node:util";
-import { fileURLToPath, pathToFileURL } from "node:url";
 import assert$3 from "node:assert";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { Buffer as Buffer$1 } from "node:buffer";
 import { gunzipSync, gzip } from "node:zlib";
 import * as nodeModule from "node:module";
@@ -103,8 +103,8 @@ function applyDefaults(params) {
 	return results;
 }
 function validateConfig(params) {
-	const config = params.config;
-	return !(!config || existsSync(config)) ? `Configuration file "${config}" not found.` : void 0;
+	const missing = toConfigFiles(params.config).find((file) => !existsSync(file));
+	return missing ? `Configuration file "${missing}" not found.` : void 0;
 }
 function validateRoot(params) {
 	const root = params.root;
@@ -119,6 +119,13 @@ function validateOptions(key, options, optional) {
 		if (optional && !value) return;
 		return !options.includes(value) ? `Invalid ${key} setting, must be one of (${options.join(", ")})` : void 0;
 	};
+}
+/**
+* Split the `config` input into config file paths, one per line.
+*/
+function toConfigFiles(config) {
+	if (!config) return [];
+	return config.split("\n").map((line) => line.trim()).filter((line) => !!line);
 }
 function validateActionParams(params, logError) {
 	if (![
@@ -51298,30 +51305,17 @@ async function lint$1(fileGlobs, options, reporter) {
 */
 async function lint(globs, lintOptions, reporter) {
 	const { root, config, checkDotFiles, files, showSuggestions, report } = lintOptions;
-	const mustFindFiles = !files;
 	const options = {
 		root,
-		config: await configFilesToLoad(root, config),
+		config,
 		files,
-		mustFindFiles,
+		mustFindFiles: !files,
 		showSuggestions,
 		report
 	};
 	if (checkDotFiles) options.dot = true;
 	else if (checkDotFiles === false) options.dot = false;
 	await lint$1(globs, options, reporter);
-}
-/**
-* The config files to name when `config` is set.
-*
-* Naming a config stops cspell from loading the nearest config in the root or the folders above it. Naming that
-* config after `config` keeps it merged on top of the named one.
-*/
-async function configFilesToLoad(root, config) {
-	if (!config) return void 0;
-	const found = await getDefaultConfigLoader().searchForConfigFile(root);
-	const foundFile = found && fileURLToPath(found.url);
-	return foundFile && foundFile !== path.resolve(config) ? [config, foundFile] : [config];
 }
 // src/checkSpelling.ts
 async function checkSpellingForContext(params, context) {
@@ -51360,9 +51354,10 @@ async function gatherFiles(context) {
 	}
 }
 async function checkSpelling(params, globs, files) {
+	const configFiles = toConfigFiles(params.config);
 	const options = {
 		root: params.root || process.cwd(),
-		config: params.config || void 0,
+		config: configFiles.length > 1 ? configFiles : configFiles[0],
 		checkDotFiles: checkDotMap[params.check_dot_files],
 		files,
 		showSuggestions: params.suggestions === "true",

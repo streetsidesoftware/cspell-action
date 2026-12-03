@@ -3,7 +3,7 @@ import path from 'node:path';
 import type { PullRequestEvent, PushEvent } from '@octokit/webhooks-types';
 import type { RunResult } from 'cspell';
 
-import { ActionParams } from './ActionParams.js';
+import { ActionParams, toConfigFiles } from './ActionParams.js';
 import { checkDotMap } from './checkDotMap.js';
 import { toError } from './error.js';
 import { gitListFiles, gitListFilesForPullRequest, gitListFilesForPush, gitRoot } from './git.js';
@@ -85,9 +85,10 @@ async function checkSpelling(
     globs: string[] | undefined,
     files: string[] | undefined,
 ): Promise<RunResult> {
+    const configFiles = toConfigFiles(params.config);
     const options: LintOptions = {
         root: params.root || process.cwd(),
-        config: params.config || undefined,
+        config: configFiles.length > 1 ? configFiles : configFiles[0],
         checkDotFiles: checkDotMap[params.check_dot_files],
         files,
         showSuggestions: params.suggestions === 'true',
