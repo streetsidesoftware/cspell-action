@@ -1,6 +1,12 @@
 import { describe, expect, test, vi } from 'vitest';
 
-import { __testing__, ActionParamsInput, applyDefaults, toConfigFiles, validateActionParams } from './ActionParams.js';
+import {
+    __testing__,
+    ActionParamsInput,
+    applyDefaults,
+    extractConfigFiles,
+    validateActionParams,
+} from './ActionParams.js';
 
 describe('ActionParams', () => {
     test.each`
@@ -46,8 +52,8 @@ describe('ActionParams', () => {
         ${'cspell.json'}              | ${['cspell.json']}
         ${'a.json\nb.yaml'}           | ${['a.json', 'b.yaml']}
         ${'  a.json  \n\n  b.yaml\n'} | ${['a.json', 'b.yaml']}
-    `('toConfigFiles $config', ({ config, expected }) => {
-        expect(toConfigFiles(config)).toEqual(expected);
+    `('extractConfigFiles $config', ({ config, expected }) => {
+        expect(extractConfigFiles(config)).toEqual(expected);
     });
 });
 

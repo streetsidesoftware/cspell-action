@@ -4,7 +4,7 @@ import * as process from 'node:process';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
 import { action } from './action.js';
-import { toConfigFiles } from './ActionParams.js';
+import { extractConfigFiles } from './ActionParams.js';
 import { Context } from './actions/github/index.js';
 import { AppError } from './error.js';
 import { fetchGithubActionFixture, root, sourceDir } from './test/helper.js';
@@ -201,7 +201,7 @@ function createContext(...params: Record<string, string>[]): Context {
     Object.assign(process.env, ...params);
     setEnvIfNotExist('INPUT_ROOT', root);
     setEnvIfNotExist('INPUT_CONFIG', configFile);
-    process.env.INPUT_CONFIG = toConfigFiles(process.env.INPUT_CONFIG || configFile)
+    process.env.INPUT_CONFIG = extractConfigFiles(process.env.INPUT_CONFIG || configFile)
         .map((file) => path.resolve(root, file))
         .join('\n');
 

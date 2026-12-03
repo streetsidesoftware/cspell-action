@@ -114,7 +114,7 @@ export function applyDefaults(params: Partial<ActionParamsInput>): ActionParamsI
 }
 
 function validateConfig(params: ActionParamsInput) {
-    const missing = toConfigFiles(params.config).find((file) => !existsSync(file));
+    const missing = extractConfigFiles(params.config).find((file) => !existsSync(file));
     return missing ? `Configuration file "${missing}" not found.` : undefined;
 }
 
@@ -144,9 +144,9 @@ function validateOptions<K extends keyof ActionParamsInput>(
 }
 
 /**
- * Split the `config` input into config file paths, one per line.
+ * Extract the config file paths from the `config` input, one per line.
  */
-export function toConfigFiles(config: string | undefined): string[] {
+export function extractConfigFiles(config: string | undefined): string[] {
     if (!config) return [];
     return config
         .split('\n')
