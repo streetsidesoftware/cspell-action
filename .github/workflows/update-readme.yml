@@ -1,0 +1,51 @@
+name: ' 📝 Update README'
+
+# Runs `pnpm build:readme`, which injects `.github/workflows/spellcheck.yaml` into README.md as the example
+# workflow. Dependabot keeps that file current. Opens a Workflow Bot PR with any change.
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/spellcheck.yaml'
+      - '.github/workflows/update-readme.yml'
+      - 'README.md'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  update-readme:
+    if: github.repository_owner == 'streetsidesoftware'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: streetsidesoftware/actions/public/setup-node-pnpm@v1
+        with:
+          node-version: 24.x
+
+      - name: Update README
+        run: |
+          pnpm i --ignore-scripts
+          pnpm build:readme
+
+      - name: PR
+        uses: streetsidesoftware/actions/.github/actions/pr@v1
+        with:
+          commit-message: 'ci: Update README -- Workflow Bot'
+          branch: update-readme-main
+          base: main
+          title: 'ci: Update README (main) -- Workflow Bot'
+          body: '`pnpm build:readme` refreshed the example workflow injected into README.md.'
+          app_id: ${{ secrets.AUTOMATION_APP_ID }}
+          app_private_key: ${{ secrets.AUTOMATION_PRIVATE_KEY }}
