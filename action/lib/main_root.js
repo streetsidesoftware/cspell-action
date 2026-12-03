@@ -103,7 +103,7 @@ function applyDefaults(params) {
 	return results;
 }
 function validateConfig(params) {
-	const missing = toConfigFiles(params.config).find((file) => !existsSync(file));
+	const missing = extractConfigFiles(params.config).find((file) => !existsSync(file));
 	return missing ? `Configuration file "${missing}" not found.` : void 0;
 }
 function validateRoot(params) {
@@ -121,9 +121,9 @@ function validateOptions(key, options, optional) {
 	};
 }
 /**
-* Split the `config` input into config file paths, one per line.
+* Extract the config file paths from the `config` input, one per line.
 */
-function toConfigFiles(config) {
+function extractConfigFiles(config) {
 	if (!config) return [];
 	return config.split("\n").map((line) => line.trim()).filter((line) => !!line);
 }
@@ -51354,7 +51354,7 @@ async function gatherFiles(context) {
 	}
 }
 async function checkSpelling(params, globs, files) {
-	const configFiles = toConfigFiles(params.config);
+	const configFiles = extractConfigFiles(params.config);
 	const options = {
 		root: params.root || process.cwd(),
 		config: configFiles.length > 1 ? configFiles : configFiles[0],
