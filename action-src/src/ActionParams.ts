@@ -19,8 +19,7 @@ export interface ActionParams {
     incremental_files_only: TrueFalse;
     config: string;
     /**
-     * Search for configuration files near each file checked.
-     * 'false' - disable the search.
+     * 'false' - stop searching for configuration files near each file checked.
      * @default 'true'
      */
     config_search: TrueFalse;

@@ -76,7 +76,7 @@ jobs:
     # Default: search for the nearest configuration file
     config: ''
 
-    # Search for CSpell configuration files near each file checked.
+    # Set to `false` to stop searching for CSpell configuration files near each file checked.
     # Allowed values are: true, false
     # Default: true
     config_search: true

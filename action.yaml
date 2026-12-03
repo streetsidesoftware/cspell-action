@@ -21,7 +21,7 @@ inputs:
     required: false
   config_search:
     description: |
-      Search for CSpell configuration files near each file checked.
+      Set to "false" to stop searching for CSpell configuration files near each file checked.
       Allowed values are: true, false
     default: 'true'
     required: false
