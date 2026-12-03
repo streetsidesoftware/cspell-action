@@ -69,7 +69,12 @@ jobs:
     incremental_files_only: true
 
     # Path to `cspell.json`
-    config: '.'
+    # To include multiple configuration files, list one per line:
+    #   config: |
+    #     cspell.json
+    #     cspell.ci.json
+    # Default: search for the nearest configuration file
+    config: ''
 
     # Log progress and other information during the action execution.
     # Default: false

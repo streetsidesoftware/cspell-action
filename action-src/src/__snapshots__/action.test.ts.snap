@@ -1620,7 +1620,7 @@ exports[`Validate Action > check with report '' '**' 'fixtures/reporting' 1`] = 
 exports[`Validate Action > check with report 'all' '**' 'fixtures/reporting' 1`] = `
 [
   "fixtures/reporting/samples_with_errors/withErrors.ts:5:19 Misspelled word (Functon) Suggestions: (function*)",
-  "fixtures/reporting/samples_with_errors/withErrors.ts:5:27 Unknown word (countt) Suggestions: (count)",
+  "fixtures/reporting/samples_with_errors/withErrors.ts:5:27 Unknown word (countt)",
   "fixtures/reporting/samples_with_errors/withErrors.ts:9:15 Forbidden word (blacklist) Suggestions: (denylist*)",
   "fixtures/reporting/samples_with_errors/withErrors.ts:9:53 Misspelled word (colours) Suggestions: (colors*)",
   "fixtures/reporting/samples_with_errors/withErrors.ts:11:9 Unknown word (errrrorrs)",

@@ -9,7 +9,7 @@ export type ReportChoices =
     | undefined; // use default reporting;
 export interface LintOptions {
     root: string;
-    config?: string;
+    config?: string | string[];
     /**
      * Check files and directories starting with `.`.
      * - `true` - glob searches will match against `.dot` files.

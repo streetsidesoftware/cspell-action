@@ -107,9 +107,8 @@ export function applyDefaults(params: Partial<ActionParamsInput>): ActionParamsI
 }
 
 function validateConfig(params: ActionParamsInput) {
-    const config = params.config;
-    const success = !config || existsSync(config);
-    return !success ? `Configuration file "${config}" not found.` : undefined;
+    const missing = extractConfigFiles(params.config).find((file) => !existsSync(file));
+    return missing ? `Configuration file "${missing}" not found.` : undefined;
 }
 
 function validateRoot(params: ActionParamsInput) {
@@ -135,6 +134,17 @@ function validateOptions<K extends keyof ActionParamsInput>(
         const success = options.includes(value);
         return !success ? `Invalid ${key} setting, must be one of (${options.join(', ')})` : undefined;
     };
+}
+
+/**
+ * Extract the config file paths from the `config` input, one per line.
+ */
+export function extractConfigFiles(config: string | undefined): string[] {
+    if (!config) return [];
+    return config
+        .split('\n')
+        .map((line) => line.trim())
+        .filter((line) => !!line);
 }
 
 export function toActionParams(params: Partial<ActionParamsInput>): ActionParams {

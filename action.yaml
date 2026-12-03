@@ -15,7 +15,8 @@ inputs:
     required: false
   config:
     description: >
-      Path to CSpell configuration file, i.e. `cspell.json` or `cspell.config.yaml`.
+      Path to a CSpell configuration file, e.g. `cspell.json` or `cspell.config.yaml`.
+      To include multiple configuration files, list one per line.
       If not provided, the spell checker will search for the nearest configuration file.
     required: false
   root:
