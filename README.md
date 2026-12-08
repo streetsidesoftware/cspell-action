@@ -26,7 +26,7 @@ See [Example](#example) for a complete workflow.
 - uses: streetsidesoftware/cspell-action@v9.3.0
   with:
     # Define glob patterns to filter the files to be checked. Use a new line between patterns to define multiple patterns.
-    # The default is to check ALL files that were changed in in the pull_request or push.
+    # The default is to check ALL files that were changed in the pull_request or push.
     # Note: `ignorePaths` defined in cspell.json still apply.
     # Example:
     #   files: |
@@ -100,7 +100,7 @@ See [Example](#example) for a complete workflow.
     report: ''
 
     # Include a summary of the results in the output.
-    # Allowed values are: "true", "false"
+    # Allowed values are: true, false
     summary: false
 ```
 
