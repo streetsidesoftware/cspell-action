@@ -1,0 +1,14 @@
+{
+    "$schema": "https://json.schemastore.org/tsconfig",
+    "extends": "@tsconfig/node24/tsconfig.json",
+    "compilerOptions": {
+        "noEmit": true,
+        "erasableSyntaxOnly": true,
+        "verbatimModuleSyntax": true,
+        "allowImportingTsExtensions": true,
+        "noUnusedParameters": true,
+        "noUnusedLocals": true,
+        "types": ["node"]
+    },
+    "include": ["*.ts"]
+}

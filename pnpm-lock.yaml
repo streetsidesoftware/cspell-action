@@ -191,6 +191,9 @@ importers:
       '@tsconfig/node24':
         specifier: ^24.0.6
         version: 24.0.6
+      '@types/node':
+        specifier: ^24.19.4
+        version: 24.19.4
       '@vitest/coverage-istanbul':
         specifier: ^4.1.12
         version: 4.1.12(supports-color@7.2.0)(vitest@4.1.12)

@@ -16,7 +16,8 @@ on:
       - '.github/workflows/spellcheck.yaml'
       - '.github/workflows/update-readme.yml'
       - 'action.yaml'
-      - 'scripts/build-usage.mjs'
+      - 'scripts/build-usage.ts'
+      - 'scripts/format-usage.ts'
   workflow_dispatch:
 
 concurrency:
