@@ -1,8 +1,16 @@
+# Creates the release and moves the version tags for a merged release PR. The release PR itself is maintained by
+# release-please-pr.yml.
+
 on:
   workflow_dispatch:
   push:
     branches:
       - main
+
+# Run one at a time. Cancelling a run in progress can leave a release half done or the version tags deleted.
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
 
 permissions:
   actions: read
@@ -26,6 +34,7 @@ jobs:
           config-file: release-please-config.json
           # optional. customize path to .release-please-manifest.json
           manifest-file: .release-please-manifest.json
+          skip-github-pull-request: true
 
       # The logic below handles the npm publication:
       - name: Checkout code

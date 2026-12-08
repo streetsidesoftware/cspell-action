@@ -1,0 +1,31 @@
+name: release-please PR
+
+# Maintains the release PR. Safe to re-run or cancel: the release and the version tags are created by
+# release-please.yml.
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+# A newer push replaces a run in progress, so a run can't write files it read before a later merge.
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: googleapis/release-please-action@v5
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+          skip-github-release: true
+
+# cspell:ignore googleapis
