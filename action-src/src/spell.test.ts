@@ -97,6 +97,7 @@ describe('Validate Spell Checking', () => {
     const sampleConfigTs = resolveFile('fixtures/sampleCode/ts/cspell.config.yaml', sourceDir);
     const noConfigSearchConfig = resolveFile('fixtures/cspell-no-config-search.json', sourceDir);
     const trustJsConfig = resolveFile('fixtures/trust/cspell.config.mjs', sourceDir);
+    const trustImportJsConfig = resolveFile('fixtures/trust/cspell-import-js.json', sourceDir);
 
     const sampleCodeTsOptions = {
         root: f('sampleCode/ts'),
@@ -206,15 +207,19 @@ describe('Validate Spell Checking', () => {
         expect(reporter.result.errors).toBe(0);
     });
 
+    // `fixtures/trust/cspell-import-js.json` imports `fixtures/trust/cspell.config.mjs`.
     test.each`
-        trustConfig  | expected
-        ${undefined} | ${{ files: 1, errors: 0 }}
-        ${true}      | ${{ files: 1, errors: 0 }}
-        ${false}     | ${{ files: 0, errors: 1 }}
-    `('Linting a named JavaScript config, trustConfig: $trustConfig', async ({ trustConfig, expected }) => {
+        config                 | trustConfig  | expected
+        ${trustJsConfig}       | ${undefined} | ${{ files: 1, errors: 0 }}
+        ${trustJsConfig}       | ${true}      | ${{ files: 1, errors: 0 }}
+        ${trustJsConfig}       | ${false}     | ${{ files: 0, errors: 1 }}
+        ${trustImportJsConfig} | ${undefined} | ${{ files: 1, errors: 0 }}
+        ${trustImportJsConfig} | ${true}      | ${{ files: 1, errors: 0 }}
+        ${trustImportJsConfig} | ${false}     | ${{ files: 0, errors: 1 }}
+    `('Linting a JavaScript config, trustConfig: $trustConfig $config', async ({ config, trustConfig, expected }) => {
         const opts: spell.LintOptions = {
             root,
-            config: trustJsConfig,
+            config,
             trustConfig,
             checkDotFiles: undefined,
             files: resolveFiles(['fixtures/trust/samples_with_errors/sample.md'], sourceDir),
