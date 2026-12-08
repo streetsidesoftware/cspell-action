@@ -6,6 +6,11 @@ on: # rebuild any PRs and main branch changes
   issue_comment:
   workflow_dispatch:
 
+# Only the latest result matters.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
