@@ -1,19 +1,37 @@
 # Run Book
 
-## Publishing Action
+## Releasing the Action
 
-1. Run Workflow [Create Release Version Tag](https://github.com/streetsidesoftware/cspell-action/actions/workflows/release.yml)
+Releases are made by [Release Please](https://github.com/googleapis/release-please). A maintainer reviews and merges the release PR. The workflows do the rest.
 
-   <img width="1258" alt="image" src="https://user-images.githubusercontent.com/3740137/170319864-99c557be-4de0-47c2-821e-5e5446313855.png">
+### How it works
 
-1. Edit the Draft [Release](https://github.com/streetsidesoftware/cspell-action/releases)
+- Release Please keeps a release PR open on `main`, titled `chore(main): release <version>`. Each push to `main` updates it: the next version, the `CHANGELOG.md` entry, and the version in the `README.md` examples.
+- The next version and the changelog come from the commits on `main`. PRs are squash-merged, so each PR title becomes a commit message. A `fix:` title bumps the patch version, `feat:` bumps the minor version, and a `!` after the type bumps the major version. Which types appear in the changelog is set in `release-please-config.json`.
+- Merging the release PR is the release. Release Please then creates the GitHub release and the `v<major>.<minor>.<patch>` tag. The same run moves the `latest`, `v<major>` and `v<major>.<minor>` tags to the release commit, so workflows that use `@latest`, `@v<major>` or `@v<major>.<minor>` get the new release.
 
-   <img width="936" alt="image" src="https://user-images.githubusercontent.com/3740137/170321272-2a7560a8-ed96-42f9-9107-ae10365e8fb9.png">
+### Steps
 
-1. Review the Release notes and Publish
+1. Open the [release PR](https://github.com/streetsidesoftware/cspell-action/pulls?q=is%3Apr+is%3Aopen+label%3A%22autorelease%3A+pending%22).
+1. Check the version and the changelog entry.
+1. Wait for the checks to pass, then merge the PR.
+1. Check the result:
+   - The `release-please` run for the merge succeeded on the [Actions](https://github.com/streetsidesoftware/cspell-action/actions) page.
+   - The new release is listed under [Releases](https://github.com/streetsidesoftware/cspell-action/releases).
+   - The `latest`, `v<major>` and `v<major>.<minor>` [tags](https://github.com/streetsidesoftware/cspell-action/tags) point to the release commit.
 
-   <img width="447" alt="image" src="https://user-images.githubusercontent.com/3740137/170321640-a06e4b0b-118b-4efb-8ff6-d85ac42f7bac.png">
+The release notes can be edited on the GitHub release after it is created.
 
-Note: `latest` and major version (`v2`) tags will be automatically created by the [Keep the versions up-to-date](https://github.com/streetsidesoftware/cspell-action/actions/workflows/latest.yml) action.
+### When something goes wrong
 
-<img width="369" alt="image" src="https://user-images.githubusercontent.com/3740137/170323441-e9847bdb-16c4-4596-b97a-3f9518869f37.png">
+- **The release PR is missing or out of date.** Run the `release-please PR` workflow by hand from the Actions page.
+- **The version is wrong.** Merge a PR whose squash commit message ends with a `Release-As: <version>` line. Release Please updates the release PR to that version.
+- **The release was created, but the tags did not move.** Don't cancel a `release-please` run that is creating a release: it can leave the release half done or the version tags deleted. If the tag step failed, move the tags by hand to the release commit:
+
+  ```bash
+  git fetch --tags --force origin
+  git tag --force --annotate latest --message "Release latest" "v<version>^{}"
+  git tag --force --annotate v<major> --message "Release v<major>" "v<version>^{}"
+  git tag --force --annotate v<major>.<minor> --message "Release v<major>.<minor>" "v<version>^{}"
+  git push --force origin latest v<major> v<major>.<minor>
+  ```
