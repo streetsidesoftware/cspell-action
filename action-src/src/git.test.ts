@@ -3,6 +3,7 @@ import { promises as fs } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 
 import {
+    __testing__,
     Context,
     gitDeepen,
     GitError,
@@ -59,6 +60,22 @@ describe('git', () => {
     test('gitRoot', async () => {
         const rootGit = await gitRoot();
         expect(rootGit).toEqual(root);
+    });
+
+    test.each`
+        sha                                               | expected
+        ${undefined}                                      | ${''}
+        ${''}                                             | ${''}
+        ${'HEAD'}                                         | ${'HEAD'}
+        ${' HEAD'}                                        | ${'HEAD'}
+        ${'HEAD '}                                        | ${'HEAD'}
+        ${'\tHEAD\n'}                                     | ${'HEAD'}
+        ${' 92d115716b53a74cbed4757232610c2b56531741 '}   | ${'92d115716b53a74cbed4757232610c2b56531741'}
+        ${'92d115716b53a74cbed4757232610c2b56531741; ls'} | ${'92d115716b53a74cbed4757232610c2b56531741'}
+        ${'0000000000000000000000000000000000000000'}     | ${''}
+        ${' 0000000000000000000000000000000000000000\n'}  | ${''}
+    `('cleanSha $sha', ({ sha, expected }) => {
+        expect(__testing__.cleanSha(sha)).toBe(expected);
     });
 });
 
