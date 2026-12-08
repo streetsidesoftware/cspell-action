@@ -15,7 +15,7 @@ on:
   schedule:
     - cron: '0 12 * * *'
 
-# One run per target branch, since each run pushes to the same update branch. A newer run replaces one in progress.
+# One run per target branch, since each run pushes to the same update branch.
 concurrency:
   group: ${{ github.workflow }}-${{ inputs.base || 'main' }}
   cancel-in-progress: true

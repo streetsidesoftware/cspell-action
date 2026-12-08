@@ -6,11 +6,10 @@ on: # rebuild any PRs and main branch changes
       - main
   workflow_dispatch:
 
-# A newer push to a PR cancels its run in progress. On other events, such as a push to main, only the
-# latest result matters: a run in progress finishes, and a newer run replaces one that is still waiting.
+# Only the latest result matters.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: true
 
 permissions:
   contents: read

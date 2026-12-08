@@ -9,7 +9,7 @@ on:
     branches:
       - main
 
-# A newer push replaces a run in progress, so a run can't write files it read before a later merge.
+# A run can't write files it read before a later merge.
 concurrency:
   group: ${{ github.workflow }}
   cancel-in-progress: true
