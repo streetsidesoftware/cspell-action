@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'vitest';
 import { parse } from 'yaml';
 
-import { formatUsage } from './build-usage.ts';
+import { buildUsage } from './build-usage.ts';
 
-describe('formatUsage', () => {
+describe('buildUsage', () => {
     test('writes each description as comments above the input, with a blank line between inputs', () => {
         const actionYaml = `
 inputs:
@@ -18,7 +18,7 @@ inputs:
       Fail on issues.
     default: 'true'
 `;
-        expect(formatUsage(actionYaml)).toBe(`- uses: streetsidesoftware/cspell-action@v{@ pkg.version @}
+        expect(buildUsage(actionYaml)).toBe(`- uses: streetsidesoftware/cspell-action@v{@ pkg.version @}
   with:
     # Glob patterns to check.
     # Example:
@@ -43,7 +43,7 @@ inputs:
   root:
     required: false
 `;
-        expect(parse(formatUsage(actionYaml))).toEqual([
+        expect(parse(buildUsage(actionYaml))).toEqual([
             {
                 uses: 'streetsidesoftware/cspell-action@v{@ pkg.version @}',
                 with: { inline: 'warning', strict: 'true', quoted: "it's a value", root: '' },
@@ -52,6 +52,6 @@ inputs:
     });
 
     test('writes no comment for an input without a description', () => {
-        expect(formatUsage('inputs:\n  root:\n    required: false\n')).toContain('  with:\n    root: ""\n');
+        expect(buildUsage('inputs:\n  root:\n    required: false\n')).toContain('  with:\n    root: ""\n');
     });
 });

@@ -19,15 +19,16 @@ const actionUrl = new URL('../action.yaml', import.meta.url);
 const usageUrl = new URL('../static/usage.yaml', import.meta.url);
 
 if (import.meta.main) {
-    await writeFile(usageUrl, formatUsage(await readFile(actionUrl, 'utf8')));
+    await writeFile(usageUrl, buildUsage(await readFile(actionUrl, 'utf8')));
 }
 
 /**
- * Formats the inputs of an action definition as a `uses:` step with every input set to its default.
+ * Builds a workflow step that uses the action. Each input is set to its default, with its description as a comment
+ * above it.
  * @param actionYaml - the content of `action.yaml`.
- * @returns the YAML for `static/usage.yaml`, before prettier formats it.
+ * @returns the YAML for `static/usage.yaml`, which prettier formats afterward.
  */
-export function formatUsage(actionYaml: string): string {
+export function buildUsage(actionYaml: string): string {
     const action: ActionDefinition = parse(actionYaml);
     const inputs = new YAMLMap();
     inputs.items = Object.entries(action.inputs ?? {}).map(([name, input], index) =>
