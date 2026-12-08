@@ -8,7 +8,7 @@ Releases are made by [Release Please](https://github.com/googleapis/release-plea
 
 - Release Please keeps a release PR open on `main`, titled `chore(main): release <version>`. Each push to `main` updates it: the next version, the `CHANGELOG.md` entry, and the version in the `README.md` examples.
 - The next version and the changelog come from the commits on `main`. PRs are squash-merged, so each PR title becomes a commit message. A `feat:` title bumps the minor version. A `!` after the type, or a `BREAKING CHANGE:` footer, bumps the major version. Other types bump the patch version.
-- Only commit types that appear in the changelog start a release. After merging only hidden types, such as `chore:` or `ci:`, there is no release PR. Which types appear in the changelog is set in `release-please-config.json`.
+- Only commit types that appear in the changelog start a release. After merging only hidden types, such as `chore:` or `ci:`, there is no release PR, unless one of them has a `Release-As:` line. Which types appear in the changelog is set in `release-please-config.json`.
 - Merging the release PR is the release. Release Please then creates the GitHub release and the `v<major>.<minor>.<patch>` tag. The same run moves the `latest`, `v<major>` and `v<major>.<minor>` tags to the release commit, so workflows that use `@latest`, `@v<major>` or `@v<major>.<minor>` get the new release.
 
 ### Steps
