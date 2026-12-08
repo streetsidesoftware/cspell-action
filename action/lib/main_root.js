@@ -11842,9 +11842,28 @@ function dictionaryCacheGetLog() {
 function isDefined$4(v) {
 	return v !== void 0;
 }
-// ../node_modules/.pnpm/fast-equals@6.4.2/node_modules/fast-equals/dist/es/index.mjs
+// ../node_modules/.pnpm/fast-equals@6.4.3/node_modules/fast-equals/dist/es/index.mjs
 const { getOwnPropertyDescriptor: getOwnPropertyDescriptor$1, getOwnPropertyNames, getOwnPropertySymbols } = Object;
 const { hasOwnProperty: hasOwnProperty$2, toString: toString$1 } = Object.prototype;
+/**
+* Compare the pair while it is tracked in the cache, so that reaching it again further down returns
+* whether it was reached as the same pair rather than recursing. This is the single implementation
+* of circular tracking, shared by `createIsCircular` and `areOwnPropertiesEqualStrict`.
+*/
+function areCircularItemsEqual(a, b, state, areItemsEqual, start) {
+	const { cache } = state;
+	const cachedA = cache.get(a);
+	const cachedB = cache.get(b);
+	if (cachedA && cachedB) return cachedA === b && cachedB === a;
+	cache.set(a, b);
+	cache.set(b, a);
+	const result = areItemsEqual(a, b, state, start);
+	if (cachedA) cache.set(a, cachedA);
+	else cache.delete(a);
+	if (cachedB) cache.set(b, cachedB);
+	else cache.delete(b);
+	return result;
+}
 /**
 * Whether the own properties from `end` onward are equal with strict property checking, where the
 * caller has already verified that both objects have the same number of own properties.
@@ -11872,47 +11891,35 @@ function areStrictPropertiesEqual(a, b, state, properties, end) {
 * and otherwise every property from `start` is compared.
 *
 * @note
-* These objects rarely have own properties beyond their intrinsic ones, so that case returns before
-* any circular tracking is done. When they do, the properties can reference the object itself, so
-* the pair is tracked in the cache (when present) here rather than by wrapping the comparator with
-* `createIsCircular`. This keeps the cost of tracking off the common case.
+* When `circular` is `true`, the pair is tracked for circular references, but only once it is known
+* to have own properties beyond the intrinsic ones. These objects rarely have any, so the common case
+* never touches the cache. Only the default strict comparators used in strict circular mode pass
+* `true`; replaced comparators are wrapped with `createIsCircular` instead.
 */
-function areOwnPropertiesEqualStrict(a, b, state, start, intrinsic) {
+function areOwnPropertiesEqualStrict(a, b, state, start, intrinsic, circular) {
 	const properties = getOwnKeys(a);
-	const length = properties.length;
+	const { length } = properties;
 	if (getOwnKeys(b).length !== length) return false;
 	if (length === intrinsic) return true;
-	const cache = state.cache;
-	if (!cache) return areStrictPropertiesEqual(a, b, state, properties, start);
-	const cachedA = cache.get(a);
-	const cachedB = cache.get(b);
-	if (cachedA && cachedB) return cachedA === b && cachedB === a;
-	cache.set(a, b);
-	cache.set(b, a);
-	const result = areStrictPropertiesEqual(a, b, state, properties, start);
-	cache.delete(a);
-	cache.delete(b);
-	return result;
+	return circular ? areCircularItemsEqual(a, b, state, areStrictPropertiesFrom, start) : areStrictPropertiesEqual(a, b, state, properties, start);
 }
 /**
 * Wrap the provided `areItemsEqual` method to manage the circular state, allowing
 * for circular references to be safely included in the comparison without creating
 * stack overflows.
 */
-function createIsCircular(areItemsEqual) {
-	return function isCircular(a, b, state) {
-		if (!a || !b || typeof a !== "object" || typeof b !== "object") return areItemsEqual(a, b, state);
-		const { cache } = state;
-		const cachedA = cache.get(a);
-		const cachedB = cache.get(b);
-		if (cachedA && cachedB) return cachedA === b && cachedB === a;
-		cache.set(a, b);
-		cache.set(b, a);
-		const result = areItemsEqual(a, b, state);
-		cache.delete(a);
-		cache.delete(b);
-		return result;
+function createAreCircularItemsEqual(areItemsEqual) {
+	return function(a, b, state) {
+		return a && b && typeof a === "object" && typeof b === "object" ? areCircularItemsEqual(a, b, state, areItemsEqual, 0) : areItemsEqual(a, b, state);
 	};
+}
+/**
+* Whether the own properties from `start` onward are equal with strict property checking, in the
+* shape `areCircularItemsEqual` calls. The keys are read again, which only happens for objects with own
+* properties beyond their intrinsic ones.
+*/
+function areStrictPropertiesFrom(a, b, state, start) {
+	return areStrictPropertiesEqual(a, b, state, getOwnKeys(a), start);
 }
 /**
 * Get the properties to strictly examine, which include both own properties that are
@@ -11987,6 +11994,23 @@ const { getOwnPropertyDescriptor, keys: keys$2 } = Object;
 const { propertyIsEnumerable } = Object.prototype;
 const { valueOf: stringValueOf } = String.prototype;
 /**
+* Create a strict comparator for types whose own properties are all compared after the value
+* (`ArrayBuffer`, `DataView`, `Date`, `URL`, `URLSearchParams`), from the comparator for the value.
+*
+* @note
+* Each type gets two comparators from this: the standard one (`circular` is `false`), which is also
+* the default handed to `createCustomConfig`, and one that tracks circular references in the own
+* properties (`circular` is `true`), used in its place in strict circular mode when the default has
+* not been replaced. The circular ones must never be handed to `createCustomConfig`: a replacement is
+* wrapped with `createIsCircular`, so if it delegated to one, the pair would already be tracked and
+* the own properties would not be compared.
+*/
+function createStrictComparatorDefault(areItemsEqual, circular) {
+	return function(a, b, state) {
+		return areItemsEqual(a, b, state) && areOwnPropertiesEqualStrict(a, b, state, 0, 0, circular);
+	};
+}
+/**
 * Whether the values passed are equal based on a [SameValue](https://262.ecma-international.org/7.0/#sec-samevalue) basis.
 * Simplified, this maps to if the two values are referentially equal to one another (`a === b`) or both are `NaN`.
 *
@@ -12018,9 +12042,11 @@ function areArrayBuffersEqual(a, b) {
 /**
 * Whether the array buffers are equal in value with strict property checking.
 */
-function areArrayBuffersEqualStrict(a, b, state) {
-	return areArrayBuffersEqual(a, b) && areOwnPropertiesEqualStrict(a, b, state, 0, 0);
-}
+const areArrayBuffersEqualStrict = createStrictComparatorDefault(areArrayBuffersEqual, false);
+/**
+* Same as `areArrayBuffersEqualStrict`, tracking circular references in its own properties.
+*/
+const areArrayBuffersEqualStrictCircular = createStrictComparatorDefault(areArrayBuffersEqual, true);
 /**
 * Whether the arrays are equal in value.
 */
@@ -12039,9 +12065,11 @@ function areDataViewsEqual(a, b) {
 /**
 * Whether the dataviews are equal in value with strict property checking.
 */
-function areDataViewsEqualStrict(a, b, state) {
-	return areDataViewsEqual(a, b) && areOwnPropertiesEqualStrict(a, b, state, 0, 0);
-}
+const areDataViewsEqualStrict = createStrictComparatorDefault(areDataViewsEqual, false);
+/**
+* Same as `areDataViewsEqualStrict`, tracking circular references in its own properties.
+*/
+const areDataViewsEqualStrictCircular = createStrictComparatorDefault(areDataViewsEqual, true);
 /**
 * Whether the dates passed are equal in value.
 */
@@ -12051,9 +12079,11 @@ function areDatesEqual(a, b) {
 /**
 * Whether the dates passed are equal in value with strict property checking.
 */
-function areDatesEqualStrict(a, b, state) {
-	return areDatesEqual(a, b) && areOwnPropertiesEqualStrict(a, b, state, 0, 0);
-}
+const areDatesEqualStrict = createStrictComparatorDefault(areDatesEqual, false);
+/**
+* Same as `areDatesEqualStrict`, tracking circular references in its own properties.
+*/
+const areDatesEqualStrictCircular = createStrictComparatorDefault(areDatesEqual, true);
 /**
 * Whether the errors passed are equal in value.
 *
@@ -12180,6 +12210,17 @@ function arePrimitiveWrappersEqual(a, b) {
 	return sameValueEqual(a.valueOf(), b.valueOf());
 }
 /**
+* Create the strict comparator for primitive wrappers, with or without circular tracking of the own
+* properties. See `createStrictComparatorDefault` for how the two are used.
+*/
+function createStrictComparatorPrimitiveWrappers(circular) {
+	return function(a, b, state) {
+		const value = a.valueOf();
+		if (!sameValueEqual(value, b.valueOf())) return false;
+		return typeof value === "string" && a.valueOf === stringValueOf && b.valueOf === stringValueOf ? areOwnPropertiesEqualStrict(a, b, state, value.length, value.length + 1, circular) : areOwnPropertiesEqualStrict(a, b, state, 0, 0, circular);
+	};
+}
+/**
 * Whether the primitive wrappers passed are equal in value with strict property checking.
 *
 * @note
@@ -12188,16 +12229,28 @@ function arePrimitiveWrappersEqual(a, b) {
 * value comes from the native `valueOf`. Otherwise (overridden or cross-realm `valueOf`) the value
 * may not reflect the characters, so they are compared as properties.
 */
-function arePrimitiveWrappersEqualStrict(a, b, state) {
-	const value = a.valueOf();
-	if (!sameValueEqual(value, b.valueOf())) return false;
-	return typeof value === "string" && a.valueOf === stringValueOf && b.valueOf === stringValueOf ? areOwnPropertiesEqualStrict(a, b, state, value.length, value.length + 1) : areOwnPropertiesEqualStrict(a, b, state, 0, 0);
-}
+const arePrimitiveWrappersEqualStrict = createStrictComparatorPrimitiveWrappers(false);
+/**
+* Same as `arePrimitiveWrappersEqualStrict`, tracking circular references in its own properties.
+*/
+const arePrimitiveWrappersEqualStrictCircular = createStrictComparatorPrimitiveWrappers(true);
 /**
 * Whether the regexps passed are equal in value.
 */
 function areRegExpsEqual(a, b) {
 	return a.source === b.source && a.flags === b.flags;
+}
+/**
+* Create the strict comparator for regexps, with or without circular tracking of the own properties.
+* See `createStrictComparatorDefault` for how the two are used.
+*/
+function createStrictComparatorRegExp(circular) {
+	return function(a, b, state) {
+		if (!areRegExpsEqual(a, b)) return false;
+		const descriptorA = getOwnPropertyDescriptor(a, "lastIndex");
+		const descriptorB = getOwnPropertyDescriptor(b, "lastIndex");
+		return areOwnPropertiesEqualStrict(a, b, state, 0, descriptorA && descriptorB && a.lastIndex === b.lastIndex && descriptorA.configurable === descriptorB.configurable && descriptorA.enumerable === descriptorB.enumerable && descriptorA.writable === descriptorB.writable ? 1 : 0, circular);
+	};
 }
 /**
 * Whether the regexps passed are equal in value with strict property checking.
@@ -12208,12 +12261,11 @@ function areRegExpsEqual(a, b) {
 * writability, or there are other own properties, every own property is compared (including
 * `lastIndex`, since index properties may be listed before it).
 */
-function areRegExpsEqualStrict(a, b, state) {
-	if (!areRegExpsEqual(a, b)) return false;
-	const descriptorA = getOwnPropertyDescriptor(a, "lastIndex");
-	const descriptorB = getOwnPropertyDescriptor(b, "lastIndex");
-	return areOwnPropertiesEqualStrict(a, b, state, 0, descriptorA && descriptorB && a.lastIndex === b.lastIndex && descriptorA.configurable === descriptorB.configurable && descriptorA.enumerable === descriptorB.enumerable && descriptorA.writable === descriptorB.writable ? 1 : 0);
-}
+const areRegExpsEqualStrict = createStrictComparatorRegExp(false);
+/**
+* Same as `areRegExpsEqualStrict`, tracking circular references in its own properties.
+*/
+const areRegExpsEqualStrictCircular = createStrictComparatorRegExp(true);
 /**
 * Whether the search params passed are equal in value.
 *
@@ -12235,9 +12287,11 @@ function areUrlSearchParamsEqual(a, b) {
 /**
 * Whether the search params passed are equal in value with strict property checking.
 */
-function areUrlSearchParamsEqualStrict(a, b, state) {
-	return areUrlSearchParamsEqual(a, b) && areOwnPropertiesEqualStrict(a, b, state, 0, 0);
-}
+const areUrlSearchParamsEqualStrict = createStrictComparatorDefault(areUrlSearchParamsEqual, false);
+/**
+* Same as `areUrlSearchParamsEqualStrict`, tracking circular references in its own properties.
+*/
+const areUrlSearchParamsEqualStrictCircular = createStrictComparatorDefault(areUrlSearchParamsEqual, true);
 /**
 * Whether the `Set`s are equal in value.
 */
@@ -12290,6 +12344,15 @@ function areTypedArraysEqual(a, b) {
 	return true;
 }
 /**
+* Create the strict comparator for TypedArrays, with or without circular tracking of the own
+* properties. See `createStrictComparatorDefault` for how the two are used.
+*/
+function createStrictComparatorTypedArray(circular) {
+	return function(a, b, state) {
+		return areTypedArraysEqual(a, b) && areOwnPropertiesEqualStrict(a, b, state, a.length, a.length, circular);
+	};
+}
+/**
 * Whether the TypedArray instances are equal in value with strict property checking.
 *
 * @note
@@ -12297,9 +12360,11 @@ function areTypedArraysEqual(a, b) {
 * spec. They are compared once by `areTypedArraysEqual`, so only the own properties after them
 * (including symbols) are compared with strict property checking.
 */
-function areTypedArraysEqualStrict(a, b, state) {
-	return areTypedArraysEqual(a, b) && areOwnPropertiesEqualStrict(a, b, state, a.length, a.length);
-}
+const areTypedArraysEqualStrict = createStrictComparatorTypedArray(false);
+/**
+* Same as `areTypedArraysEqualStrict`, tracking circular references in its own properties.
+*/
+const areTypedArraysEqualStrictCircular = createStrictComparatorTypedArray(true);
 /**
 * Whether the URL instances are equal in value.
 */
@@ -12322,9 +12387,11 @@ function areUrlsEqual(a, b) {
 /**
 * Whether the URL instances are equal in value with strict property checking.
 */
-function areUrlsEqualStrict(a, b, state) {
-	return areUrlsEqual(a, b) && areOwnPropertiesEqualStrict(a, b, state, 0, 0);
-}
+const areUrlsEqualStrict = createStrictComparatorDefault(areUrlsEqual, false);
+/**
+* Same as `areUrlsEqualStrict`, tracking circular references in its own properties.
+*/
+const areUrlsEqualStrictCircular = createStrictComparatorDefault(areUrlsEqual, true);
 const { toString } = Object.prototype;
 const toStringTag = typeof Symbol !== "undefined" && Symbol.toStringTag;
 /**
@@ -12417,13 +12484,25 @@ function createEqualityComparatorConfig({ circular, createCustomConfig, strict, 
 		strictNullPrototypeComparison
 	};
 	if (createCustomConfig) config = Object.assign({}, config, createCustomConfig(config));
-	if (circular) config = Object.assign({}, config, {
-		areArraysEqual: createIsCircular(config.areArraysEqual),
-		areErrorsEqual: createIsCircular(config.areErrorsEqual),
-		areMapsEqual: createIsCircular(config.areMapsEqual),
-		areObjectsEqual: createIsCircular(config.areObjectsEqual),
-		areSetsEqual: createIsCircular(config.areSetsEqual)
-	});
+	if (circular) {
+		config = Object.assign({}, config, {
+			areArraysEqual: createAreCircularItemsEqual(config.areArraysEqual),
+			areErrorsEqual: createAreCircularItemsEqual(config.areErrorsEqual),
+			areMapsEqual: createAreCircularItemsEqual(config.areMapsEqual),
+			areObjectsEqual: createAreCircularItemsEqual(config.areObjectsEqual),
+			areSetsEqual: createAreCircularItemsEqual(config.areSetsEqual)
+		});
+		if (strict) config = Object.assign({}, config, {
+			areArrayBuffersEqual: config.areArrayBuffersEqual === areArrayBuffersEqualStrict ? areArrayBuffersEqualStrictCircular : createAreCircularItemsEqual(config.areArrayBuffersEqual),
+			areDataViewsEqual: config.areDataViewsEqual === areDataViewsEqualStrict ? areDataViewsEqualStrictCircular : createAreCircularItemsEqual(config.areDataViewsEqual),
+			areDatesEqual: config.areDatesEqual === areDatesEqualStrict ? areDatesEqualStrictCircular : createAreCircularItemsEqual(config.areDatesEqual),
+			arePrimitiveWrappersEqual: config.arePrimitiveWrappersEqual === arePrimitiveWrappersEqualStrict ? arePrimitiveWrappersEqualStrictCircular : createAreCircularItemsEqual(config.arePrimitiveWrappersEqual),
+			areRegExpsEqual: config.areRegExpsEqual === areRegExpsEqualStrict ? areRegExpsEqualStrictCircular : createAreCircularItemsEqual(config.areRegExpsEqual),
+			areTypedArraysEqual: config.areTypedArraysEqual === areTypedArraysEqualStrict ? areTypedArraysEqualStrictCircular : createAreCircularItemsEqual(config.areTypedArraysEqual),
+			areUrlSearchParamsEqual: config.areUrlSearchParamsEqual === areUrlSearchParamsEqualStrict ? areUrlSearchParamsEqualStrictCircular : createAreCircularItemsEqual(config.areUrlSearchParamsEqual),
+			areUrlsEqual: config.areUrlsEqual === areUrlsEqualStrict ? areUrlsEqualStrictCircular : createAreCircularItemsEqual(config.areUrlsEqual)
+		});
+	}
 	return config;
 }
 /**
@@ -46724,7 +46803,7 @@ const pattern = `${String.raw`\u001B\](?:P[\dA-Fa-f]{7}|R)(?:\u0007|${ST})?`}|${
 function ansiRegex({ onlyFirst = false } = {}) {
 	return new RegExp(pattern, onlyFirst ? void 0 : "g");
 }
-// ../node_modules/.pnpm/flatted@3.5.0/node_modules/flatted/esm/index.js
+// ../node_modules/.pnpm/flatted@3.6.1/node_modules/flatted/esm/index.js
 const { parse: $parse, stringify: $stringify } = JSON;
 const { keys } = Object;
 const Primitive = String;
