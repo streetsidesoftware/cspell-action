@@ -108,6 +108,11 @@ on: # rebuild any PRs and main branch changes
     branches:
       - main
 
+# Only the latest result matters.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
