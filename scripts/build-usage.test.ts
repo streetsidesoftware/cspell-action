@@ -18,7 +18,7 @@ describe('buildUsage', () => {
                 description: |
                   Fail on issues.
                 default: 'true'
-            `;
+        `;
         expect(buildUsage(actionYaml)).toBe(unindent`\
             - uses: streetsidesoftware/cspell-action@v{@ pkg.version @}
               with:
@@ -30,7 +30,7 @@ describe('buildUsage', () => {
 
                 # Fail on issues.
                 strict: "true"
-            `);
+        `);
     });
 
     test('sets each input to its default, or to an empty string without one', () => {
@@ -44,7 +44,7 @@ describe('buildUsage', () => {
                 default: "it's a value"
               root:
                 required: false
-            `;
+        `;
         expect(parse(buildUsage(actionYaml))).toEqual([
             {
                 uses: 'streetsidesoftware/cspell-action@v{@ pkg.version @}',
@@ -58,11 +58,11 @@ describe('buildUsage', () => {
             inputs:
               root:
                 required: false
-            `;
+        `;
         expect(buildUsage(actionYaml)).toBe(unindent`\
             - uses: streetsidesoftware/cspell-action@v{@ pkg.version @}
               with:
                 root: ""
-            `);
+        `);
     });
 });
