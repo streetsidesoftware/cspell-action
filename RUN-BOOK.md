@@ -7,7 +7,8 @@ Releases are made by [Release Please](https://github.com/googleapis/release-plea
 ### How it works
 
 - Release Please keeps a release PR open on `main`, titled `chore(main): release <version>`. Each push to `main` updates it: the next version, the `CHANGELOG.md` entry, and the version in the `README.md` examples.
-- The next version and the changelog come from the commits on `main`. PRs are squash-merged, so each PR title becomes a commit message. A `fix:` title bumps the patch version, `feat:` bumps the minor version, and a `!` after the type bumps the major version. Which types appear in the changelog is set in `release-please-config.json`.
+- The next version and the changelog come from the commits on `main`. PRs are squash-merged, so each PR title becomes a commit message. A `feat:` title bumps the minor version. A `!` after the type, or a `BREAKING CHANGE:` footer, bumps the major version. Other types bump the patch version.
+- Only commit types that appear in the changelog start a release. After merging only hidden types, such as `chore:` or `ci:`, there is no release PR. Which types appear in the changelog is set in `release-please-config.json`.
 - Merging the release PR is the release. Release Please then creates the GitHub release and the `v<major>.<minor>.<patch>` tag. The same run moves the `latest`, `v<major>` and `v<major>.<minor>` tags to the release commit, so workflows that use `@latest`, `@v<major>` or `@v<major>.<minor>` get the new release.
 
 ### Steps
@@ -24,8 +25,9 @@ The release notes can be edited on the GitHub release after it is created.
 
 ### When something goes wrong
 
-- **The release PR is missing or out of date.** Run the `release-please PR` workflow by hand from the Actions page.
-- **The version is wrong.** Merge a PR whose squash commit message ends with a `Release-As: <version>` line. Release Please updates the release PR to that version.
+- **The release PR was merged, but no release was created.** The merged PR still has the `autorelease: pending` label. Run the `release-please` workflow by hand from the Actions page. Until that release exists, no new release PR is opened.
+- **The release PR is missing or out of date.** First check the item above. Then run the `release-please PR` workflow by hand from the Actions page.
+- **The version is wrong.** When you squash-merge a PR, type `Release-As: <version>` as the last line of the commit message in the merge dialog. The repo leaves that message empty, so a line in the PR description is not used. Release Please updates the release PR to that version.
 - **The release was created, but the tags did not move.** Don't cancel a `release-please` run that is creating a release: it can leave the release half done or the version tags deleted. If the tag step failed, move the tags by hand to the release commit:
 
   ```bash
@@ -35,3 +37,5 @@ The release notes can be edited on the GitHub release after it is created.
   git tag --force --annotate v<major>.<minor> --message "Release v<major>.<minor>" "v<version>^{}"
   git push --force origin latest v<major> v<major>.<minor>
   ```
+
+<!-- cspell:ignore autorelease -->
