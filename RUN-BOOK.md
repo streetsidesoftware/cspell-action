@@ -1,19 +1,36 @@
 # Run Book
 
-## Publishing Action
+## Releasing the Action
 
-1. Run Workflow [Create Release Version Tag](https://github.com/streetsidesoftware/cspell-action/actions/workflows/release.yml)
+Releases are made by [Release Please](https://github.com/googleapis/release-please). A maintainer reviews and merges the release PR. The workflows do the rest.
 
-   <img width="1258" alt="image" src="https://user-images.githubusercontent.com/3740137/170319864-99c557be-4de0-47c2-821e-5e5446313855.png">
+### How it works
 
-1. Edit the Draft [Release](https://github.com/streetsidesoftware/cspell-action/releases)
+- Release Please keeps a release PR open on `main`, titled `chore(main): release <version>`. Each push to `main` updates it: the next version, the `CHANGELOG.md` entry, and the version in the `README.md` examples.
+- The next version and the changelog come from the commits on `main`. PRs are squash-merged, so each PR title becomes a commit message. A `feat:` title bumps the minor version. A `!` after the type, or a `BREAKING CHANGE:` footer, bumps the major version. Other types bump the patch version.
+- Only commit types that appear in the changelog start a release. After merging only hidden types, such as `chore:` or `ci:`, there is no release PR, unless one of them has a `Release-As:` line. Which types appear in the changelog is set in `release-please-config.json`.
+- Merging the release PR is the release. Release Please then creates the GitHub release and the `v<major>.<minor>.<patch>` tag. The same run moves the `latest`, `v<major>` and `v<major>.<minor>` tags to the release commit, so workflows that use `@latest`, `@v<major>` or `@v<major>.<minor>` get the new release.
 
-   <img width="936" alt="image" src="https://user-images.githubusercontent.com/3740137/170321272-2a7560a8-ed96-42f9-9107-ae10365e8fb9.png">
+### Steps
 
-1. Review the Release notes and Publish
+1. Open the [release PR](https://github.com/streetsidesoftware/cspell-action/pulls?q=is%3Apr+is%3Aopen+label%3A%22autorelease%3A+pending%22).
+1. Check the version and the changelog entry.
+1. Wait for the checks to pass, then merge the PR.
+1. Check the result:
+   - The `release-please` run for the merge succeeded on the [Actions](https://github.com/streetsidesoftware/cspell-action/actions) page.
+   - The new release is listed under [Releases](https://github.com/streetsidesoftware/cspell-action/releases).
+   - The `latest`, `v<major>` and `v<major>.<minor>` [tags](https://github.com/streetsidesoftware/cspell-action/tags) point to the release commit.
 
-   <img width="447" alt="image" src="https://user-images.githubusercontent.com/3740137/170321640-a06e4b0b-118b-4efb-8ff6-d85ac42f7bac.png">
+The release notes can be edited on the GitHub release after it is created.
 
-Note: `latest` and major version (`v2`) tags will be automatically created by the [Keep the versions up-to-date](https://github.com/streetsidesoftware/cspell-action/actions/workflows/latest.yml) action.
+### When something goes wrong
 
-<img width="369" alt="image" src="https://user-images.githubusercontent.com/3740137/170323441-e9847bdb-16c4-4596-b97a-3f9518869f37.png">
+If something goes wrong with a published release, don't repair it by hand. Make a new patch release instead.
+
+- **The release PR was merged, but no release was created.** The merged PR still has the `autorelease: pending` label. Run the `release-please` workflow by hand from the Actions page. Until that release exists, no new release PR is opened.
+- **The release PR is missing or out of date.** First check the item above. Then run the `release-please PR` workflow by hand from the Actions page.
+- **The release PR has the wrong version.** When you squash-merge a PR, type `Release-As: <version>` as the last line of the commit message in the merge dialog. The repo leaves that message empty, so a line in the PR description is not used. Release Please updates the release PR to that version.
+- **The release was created, but the tags did not move.** The `latest`, `v<major>` and `v<major>.<minor>` tags should all point to the release commit. If they point elsewhere or are missing, don't move them by hand. Make a new patch release: its release run moves the tags again. If there is no fix to ship, use a `Release-As:` line with the next patch version, as in the item above. An agent that finds a release in this state stops and reports it to a maintainer.
+- Don't cancel a `release-please` run that is creating a release: it can leave the release half done or the version tags deleted.
+
+<!-- cspell:ignore autorelease -->
