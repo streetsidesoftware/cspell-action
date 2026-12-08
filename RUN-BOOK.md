@@ -25,17 +25,12 @@ The release notes can be edited on the GitHub release after it is created.
 
 ### When something goes wrong
 
+If something goes wrong with a published release, don't repair it by hand. Make a new patch release instead.
+
 - **The release PR was merged, but no release was created.** The merged PR still has the `autorelease: pending` label. Run the `release-please` workflow by hand from the Actions page. Until that release exists, no new release PR is opened.
 - **The release PR is missing or out of date.** First check the item above. Then run the `release-please PR` workflow by hand from the Actions page.
-- **The version is wrong.** When you squash-merge a PR, type `Release-As: <version>` as the last line of the commit message in the merge dialog. The repo leaves that message empty, so a line in the PR description is not used. Release Please updates the release PR to that version.
-- **The release was created, but the tags did not move.** Don't cancel a `release-please` run that is creating a release: it can leave the release half done or the version tags deleted. If the tag step failed, move the tags by hand to the release commit:
-
-  ```bash
-  git fetch --tags --force origin
-  git tag --force --annotate latest --message "Release latest" "v<version>^{}"
-  git tag --force --annotate v<major> --message "Release v<major>" "v<version>^{}"
-  git tag --force --annotate v<major>.<minor> --message "Release v<major>.<minor>" "v<version>^{}"
-  git push --force origin latest v<major> v<major>.<minor>
-  ```
+- **The release PR has the wrong version.** When you squash-merge a PR, type `Release-As: <version>` as the last line of the commit message in the merge dialog. The repo leaves that message empty, so a line in the PR description is not used. Release Please updates the release PR to that version.
+- **The release was created, but the tags did not move.** The `latest`, `v<major>` and `v<major>.<minor>` tags should all point to the release commit. If they point elsewhere or are missing, don't move them by hand. Make a new patch release: its release run moves the tags again. If there is no fix to ship, use a `Release-As:` line with the next patch version, as in the item above. An agent that finds a release in this state stops and reports it to a maintainer.
+- Don't cancel a `release-please` run that is creating a release: it can leave the release half done or the version tags deleted.
 
 <!-- cspell:ignore autorelease -->
