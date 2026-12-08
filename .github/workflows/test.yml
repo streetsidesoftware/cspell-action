@@ -5,6 +5,11 @@ on: # rebuild any PRs and main branch changes
     branches:
       - main
 
+# Every commit on main needs its coverage upload: Coveralls and Codecov compare each PR against its base commit.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
 
