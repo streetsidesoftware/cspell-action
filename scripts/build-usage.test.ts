@@ -1,9 +1,10 @@
 import { describe, expect, test } from 'vitest';
+import { parse } from 'yaml';
 
 import { formatUsage } from './build-usage.ts';
 
 describe('formatUsage', () => {
-    test('writes each description as comments above the input', () => {
+    test('writes each description as comments above the input, with a blank line between inputs', () => {
         const actionYaml = `
 inputs:
   files:
@@ -23,26 +24,34 @@ inputs:
     # Example:
     #   files: |
     #     **/*.ts
-    files: ''
+    files: ""
 
     # Fail on issues.
-    strict: true
+    strict: "true"
 `);
     });
 
-    test.each`
-        defaultYaml           | expected
-        ${"default: ''"}      | ${"''"}
-        ${'default: warning'} | ${'warning'}
-        ${"default: 'false'"} | ${'false'}
-        ${'default: a b'}     | ${"'a b'"}
-        ${"default: it's"}    | ${"'it''s'"}
-    `('formats the default `$defaultYaml` as $expected', ({ defaultYaml, expected }) => {
-        const actionYaml = `inputs:\n  name:\n    ${defaultYaml}\n`;
-        expect(formatUsage(actionYaml)).toContain(`    name: ${expected}\n`);
+    test('sets each input to its default, or to an empty string without one', () => {
+        const actionYaml = `
+inputs:
+  inline:
+    default: warning
+  strict:
+    default: 'true'
+  quoted:
+    default: "it's a value"
+  root:
+    required: false
+`;
+        expect(parse(formatUsage(actionYaml))).toEqual([
+            {
+                uses: 'streetsidesoftware/cspell-action@v{@ pkg.version @}',
+                with: { inline: 'warning', strict: 'true', quoted: "it's a value", root: '' },
+            },
+        ]);
     });
 
-    test('formats an input without a description', () => {
-        expect(formatUsage('inputs:\n  root:\n    required: false\n')).toContain("  with:\n    root: ''\n");
+    test('writes no comment for an input without a description', () => {
+        expect(formatUsage('inputs:\n  root:\n    required: false\n')).toContain('  with:\n    root: ""\n');
     });
 });

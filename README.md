@@ -35,7 +35,7 @@ See [Example](#example) for a complete workflow.
     files: ''
 
     # Limit the files checked to the ones in the pull request or push.
-    incremental_files_only: true
+    incremental_files_only: 'true'
 
     # Path to a CSpell configuration file, e.g. `cspell.json` or `cspell.config.yaml`.
     # To include multiple configuration files, list one per line:
@@ -68,18 +68,18 @@ See [Example](#example) for a complete workflow.
 
     # Treat flagged / forbidden words as errors.
     # Allowed values are: true, false
-    treat_flagged_words_as_errors: false
+    treat_flagged_words_as_errors: 'false'
 
     # Determines if the action should be failed if any spelling issues are found.
     # Allowed values are: true, false
-    strict: true
+    strict: 'true'
 
     # Generate Spelling suggestions.
-    suggestions: false
+    suggestions: 'false'
 
     # Increase the log output to include progress.
     # Allowed values are: true, false
-    verbose: false
+    verbose: 'false'
 
     # Check files and directories starting with `.`.
     # - "true" - glob searches will match against `.dot` files.
@@ -90,7 +90,7 @@ See [Example](#example) for a complete workflow.
     # Use the `files` setting from the CSpell configuration file.
     # - "true" - Overrides the `input.files` setting.
     # - "false" - Use the `input.files` setting.
-    use_cspell_files: false
+    use_cspell_files: 'false'
 
     # Set how unknown words are reported.
     # - "all" - all issues are reported.
@@ -101,7 +101,7 @@ See [Example](#example) for a complete workflow.
 
     # Include a summary of the results in the output.
     # Allowed values are: true, false
-    summary: false
+    summary: 'false'
 ```
 
 <!--- @@inject-end: static/usage.yaml#values-file=pkg:package.json --->

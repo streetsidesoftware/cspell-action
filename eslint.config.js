@@ -96,7 +96,8 @@ export default defineConfig(
         },
     },
     {
-        // These rules check the Node versions the action supports. Scripts run only on the Node used to develop it.
+        // These rules check code against the `engines` range in the nearest `package.json`, which matters for the
+        // action's source. Scripts run only on the Node used to develop the action.
         files: ['scripts/**'],
         rules: {
             'n/no-unsupported-features/es-builtins': 'off',
