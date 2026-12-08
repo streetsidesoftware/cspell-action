@@ -43,6 +43,7 @@
   "homepage": "https://github.com/streetsidesoftware/cspell-action#readme",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@streetsidesoftware/unindent": "^1.0.1",
     "@tsconfig/node24": "^24.0.6",
     "@types/node": "^24.19.4",
     "@vitest/coverage-istanbul": "^4.1.12",
