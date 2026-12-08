@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { formatUsage } from './format-usage.ts';
+import { formatUsage } from './build-usage.ts';
 
 describe('formatUsage', () => {
     test('writes each description as comments above the input', () => {

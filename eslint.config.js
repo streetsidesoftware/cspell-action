@@ -96,6 +96,15 @@ export default defineConfig(
         },
     },
     {
+        // These rules check the Node versions the action supports. Scripts run only on the Node used to develop it.
+        files: ['scripts/**'],
+        rules: {
+            'n/no-unsupported-features/es-builtins': 'off',
+            'n/no-unsupported-features/es-syntax': 'off',
+            'n/no-unsupported-features/node-builtins': 'off',
+        },
+    },
+    {
         files: ['**/vitest.config.*', '**/jest.config.*', '**/__mocks__/**'],
         rules: {
             'n/no-extraneous-require': 'off',

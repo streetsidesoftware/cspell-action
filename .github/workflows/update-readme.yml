@@ -17,7 +17,6 @@ on:
       - '.github/workflows/update-readme.yml'
       - 'action.yaml'
       - 'scripts/build-usage.ts'
-      - 'scripts/format-usage.ts'
   workflow_dispatch:
 
 concurrency:
