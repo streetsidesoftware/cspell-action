@@ -6,7 +6,7 @@ on: # rebuild any PRs and main branch changes
       - main
   workflow_dispatch:
 
-# A newer push to a PR cancels its run in progress. Every other run gets a group of its own, so it is never cancelled
+# A newer push to a PR cancels its run in progress. Every other run gets a group of its own, so it is never canceled
 # or replaced while queued, and every commit on main keeps a full result.
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
