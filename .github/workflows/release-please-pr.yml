@@ -14,16 +14,25 @@ concurrency:
   group: ${{ github.workflow }}
   cancel-in-progress: true
 
+# The release PR is written with the App token below, so the workflow token needs no write access.
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 jobs:
   release-pr:
+    if: github.repository_owner == 'streetsidesoftware'
     runs-on: ubuntu-latest
     steps:
+      # An App token, so pushes to the release PR start its checks. Pushes made with the workflow token start none.
+      - id: generate-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.AUTOMATION_APP_ID }}
+          private-key: ${{ secrets.AUTOMATION_PRIVATE_KEY }}
+
       - uses: googleapis/release-please-action@v5
         with:
+          token: ${{ steps.generate-token.outputs.token }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
           skip-github-release: true

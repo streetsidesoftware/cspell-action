@@ -3,11 +3,11 @@ on: # rebuild any PRs and main branch changes
   pull_request:
   push:
 
-# A newer push to a PR cancels its run in progress. Every other run gets a group of its own, so it is never canceled
-# or replaced while queued, and every commit on main keeps a full result.
+# A newer push to a PR cancels its run in progress. On other events, such as a push to main, only the
+# latest result matters: a run in progress finishes, and a newer run replaces one that is still waiting.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
