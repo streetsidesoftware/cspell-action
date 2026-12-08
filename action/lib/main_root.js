@@ -51417,6 +51417,7 @@ async function lint(globs, lintOptions, reporter) {
 	if (checkDotFiles) options.dot = true;
 	else if (checkDotFiles === false) options.dot = false;
 	if (trustConfig !== void 0) getDefaultConfigLoader().setIsTrusted(trustConfig);
+	if (trustConfig === false) options.reporter = [];
 	await lint$1(globs, options, reporter);
 }
 // src/checkSpelling.ts

@@ -98,6 +98,7 @@ describe('Validate Spell Checking', () => {
     const noConfigSearchConfig = resolveFile('fixtures/cspell-no-config-search.json', sourceDir);
     const trustJsConfig = resolveFile('fixtures/trust/cspell.config.mjs', sourceDir);
     const trustImportJsConfig = resolveFile('fixtures/trust/cspell-import-js.json', sourceDir);
+    const trustReporterConfig = resolveFile('fixtures/trust/cspell-reporter.json', sourceDir);
 
     const sampleCodeTsOptions = {
         root: f('sampleCode/ts'),
@@ -228,6 +229,38 @@ describe('Validate Spell Checking', () => {
         const reporter = new CSpellReporterForGithubAction('warning', { ...rOptions, verbose: false }, logger);
         await spell.lint([], opts, reporter.reporter);
         expect(reporter.result).toEqual(expect.objectContaining({ ...expected, issues: 0 }));
+    });
+
+    // `fixtures/trust/cspell-reporter.json` names `fixtures/trust/reporter.mjs`, which throws when it is loaded.
+    test('Linting a config with reporters, trustConfig: undefined', async () => {
+        const opts: spell.LintOptions = {
+            root,
+            config: trustReporterConfig,
+            checkDotFiles: undefined,
+            files: resolveFiles(['fixtures/trust/samples_with_errors/sample.md'], sourceDir),
+        };
+        const logger = mockLogger({ issueCommand: createIssueCommandCollector().issueCommand });
+        const reporter = new CSpellReporterForGithubAction('warning', { ...rOptions, verbose: false }, logger);
+        await expect(spell.lint([], opts, reporter.reporter)).rejects.toThrow(
+            'The reporter named in the configuration was loaded.',
+        );
+    });
+
+    test('Linting a config with reporters, trustConfig: false', async () => {
+        const opts: spell.LintOptions = {
+            root,
+            config: trustReporterConfig,
+            trustConfig: false,
+            checkDotFiles: undefined,
+            files: resolveFiles(['fixtures/trust/samples_with_errors/sample.md'], sourceDir),
+        };
+        const issues: Issue[] = [];
+        const logger = mockLogger({ issueCommand: createIssueCommandCollector().issueCommand });
+        const reporter = new CSpellReporterForGithubAction('warning', { ...rOptions, verbose: false }, logger);
+        reporter.onIssue = (issue) => issues.push(issue);
+        await spell.lint([], opts, reporter.reporter);
+        expect(issues.map((issue) => issue.text)).toEqual(['jsconfigword']);
+        expect(reporter.result).toEqual(expect.objectContaining({ files: 1, issues: 1, errors: 0 }));
     });
 });
 

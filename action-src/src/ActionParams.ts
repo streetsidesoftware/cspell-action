@@ -28,7 +28,7 @@ export interface ActionParams {
     /**
      * Trust the configuration files.
      * 'true' - trust.
-     * 'false' - do not load JavaScript or TypeScript configuration files.
+     * 'false' - do not load JavaScript or TypeScript configuration files, or reporters named in configuration files.
      * default: use the CSpell default.
      */
     trust_config: TrueFalse | undefined;
