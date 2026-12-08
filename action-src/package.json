@@ -38,6 +38,6 @@
     "build.mjs"
   ],
   "engines": {
-    "node": ">=24"
+    "node": ">=24.2"
   }
 }

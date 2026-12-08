@@ -49,6 +49,10 @@ jobs:
           cd action-src
           pnpm build:tsc
 
+      # type check and test the repository scripts
+      - run: pnpm build:tsc
+      - run: pnpm test:scripts
+
       - run: git --no-pager diff --compact-summary --exit-code
 
   coverage: # run coverage and unit tests

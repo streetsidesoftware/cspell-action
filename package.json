@@ -10,7 +10,8 @@
     "build": "pnpm build:src && pnpm build:action",
     "build:action": "cd action && npm i",
     "build:src": "pnpm -r run build",
-    "build:readme": "inject-markdown README.md && prettier -w README.md",
+    "build:tsc": "tsc -p scripts",
+    "build:readme": "node scripts/build-usage.ts && prettier -w static/usage.yaml && inject-markdown README.md && prettier -w README.md",
     "clean": "pnpm clean:action && pnpm clean:src",
     "clean:src": "pnpm -r --filter ./action-src run clean",
     "clean:action": "shx rm -rf action/node_modules action/package-lock.json",
@@ -18,7 +19,8 @@
     "lint": "eslint . --fix && prettier . -w",
     "smoke-test-push": "env-cmd -f ./fixtures/push.json node ./action/lib/main_root.js",
     "smoke-test": "env-cmd -f ./fixtures/pull_request.json node ./action/lib/main_root.js",
-    "test": "pnpm -r --filter ./action-src test",
+    "test": "pnpm test:scripts && pnpm -r --filter ./action-src test",
+    "test:scripts": "vitest run --dir scripts",
     "test-with-auth": "GITHUB_TOKEN=$(gh auth token) pnpm test",
     "coverage": "pnpm -r --filter ./action-src coverage",
     "update-packages": "pnpm up -r -w"
@@ -41,7 +43,9 @@
   "homepage": "https://github.com/streetsidesoftware/cspell-action#readme",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@streetsidesoftware/unindent": "^1.0.1",
     "@tsconfig/node24": "^24.0.6",
+    "@types/node": "^24.19.4",
     "@vitest/coverage-istanbul": "^4.1.12",
     "env-cmd": "^11.0.0",
     "eslint": "^10.16.0",
@@ -53,9 +57,10 @@
     "tsdown": "^0.23.8",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0",
-    "vitest": "^4.1.12"
+    "vitest": "^4.1.12",
+    "yaml": "^2.9.1"
   },
   "engines": {
-    "node": ">=24"
+    "node": ">=24.2"
   }
 }

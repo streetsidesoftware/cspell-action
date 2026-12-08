@@ -188,9 +188,15 @@ importers:
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.16.0(supports-color@7.2.0))
+      '@streetsidesoftware/unindent':
+        specifier: ^1.0.1
+        version: 1.0.1
       '@tsconfig/node24':
         specifier: ^24.0.6
         version: 24.0.6
+      '@types/node':
+        specifier: ^24.19.4
+        version: 24.19.4
       '@vitest/coverage-istanbul':
         specifier: ^4.1.12
         version: 4.1.12(supports-color@7.2.0)(vitest@4.1.12)
@@ -227,6 +233,9 @@ importers:
       vitest:
         specifier: ^4.1.12
         version: 4.1.12(@types/node@24.19.4)(@vitest/coverage-istanbul@4.1.12)(vite@8.4.1(@types/node@24.19.4)(yaml@2.9.1))
+      yaml:
+        specifier: ^2.9.1
+        version: 2.9.1
 
   action-src:
     dependencies:
