@@ -77,6 +77,13 @@ See [Example](#example) for a complete workflow.
     # Default: the CSpell default
     config_search: ''
 
+    # Trust the repository's CSpell configuration files.
+    # When false, JavaScript and TypeScript configuration files are not loaded,
+    # and neither are reporters named in configuration files.
+    # Allowed values are: true, false
+    # Default: the CSpell default
+    trust_config: ''
+
     # Log progress and other information during the action execution.
     # Default: false
     verbose: false

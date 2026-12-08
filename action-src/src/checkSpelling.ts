@@ -90,6 +90,7 @@ async function checkSpelling(
         root: params.root || process.cwd(),
         config: configFiles.length > 1 ? configFiles : configFiles[0],
         configSearch: params.config_search ? params.config_search === 'true' : undefined,
+        trustConfig: params.trust_config ? params.trust_config === 'true' : undefined,
         checkDotFiles: checkDotMap[params.check_dot_files],
         files,
         showSuggestions: params.suggestions === 'true',

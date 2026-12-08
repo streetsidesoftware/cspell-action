@@ -25,6 +25,13 @@ export interface ActionParams {
      * default: use the CSpell default.
      */
     config_search: TrueFalse | undefined;
+    /**
+     * Trust the configuration files.
+     * 'true' - trust.
+     * 'false' - do not load JavaScript or TypeScript configuration files, or reporters named in configuration files.
+     * default: use the CSpell default.
+     */
+    trust_config: TrueFalse | undefined;
     root: string;
     /**
      * @default 'warning'
@@ -91,6 +98,7 @@ const defaultActionParams: ActionParams = {
     incremental_files_only: 'true',
     config: '',
     config_search: undefined,
+    trust_config: undefined,
     root: '',
     inline: 'warning',
     treat_flagged_words_as_errors: 'false',
@@ -169,6 +177,7 @@ export function validateActionParams(
         validateConfig,
         validateRoot,
         validateOptions('config_search', ['true', 'false'], true),
+        validateOptions('trust_config', ['true', 'false'], true),
         validateOptions('inline', ['error', 'warning', 'none']),
         validateTrueFalse('treat_flagged_words_as_errors'),
         validateTrueFalse('strict'),
