@@ -37,9 +37,9 @@ export async function gitRoot(): Promise<string> {
 
 function cleanSha(sha: string | undefined): string {
     if (!sha) return '';
-    if (['HEAD'].includes(sha)) return sha;
-    const s = sha.trim().replace(/[^a-fA-F0-9]/g, '');
-    return s.replace(/^0+$/, '');
+    const s = sha.trim();
+    if (s === 'HEAD') return s;
+    return s.replace(/[^a-fA-F0-9]/g, '').replace(/^0+$/, '');
 }
 
 export async function gitListFilesForPullRequest(pr: PullRequestEvent): Promise<string[]> {
@@ -108,3 +108,9 @@ async function runGit(args: string[]): Promise<string> {
     const { stdout } = await execFileP('git', args);
     return stdout;
 }
+
+export const __testing__: {
+    cleanSha: typeof cleanSha;
+} = {
+    cleanSha,
+};

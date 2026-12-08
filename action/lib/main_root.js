@@ -434,8 +434,9 @@ async function gitRoot() {
 }
 function cleanSha(sha) {
 	if (!sha) return "";
-	if (["HEAD"].includes(sha)) return sha;
-	return sha.trim().replace(/[^a-fA-F0-9]/g, "").replace(/^0+$/, "");
+	const s = sha.trim();
+	if (s === "HEAD") return s;
+	return s.replace(/[^a-fA-F0-9]/g, "").replace(/^0+$/, "");
 }
 async function gitListFilesForPullRequest(pr) {
 	const event = pr;
