@@ -7,16 +7,23 @@ inputs:
       Define glob patterns to filter the files to be checked. Use a new line between patterns to define multiple patterns.
       The default is to check ALL files that were changed in in the pull_request or push.
       Note: `ignorePaths` defined in cspell.json still apply.
+      Example:
+        files: |
+          **/*.{ts,js}
+          !dist/**/*.{ts,js}
     required: false
   incremental_files_only:
-    description: >
+    description: |
       Limit the files checked to the ones in the pull request or push.
     default: 'true'
     required: false
   config:
-    description: >
+    description: |
       Path to a CSpell configuration file, e.g. `cspell.json` or `cspell.config.yaml`.
-      To include multiple configuration files, list one per line.
+      To include multiple configuration files, list one per line:
+        config: |
+          cspell.json
+          cspell.ci.json
       If not provided, the spell checker will search for the nearest configuration file.
     required: false
   config_search:
@@ -35,17 +42,18 @@ inputs:
       If not provided, the CSpell default is used.
     required: false
   root:
-    description: >
+    description: |
       The point in the directory tree to start spell checking.
+      If not provided, the working directory is used.
     required: false
   inline:
-    description: >
+    description: |
       Notification level to use with inline reporting of spelling errors.
       Allowed values are: warning, error, none
     default: warning
     required: false
   treat_flagged_words_as_errors:
-    description: >
+    description: |
       Treat flagged / forbidden words as errors.
       Allowed values are: true, false
     default: 'false'
@@ -56,7 +64,7 @@ inputs:
     default: 'true'
     required: false
   suggestions:
-    description: >
+    description: |
       Generate Spelling suggestions.
     default: 'false'
     required: false

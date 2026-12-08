@@ -10,7 +10,7 @@
     "build": "pnpm build:src && pnpm build:action",
     "build:action": "cd action && npm i",
     "build:src": "pnpm -r run build",
-    "build:readme": "inject-markdown README.md && prettier -w README.md",
+    "build:readme": "node scripts/build-usage.mjs && inject-markdown README.md && prettier -w README.md",
     "clean": "pnpm clean:action && pnpm clean:src",
     "clean:src": "pnpm -r --filter ./action-src run clean",
     "clean:action": "shx rm -rf action/node_modules action/package-lock.json",
@@ -53,7 +53,8 @@
     "tsdown": "^0.23.8",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0",
-    "vitest": "^4.1.12"
+    "vitest": "^4.1.12",
+    "yaml": "^2.9.1"
   },
   "engines": {
     "node": ">=24"

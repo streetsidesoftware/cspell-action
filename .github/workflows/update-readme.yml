@@ -1,7 +1,10 @@
 name: ' 📝 Update README'
 
-# Runs `pnpm build:readme`, which injects `.github/workflows/spellcheck.yaml` into README.md as the example
-# workflow. Dependabot keeps that file current. Opens a Workflow Bot PR with any change.
+# Runs `pnpm build:readme`, which:
+# - generates `static/usage.yaml` from the inputs in `action.yaml` and injects it into README.md as the usage.
+# - injects `.github/workflows/spellcheck.yaml` into README.md as the example workflow. Dependabot keeps that file
+#   current.
+# Opens a Workflow Bot PR with any change.
 
 on:
   push:
@@ -12,6 +15,8 @@ on:
     paths:
       - '.github/workflows/spellcheck.yaml'
       - '.github/workflows/update-readme.yml'
+      - 'action.yaml'
+      - 'scripts/build-usage.mjs'
   workflow_dispatch:
 
 concurrency:
@@ -47,6 +52,6 @@ jobs:
           branch: update-readme-main
           base: main
           title: 'ci: Update README (main) -- Workflow Bot'
-          body: '`pnpm build:readme` refreshed the example workflow injected into README.md.'
+          body: '`pnpm build:readme` refreshed the usage and the example workflow injected into README.md.'
           app_id: ${{ secrets.AUTOMATION_APP_ID }}
           app_private_key: ${{ secrets.AUTOMATION_PRIVATE_KEY }}
