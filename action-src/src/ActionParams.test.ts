@@ -24,6 +24,7 @@ describe('ActionParams', () => {
         ${{ config: 'config_not_found' }}              | ${'Configuration file "config_not_found" not found.'}
         ${{ config: 'cspell.json\nconfig_not_found' }} | ${'Configuration file "config_not_found" not found.'}
         ${{ config_search: 'sure' }}                   | ${'Invalid config_search setting, must be one of (true, false)'}
+        ${{ trust_config: 'sure' }}                    | ${'Invalid trust_config setting, must be one of (true, false)'}
         ${{ root: 'root_not_found' }}                  | ${'Root path does not exist: "root_not_found"'}
         ${{ inline: 'swizzle' }}                       | ${'Invalid inline setting, must be one of (error, warning, none)'}
         ${{ strict: 'sure' }}                          | ${'Invalid strict setting, must be one of (true, false)'}
@@ -42,6 +43,9 @@ describe('ActionParams', () => {
         ${{ config_search: '' }}
         ${{ config_search: 'true' }}
         ${{ config_search: 'false' }}
+        ${{ trust_config: '' }}
+        ${{ trust_config: 'true' }}
+        ${{ trust_config: 'false' }}
     `('validateActionParams $params', ({ params }) => {
         const logger = vi.fn();
         validateActionParams(ap(params), logger);

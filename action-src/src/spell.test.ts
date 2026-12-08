@@ -1,6 +1,7 @@
 import path from 'node:path';
 
 import { Issue } from 'cspell';
+import { getDefaultConfigLoader } from 'cspell-lib';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
 import { CSpellReporterForGithubAction } from './reporter.js';
@@ -23,6 +24,8 @@ vi.spyOn(console, 'warn').mockImplementation(() => undefined);
 describe('Validate Spell Checking', () => {
     afterEach(() => {
         vi.clearAllMocks();
+        // `trustConfig` sets the trust of CSpell's shared config loader. Restore the CSpell default.
+        getDefaultConfigLoader().setIsTrusted(true);
     });
 
     test('Linting some files', async () => {
@@ -93,6 +96,7 @@ describe('Validate Spell Checking', () => {
     const sampleConfig = resolveFile('fixtures/cspell.json', sourceDir);
     const sampleConfigTs = resolveFile('fixtures/sampleCode/ts/cspell.config.yaml', sourceDir);
     const noConfigSearchConfig = resolveFile('fixtures/cspell-no-config-search.json', sourceDir);
+    const trustJsConfig = resolveFile('fixtures/trust/cspell.config.mjs', sourceDir);
 
     const sampleCodeTsOptions = {
         root: f('sampleCode/ts'),
@@ -176,6 +180,49 @@ describe('Validate Spell Checking', () => {
         reporter.onIssue = (issue) => issues.push(issue);
         await spell.lint([], opts, reporter.reporter);
         expect(issues.map((issue) => issue.text)).toEqual(expectedIssues);
+    });
+
+    // The search finds `fixtures/trust/cspell.config.mjs`, which adds the word `jsconfigword`.
+    // cspell:ignore jsconfigword
+    test.each`
+        trustConfig  | expectedIssues
+        ${undefined} | ${[]}
+        ${true}      | ${[]}
+        ${false}     | ${['jsconfigword']}
+    `('Linting trustConfig: $trustConfig', async ({ trustConfig, expectedIssues }) => {
+        const opts: spell.LintOptions = {
+            root,
+            config: sampleConfig,
+            trustConfig,
+            checkDotFiles: undefined,
+            files: resolveFiles(['fixtures/trust/samples_with_errors/sample.md'], sourceDir),
+        };
+        const issues: Issue[] = [];
+        const logger = mockLogger({ issueCommand: createIssueCommandCollector().issueCommand });
+        const reporter = new CSpellReporterForGithubAction('warning', { ...rOptions, verbose: false }, logger);
+        reporter.onIssue = (issue) => issues.push(issue);
+        await spell.lint([], opts, reporter.reporter);
+        expect(issues.map((issue) => issue.text)).toEqual(expectedIssues);
+        expect(reporter.result.errors).toBe(0);
+    });
+
+    test.each`
+        trustConfig  | expected
+        ${undefined} | ${{ files: 1, errors: 0 }}
+        ${true}      | ${{ files: 1, errors: 0 }}
+        ${false}     | ${{ files: 0, errors: 1 }}
+    `('Linting a named JavaScript config, trustConfig: $trustConfig', async ({ trustConfig, expected }) => {
+        const opts: spell.LintOptions = {
+            root,
+            config: trustJsConfig,
+            trustConfig,
+            checkDotFiles: undefined,
+            files: resolveFiles(['fixtures/trust/samples_with_errors/sample.md'], sourceDir),
+        };
+        const logger = mockLogger({ issueCommand: createIssueCommandCollector().issueCommand });
+        const reporter = new CSpellReporterForGithubAction('warning', { ...rOptions, verbose: false }, logger);
+        await spell.lint([], opts, reporter.reporter);
+        expect(reporter.result).toEqual(expect.objectContaining({ ...expected, issues: 0 }));
     });
 });
 

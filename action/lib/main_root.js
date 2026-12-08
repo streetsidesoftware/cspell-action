@@ -85,6 +85,7 @@ const defaultActionParams = {
 	incremental_files_only: "true",
 	config: "",
 	config_search: void 0,
+	trust_config: void 0,
 	root: "",
 	inline: "warning",
 	treat_flagged_words_as_errors: "false",
@@ -135,6 +136,7 @@ function validateActionParams(params, logError) {
 		validateConfig,
 		validateRoot,
 		validateOptions("config_search", ["true", "false"], true),
+		validateOptions("trust_config", ["true", "false"], true),
 		validateOptions("inline", [
 			"error",
 			"warning",
@@ -51402,7 +51404,7 @@ async function lint$1(fileGlobs, options, reporter) {
 * @param reporter - reporter to use.
 */
 async function lint(globs, lintOptions, reporter) {
-	const { root, config, configSearch, checkDotFiles, files, showSuggestions, report } = lintOptions;
+	const { root, config, configSearch, trustConfig, checkDotFiles, files, showSuggestions, report } = lintOptions;
 	const options = {
 		root,
 		config,
@@ -51414,6 +51416,7 @@ async function lint(globs, lintOptions, reporter) {
 	};
 	if (checkDotFiles) options.dot = true;
 	else if (checkDotFiles === false) options.dot = false;
+	if (trustConfig !== void 0) getDefaultConfigLoader().setIsTrusted(trustConfig);
 	await lint$1(globs, options, reporter);
 }
 // src/checkSpelling.ts
@@ -51458,6 +51461,7 @@ async function checkSpelling(params, globs, files) {
 		root: params.root || process.cwd(),
 		config: configFiles.length > 1 ? configFiles : configFiles[0],
 		configSearch: params.config_search ? params.config_search === "true" : void 0,
+		trustConfig: params.trust_config ? params.trust_config === "true" : void 0,
 		checkDotFiles: checkDotMap[params.check_dot_files],
 		files,
 		showSuggestions: params.suggestions === "true",
@@ -51496,6 +51500,7 @@ function getActionParams() {
 		incremental_files_only: tf(getInput("incremental_files_only")),
 		config: getInput("config"),
 		config_search: tf(getInput("config_search")),
+		trust_config: tf(getInput("trust_config")),
 		root: getInput("root"),
 		inline: getInput("inline").toLowerCase(),
 		treat_flagged_words_as_errors: tf(getInput("treat_flagged_words_as_errors")),

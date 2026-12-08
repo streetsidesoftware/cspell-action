@@ -1,7 +1,8 @@
 import * as path from 'node:path';
 import * as process from 'node:process';
 
-import { beforeEach, describe, expect, test, vi } from 'vitest';
+import { getDefaultConfigLoader } from 'cspell-lib';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 import { action } from './action.js';
 import { extractConfigFiles } from './ActionParams.js';
@@ -26,6 +27,11 @@ describe('Validate Action', () => {
         spyError.mockClear();
         spyLog.mockClear();
         spyStdout.mockClear();
+    });
+
+    afterEach(() => {
+        // `trust_config` sets the trust of CSpell's shared config loader. Restore the CSpell default.
+        getDefaultConfigLoader().setIsTrusted(true);
     });
 
     test.each`
@@ -84,6 +90,27 @@ describe('Validate Action', () => {
             INPUT_CONFIG_SEARCH: configSearch,
         });
         await expect(action(context)).resolves.toBe(false);
+        expect(warnings.map((msg) => msg.match(/\((\w+)\)/)?.[1])).toEqual(expectedWords);
+    });
+
+    // The search finds `fixtures/trust/cspell.config.mjs`, which adds the word `jsconfigword`.
+    // cspell:ignore jsconfigword
+    test.each`
+        trustConfig | expectedWords
+        ${''}       | ${[]}
+        ${'true'}   | ${[]}
+        ${'false'}  | ${['jsconfigword']}
+    `('trust_config $trustConfig', async ({ trustConfig, expectedWords }) => {
+        const warnings: string[] = [];
+        spyWarn.mockImplementation((_: string, msg: string) => warnings.push(msg));
+        const context = createContextFromFile('pull_request.json', {
+            INPUT_FILES: 'trust/samples_with_errors/**',
+            INPUT_INCREMENTAL_FILES_ONLY: 'false',
+            INPUT_ROOT: path.resolve(sourceDir, 'fixtures'),
+            INPUT_CONFIG: path.resolve(sourceDir, 'fixtures/cspell.json'),
+            INPUT_TRUST_CONFIG: trustConfig,
+        });
+        await expect(action(context)).resolves.toBe(!expectedWords.length);
         expect(warnings.map((msg) => msg.match(/\((\w+)\)/)?.[1])).toEqual(expectedWords);
     });
 
