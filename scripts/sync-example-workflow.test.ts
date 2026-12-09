@@ -39,6 +39,18 @@ describe('syncActionRefs', () => {
         `);
     });
 
+    test('copies the comment after the ref, such as the version of a SHA', () => {
+        const sourceYaml = unindent`\
+            steps:
+              - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        `;
+        const exampleYaml = unindent`\
+            steps:
+              - uses: actions/checkout@v7
+        `;
+        expect(syncActionRefs(exampleYaml, sourceYaml)).toBe(sourceYaml);
+    });
+
     test('skips a local action', () => {
         const exampleYaml = unindent`\
             jobs:

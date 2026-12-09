@@ -1,6 +1,7 @@
 // Updates the action versions in `public-examples/workflow.yaml` to match `.github/workflows/spellcheck.yaml`.
 // Dependabot keeps `spellcheck.yaml` current, but it doesn't update files outside `.github/workflows`.
-// The example is written by hand; this script changes only the ref after `@` in its `uses:` values.
+// The example is written by hand; this script changes only the ref after `@` in its `uses:` values, and the comment
+// after the ref, such as the version that goes with a SHA.
 // cspell-action is skipped: the example's version is a template variable that inject-markdown fills in.
 
 import { readFile, writeFile } from 'node:fs/promises';
@@ -22,20 +23,21 @@ if (import.meta.main) {
  * Copies the action refs from the source workflow into the example workflow.
  * @param exampleYaml - the content of `public-examples/workflow.yaml`.
  * @param sourceYaml - the content of `.github/workflows/spellcheck.yaml`.
- * @returns the example with each action's ref set to the one the source uses. Prettier formats it afterward.
+ * @returns the example with each action's ref and its comment set to the source's. Prettier formats it afterward.
  */
 export function syncActionRefs(exampleYaml: string, sourceYaml: string): string {
-    const sourceRefs = new Map(findUses(parseDocument(sourceYaml)).map(({ action, ref }) => [action, ref]));
+    const sourceUses = new Map(findUses(parseDocument(sourceYaml)).map((uses) => [uses.action, uses]));
     const example = parseDocument(exampleYaml);
     for (const uses of findUses(example)) {
         if (uses.action === cspellAction) continue;
-        const ref = sourceRefs.get(uses.action);
-        if (ref === undefined) {
+        const source = sourceUses.get(uses.action);
+        if (!source) {
             throw new Error(
                 `Every action in the example workflow, except ${cspellAction}, must also be used in spellcheck.yaml.`,
             );
         }
-        uses.scalar.value = `${uses.action}@${ref}`;
+        uses.scalar.value = `${uses.action}@${source.ref}`;
+        uses.scalar.comment = source.scalar.comment;
     }
     return example.toString({ lineWidth: 0 });
 }
