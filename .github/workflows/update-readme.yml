@@ -2,21 +2,21 @@ name: ' 📝 Update README'
 
 # Runs `pnpm build:readme`, which:
 # - generates `public-examples/usage.yaml` from the inputs in `action.yaml` and injects it into README.md as the usage.
-# - injects `.github/workflows/spellcheck.yaml` into README.md as the example workflow. Dependabot keeps that file
-#   current.
+# - updates the action versions in `public-examples/workflow.yaml` from `.github/workflows/spellcheck.yaml`, which
+#   Dependabot keeps current, and injects the example into README.md.
 # Opens a Workflow Bot PR with any change.
 
 on:
   push:
     branches:
       - main
-    # Not README.md: a release PR bumps the example in README.md before Dependabot bumps spellcheck.yaml, and
-    # injecting the older file would undo that bump.
     paths:
       - '.github/workflows/spellcheck.yaml'
       - '.github/workflows/update-readme.yml'
       - 'action.yaml'
+      - 'public-examples/workflow.yaml'
       - 'scripts/build-usage.ts'
+      - 'scripts/sync-example-workflow.ts'
   workflow_dispatch:
 
 concurrency:

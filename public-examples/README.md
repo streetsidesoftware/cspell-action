@@ -16,3 +16,7 @@ changes what those repositories show.
   `{@ pkg.version @}`. inject-markdown fills it in from the `package.json` the directive names. This repository's
   README names its own. Another repository names this one's, for example
   `#values-file=pkg:https://github.com/streetsidesoftware/cspell-action/blob/main/package.json`.
+- `workflow.yaml`: a complete workflow that checks spelling with cspell-action. It is written by hand. The
+  cspell-action version is the same placeholder as in `usage.yaml`. `pnpm build:readme` copies the versions of the
+  other actions, such as `actions/checkout`, from `.github/workflows/spellcheck.yaml`, which Dependabot keeps current.
+  Every action this example uses must also appear there.

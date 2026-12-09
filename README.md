@@ -110,30 +110,25 @@ See [Example](#example) for a complete workflow.
 
 ## Example
 
-This repository runs the action with [`.github/workflows/spellcheck.yaml`](.github/workflows/spellcheck.yaml):
+A complete workflow that checks spelling on pull requests and on pushes to `main`. Save it in your repository as `.github/workflows/spellcheck.yaml`:
 
 <!-- x-release-please-start-version -->
 
-<!--- @@inject: .github/workflows/spellcheck.yaml --->
+<!--- @@inject: public-examples/workflow.yaml#values-file=pkg:package.json --->
 
 ```yaml
 name: 'Check spelling'
-on: # rebuild any PRs and main branch changes
+on:
   pull_request:
   push:
     branches:
       - main
 
-# Only the latest result matters.
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 permissions:
   contents: read
 
 jobs:
-  spellcheck: # run the action
+  spellcheck:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -142,7 +137,7 @@ jobs:
       - uses: streetsidesoftware/cspell-action@v9.3.0
 ```
 
-<!--- @@inject-end: .github/workflows/spellcheck.yaml --->
+<!--- @@inject-end: public-examples/workflow.yaml#values-file=pkg:package.json --->
 
 <!-- x-release-please-end -->
 
