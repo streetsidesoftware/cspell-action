@@ -1,4 +1,4 @@
-// Generates `static/usage.yaml` from the inputs in `action.yaml`.
+// Generates `public-examples/usage.yaml` from the inputs in `action.yaml`.
 // `pnpm build:readme` formats the result with prettier and injects it into README.md as the Usage section.
 // The version is a template variable that inject-markdown fills in from `package.json`.
 
@@ -16,7 +16,7 @@ interface ActionDefinition {
 }
 
 const actionUrl = new URL('../action.yaml', import.meta.url);
-const usageUrl = new URL('../static/usage.yaml', import.meta.url);
+const usageUrl = new URL('../public-examples/usage.yaml', import.meta.url);
 
 if (import.meta.main) {
     await writeFile(usageUrl, buildUsage(await readFile(actionUrl, 'utf8')));
@@ -26,7 +26,7 @@ if (import.meta.main) {
  * Builds a workflow step that uses the action. Each input is set to its default, with its description as a comment
  * above it.
  * @param actionYaml - the content of `action.yaml`.
- * @returns the YAML for `static/usage.yaml`, which prettier formats afterward.
+ * @returns the YAML for `public-examples/usage.yaml`, which prettier formats afterward.
  */
 export function buildUsage(actionYaml: string): string {
     const action: ActionDefinition = parse(actionYaml);

@@ -20,7 +20,7 @@ See [Example](#example) for a complete workflow.
 
 <!-- x-release-please-start-version -->
 
-<!--- @@inject: static/usage.yaml#values-file=pkg:package.json --->
+<!--- @@inject: public-examples/usage.yaml#values-file=pkg:package.json --->
 
 ```yaml
 - uses: streetsidesoftware/cspell-action@v9.3.0
@@ -104,7 +104,7 @@ See [Example](#example) for a complete workflow.
     summary: 'false'
 ```
 
-<!--- @@inject-end: static/usage.yaml#values-file=pkg:package.json --->
+<!--- @@inject-end: public-examples/usage.yaml#values-file=pkg:package.json --->
 
 <!-- x-release-please-end -->
 

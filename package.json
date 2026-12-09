@@ -11,7 +11,7 @@
     "build:action": "cd action && npm i",
     "build:src": "pnpm -r run build",
     "build:tsc": "tsc -p scripts",
-    "build:readme": "node scripts/build-usage.ts && prettier -w static/usage.yaml && inject-markdown README.md && prettier -w README.md",
+    "build:readme": "node scripts/build-usage.ts && prettier -w public-examples/usage.yaml && inject-markdown README.md && prettier -w README.md",
     "clean": "pnpm clean:action && pnpm clean:src",
     "clean:src": "pnpm -r --filter ./action-src run clean",
     "clean:action": "shx rm -rf action/node_modules action/package-lock.json",
