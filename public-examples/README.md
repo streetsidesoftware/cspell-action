@@ -13,4 +13,6 @@ changes what those repositories show.
 
 - `usage.yaml`: a workflow step that uses cspell-action, with every input set to its default. `pnpm build:readme`
   generates it from `action.yaml`, so change `action.yaml` instead of this file. The version is the placeholder
-  `{@ pkg.version @}`, which inject-markdown fills in from this repository's `package.json`.
+  `{@ pkg.version @}`. inject-markdown fills it in from the `package.json` the directive names. This repository's
+  README names its own. Another repository names this one's, for example
+  `#values-file=pkg:https://github.com/streetsidesoftware/cspell-action/blob/main/package.json`.
