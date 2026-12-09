@@ -1,7 +1,7 @@
 name: ' 📝 Update README'
 
 # Runs `pnpm build:readme`, which:
-# - generates `static/usage.yaml` from the inputs in `action.yaml` and injects it into README.md as the usage.
+# - generates `public-examples/usage.yaml` from the inputs in `action.yaml` and injects it into README.md as the usage.
 # - injects `.github/workflows/spellcheck.yaml` into README.md as the example workflow. Dependabot keeps that file
 #   current.
 # Opens a Workflow Bot PR with any change.
