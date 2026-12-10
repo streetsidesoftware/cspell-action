@@ -18,7 +18,6 @@
     #     cspell.json
     #     cspell.ci.json
     # If not provided, the spell checker will search for the nearest configuration file.
-    # Reporters named in configuration files are not used. The action reports the results.
     config: ''
 
     # Search for CSpell configuration files near each file checked.

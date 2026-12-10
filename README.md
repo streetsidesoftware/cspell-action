@@ -43,7 +43,6 @@ See [Example](#example) for a complete workflow.
     #     cspell.json
     #     cspell.ci.json
     # If not provided, the spell checker will search for the nearest configuration file.
-    # Reporters named in configuration files are not used. The action reports the results.
     config: ''
 
     # Search for CSpell configuration files near each file checked.
@@ -212,6 +211,10 @@ Example Output:
   "result": "{\"success\":false,\"number_of_issues\":2,\"number_of_files_checked\":3,\"files_with_issues\":[\"src/withErrors.ts\"]}"
 }
 ```
+
+## Limitations
+
+- Reporters named in a CSpell configuration file are not used. The action reports the results itself.
 
 <!---
 cspell:ignore medicalterms
