@@ -17,11 +17,6 @@ export interface LintResult {
     result: RunResult;
 }
 
-export interface LintOptions {
-    root: string;
-    config?: string;
-}
-
 function nullEmitter(_msg: string) {
     /* Do Nothings */
 }
