@@ -43,6 +43,7 @@ See [Example](#example) for a complete workflow.
     #     cspell.json
     #     cspell.ci.json
     # If not provided, the spell checker will search for the nearest configuration file.
+    # Reporters named in configuration files are not used. The action reports the results.
     config: ''
 
     # Search for CSpell configuration files near each file checked.
@@ -53,7 +54,6 @@ See [Example](#example) for a complete workflow.
     # Trust the repository's CSpell configuration files.
     # When false, CSpell does not load JavaScript or TypeScript configuration files
     # (.js, .cjs, .mjs, .ts, .mts, .cts). Search skips them, and naming or importing one is an error.
-    # Reporters named in configuration files are not loaded either.
     # Allowed values are: true, false
     # If not provided, the CSpell default is used.
     trust_config: ''
