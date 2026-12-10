@@ -21,7 +21,7 @@ export interface LintOptions {
     /**
      * Trust the configuration files.
      * - `true` - trust.
-     * - `false` - do not load JavaScript or TypeScript configuration files, or reporters named in configuration files.
+     * - `false` - do not load JavaScript or TypeScript configuration files.
      * - `undefined` - use the CSpell default.
      */
     trustConfig?: boolean | undefined;
@@ -56,6 +56,9 @@ export async function lint(globs: string[], lintOptions: LintOptions, reporter: 
         mustFindFiles,
         showSuggestions,
         report,
+        // Always use the reporter passed to `lint`. An empty list overrides the `reporters` named in a configuration
+        // file. Those reporters replace the one passed to `lint`, so the action would not receive the results.
+        reporter: [],
     };
 
     if (checkDotFiles) {
@@ -66,11 +69,6 @@ export async function lint(globs: string[], lintOptions: LintOptions, reporter: 
     // The CSpell `lint` options do not include trust. It is set on the config loader that `lint` uses.
     if (trustConfig !== undefined) {
         getDefaultConfigLoader().setIsTrusted(trustConfig);
-    }
-    // CSpell's trust does not cover the `reporters` named in a configuration file, and loading one runs its code.
-    // An empty list overrides them, and CSpell then uses the reporter passed to `lint`.
-    if (trustConfig === false) {
-        options.reporter = [];
     }
     // console.warn('lint: %o', { globs, lintOptions, options });
     await cspellAppLint(globs, options, reporter);

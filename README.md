@@ -53,7 +53,6 @@ See [Example](#example) for a complete workflow.
     # Trust the repository's CSpell configuration files.
     # When false, CSpell does not load JavaScript or TypeScript configuration files
     # (.js, .cjs, .mjs, .ts, .mts, .cts). Search skips them, and naming or importing one is an error.
-    # Reporters named in configuration files are not loaded either.
     # Allowed values are: true, false
     # If not provided, the CSpell default is used.
     trust_config: ''
@@ -212,6 +211,10 @@ Example Output:
   "result": "{\"success\":false,\"number_of_issues\":2,\"number_of_files_checked\":3,\"files_with_issues\":[\"src/withErrors.ts\"]}"
 }
 ```
+
+## Limitations
+
+- Reporters named in a CSpell configuration file are not used. The action reports the results itself.
 
 <!---
 cspell:ignore medicalterms
