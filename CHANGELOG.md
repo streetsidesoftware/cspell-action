@@ -2,6 +2,38 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [10.0.0](https://github.com/streetsidesoftware/cspell-action/compare/v9.3.0...v10.0.0) (2026-12-10)
+
+
+### ⚠ BREAKING CHANGES
+
+* When `config` names a configuration file, the action no longer loads the CSpell configuration files in `root` (the working directory by default) or in the directories above it. Configuration files in subdirectories still apply. To keep using a configuration file from `root`, do one of these:
+    - List it in `config` before the file you name, one file per line. It then applies to every file checked.
+    - Import it from the file you name with `"import": ["./cspell.json"]`.
+
+### Documentation
+
+* Describe the Release Please flow in the run book ([#2817](https://github.com/streetsidesoftware/cspell-action/issues/2817)) ([5cc7589](https://github.com/streetsidesoftware/cspell-action/commit/5cc7589ac336fad8ac9730327885b235f1dddcf4))
+* Generate the README usage from `action.yaml` ([#2820](https://github.com/streetsidesoftware/cspell-action/issues/2820)) ([fc00ce0](https://github.com/streetsidesoftware/cspell-action/commit/fc00ce0c3397273faca3f30bc7ed42754b38b1ca))
+* Keep README action version current with release-please ([#2804](https://github.com/streetsidesoftware/cspell-action/issues/2804)) ([108a9f3](https://github.com/streetsidesoftware/cspell-action/commit/108a9f324ab2caffd01daed6f5270acf9e6cf57f))
+* Keep README examples current with inject-markdown and Dependabot ([#2809](https://github.com/streetsidesoftware/cspell-action/issues/2809)) ([57cd4f8](https://github.com/streetsidesoftware/cspell-action/commit/57cd4f8b88fc8797dc7410153db92c18093402b1))
+* Move the published examples to `public-examples` ([#2822](https://github.com/streetsidesoftware/cspell-action/issues/2822)) ([d1cec19](https://github.com/streetsidesoftware/cspell-action/commit/d1cec19c737b6cf33295c9afcdae2681131ba869))
+* Publish an example workflow in `public-examples` ([#2823](https://github.com/streetsidesoftware/cspell-action/issues/2823)) ([dec99a3](https://github.com/streetsidesoftware/cspell-action/commit/dec99a3ed7c5cb7604e730d3285d2b6860d42a3a))
+
+
+### Features
+
+* Add the `config_search` input ([#2805](https://github.com/streetsidesoftware/cspell-action/issues/2805)) ([00b3f80](https://github.com/streetsidesoftware/cspell-action/commit/00b3f80f3e39083ddf70604f6ef1398628b50ebf))
+* Add the `trust_config` input ([#2819](https://github.com/streetsidesoftware/cspell-action/issues/2819)) ([92e2cc6](https://github.com/streetsidesoftware/cspell-action/commit/92e2cc672a84f5909f6292a3d581080c43e9bb6f))
+* Update CSpell to 10.7.0 and accept multiple files in `config` ([#2803](https://github.com/streetsidesoftware/cspell-action/issues/2803)) ([0b23efd](https://github.com/streetsidesoftware/cspell-action/commit/0b23efd570c2e19f32f204c5990ceb97901594c9))
+
+
+### Updates and Bug Fixes
+
+* Report results when the CSpell configuration names reporters ([#2826](https://github.com/streetsidesoftware/cspell-action/issues/2826)) ([2e50f76](https://github.com/streetsidesoftware/cspell-action/commit/2e50f76c6654c259a62b389ea3f19f7c86b74a16))
+* Workflow Bot -- Update ALL Dependencies (main) ([#2797](https://github.com/streetsidesoftware/cspell-action/issues/2797)) ([063eecf](https://github.com/streetsidesoftware/cspell-action/commit/063eecfb42f7e67450b1eb189221bfc233989193))
+* Workflow Bot -- Update ALL Dependencies (main) ([#2813](https://github.com/streetsidesoftware/cspell-action/issues/2813)) ([0fe0144](https://github.com/streetsidesoftware/cspell-action/commit/0fe01440c1dd30e79066bb3cbdaeb7bcca176eda))
+
 ## [9.3.0](https://github.com/streetsidesoftware/cspell-action/compare/v9.2.0...v9.3.0) (2026-11-27)
 
 

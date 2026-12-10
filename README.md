@@ -9,7 +9,7 @@ Add this step to a job, after `actions/checkout`:
 <!-- x-release-please-start-version -->
 
 ```yaml
-- uses: streetsidesoftware/cspell-action@v9.3.0
+- uses: streetsidesoftware/cspell-action@v10.0.0
 ```
 
 <!-- x-release-please-end -->
@@ -23,7 +23,7 @@ See [Example](#example) for a complete workflow.
 <!--- @@inject: public-examples/usage.yaml#values-file=pkg:package.json --->
 
 ```yaml
-- uses: streetsidesoftware/cspell-action@v9.3.0
+- uses: streetsidesoftware/cspell-action@v10.0.0
   with:
     # Define glob patterns to filter the files to be checked. Use a new line between patterns to define multiple patterns.
     # The default is to check ALL files that were changed in the pull_request or push.
@@ -133,7 +133,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: streetsidesoftware/cspell-action@v9.3.0
+      - uses: streetsidesoftware/cspell-action@v10.0.0
 ```
 
 <!--- @@inject-end: public-examples/workflow.yaml#values-file=pkg:package.json --->
