@@ -12,11 +12,6 @@ import { URI } from 'vscode-uri';
 
 import { getDefaultLogger, type Logger } from './logger.js';
 
-export interface LintResult {
-    issues: Issue[];
-    result: RunResult;
-}
-
 function nullEmitter(_msg: string) {
     /* Do Nothings */
 }
