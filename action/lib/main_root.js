@@ -36466,21 +36466,29 @@ async function writeFile(file) {
 	return { url: file.url };
 }
 // ../node_modules/.pnpm/cspell-config-lib@10.7.0/node_modules/cspell-config-lib/dist/loaders/loaderJavaScript.js
+const _log = (0, () => void 0);
 async function importJavaScript(url, hashSuffix) {
 	try {
 		const _url = new URL(url.href);
 		_url.hash = `${_url.hash};loaderSuffix=${hashSuffix}`;
-		_url.href;
+		_log("importJavaScript: %o", { url: _url.href });
 		let result = await import(_url.href);
 		result = result.default ?? result;
 		result = result.default ?? result;
 		const settingsOrFunction = await result;
 		return new CSpellConfigFileJavaScript(url, typeof settingsOrFunction === "function" ? await settingsOrFunction() : settingsOrFunction);
 	} catch (e) {
-		url.href;
+		_log("importJavaScript Error: %o", {
+			url: url.href,
+			error: e,
+			hashSuffix
+		});
 		throw e;
 	} finally {
-		url.href;
+		_log("importJavaScript Done: %o", {
+			url: url.href,
+			hashSuffix
+		});
 	}
 }
 var LoaderJavaScript = class {
@@ -40113,7 +40121,7 @@ function isSpellingDictionaryLoadError(e) {
 	return e instanceof SpellingDictionaryLoadError;
 }
 // ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/SpellingDictionary/DictionaryController/DictionaryLoader.js
-var __addDisposableResource$1 = function(env, value, async) {
+var __addDisposableResource$1 = (0, function(env, value, async) {
 	if (value !== null && value !== void 0) {
 		if (typeof value !== "object" && typeof value !== "function") throw new TypeError("Object expected.");
 		var dispose, inner;
@@ -40141,7 +40149,7 @@ var __addDisposableResource$1 = function(env, value, async) {
 		});
 	} else if (async) env.stack.push({ async: true });
 	return value;
-};
+});
 var __disposeResources$1 = (function(SuppressedError) {
 	return function(env) {
 		function fail(e) {
@@ -44321,7 +44329,7 @@ function mergeSiblings(compare, n) {
 	return ss ? merge$1(compare, m, mergeSiblings(compare, ss)) : m;
 }
 // ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/util/wordSplitter/wordSplitter.js
-var __addDisposableResource = function(env, value, async) {
+var __addDisposableResource = (0, function(env, value, async) {
 	if (value !== null && value !== void 0) {
 		if (typeof value !== "object" && typeof value !== "function") throw new TypeError("Object expected.");
 		var dispose, inner;
@@ -44349,7 +44357,7 @@ var __addDisposableResource = function(env, value, async) {
 		});
 	} else if (async) env.stack.push({ async: true });
 	return value;
-};
+});
 var __disposeResources = (function(SuppressedError) {
 	return function(env) {
 		function fail(e) {
