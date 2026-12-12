@@ -3,7 +3,7 @@
   "version": "10.0.0",
   "description": "GitHub Action: Check Spelling",
   "private": true,
-  "packageManager": "pnpm@12.28.0",
+  "packageManager": "pnpm@12.29.0",
   "type": "module",
   "scripts": {
     "prepare": "pnpm run build",
