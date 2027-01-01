@@ -658,8 +658,7 @@ var t = { 975(t) {
 		posix: null
 	};
 	n.posix = n, t.exports = n;
-} };
-var e = {};
+} }, e = {};
 function r(n) {
 	var i = e[n];
 	if (void 0 !== i) return i.exports;
@@ -674,9 +673,7 @@ if (r.d = (t, e) => {
 	});
 }, r.o = (t, e) => Object.prototype.hasOwnProperty.call(t, e), "object" == typeof process) n = "win32" === process.platform;
 else if ("object" == typeof navigator) n = navigator.userAgent.indexOf("Windows") >= 0;
-const i = /^\w[\w\d+.-]*$/;
-const o = /^\//;
-const h = /^\/\//;
+const i = /^\w[\w\d+.-]*$/, o = /^\//, h = /^\/\//;
 function s(t, e) {
 	if (!t.scheme && e) throw new Error(`[UriError]: Scheme is missing: {scheme: "", authority: "${t.authority}", path: "${t.path}", query: "${t.query}", fragment: "${t.fragment}"}`);
 	if (t.scheme && !i.test(t.scheme)) throw new Error("[UriError]: Scheme contains illegal characters.");
@@ -686,9 +683,7 @@ function s(t, e) {
 		} else if (h.test(t.path)) throw new Error("[UriError]: If a URI does not contain an authority component, then the path cannot begin with two slash characters (\"//\")");
 	}
 }
-const a = "";
-const c = "/";
-const f = /^(([^:/?#]+?):)?(\/\/([^/?#]*))?([^?#]*)(\?([^#]*))?(#(.*))?/;
+const a = "", c = "/", f = /^(([^:/?#]+?):)?(\/\/([^/?#]*))?([^?#]*)(\?([^#]*))?(#(.*))?/;
 var u = class u {
 	static isUri(t) {
 		return t instanceof u || !!t && "string" == typeof t.authority && "string" == typeof t.fragment && "string" == typeof t.path && "string" == typeof t.query && "string" == typeof t.scheme && "string" == typeof t.fsPath && "function" == typeof t.with && "function" == typeof t.toString;
@@ -847,8 +842,7 @@ function A(t) {
 	return t.match(C) ? t.replace(C, (t) => b(t)) : t;
 }
 var w = r(975);
-const x = w.posix || w;
-const P = "/";
+const x = w.posix || w, P = "/";
 var _;
 (function(t) {
 	t.joinPath = function(t, ...e) {
@@ -1497,8 +1491,16 @@ function opUniqueSync$1(k) {
 	return k ? fnK(k) : fn;
 }
 const opUnique = (getKey) => toPipeFn(opUniqueSync$1(getKey), opUniqueAsync(getKey));
-// ../node_modules/.pnpm/@cspell+cspell-pipe@10.7.0/node_modules/@cspell/cspell-pipe/dist/operators/index.js
-var operators_exports = /* @__PURE__ */ __exportAll({
+// ../node_modules/.pnpm/@cspell+cspell-pipe@10.7.0/node_modules/@cspell/cspell-pipe/dist/pipe.js
+function pipeAsync(i, ...fns) {
+	const iter = toAsyncIterable(i);
+	return opCombineAsync(...fns)(iter);
+}
+function pipeSync$1(i, ...fns) {
+	return opCombineSync$1(...fns)(i);
+}
+// ../node_modules/.pnpm/@cspell+cspell-pipe@10.7.0/node_modules/@cspell/cspell-pipe/dist/index.js
+const operators = /* @__PURE__ */ __exportAll({
 	opAppend: () => opAppend,
 	opAppendAsync: () => opAppendAsync,
 	opAppendSync: () => opAppendSync$1,
@@ -1544,16 +1546,6 @@ var operators_exports = /* @__PURE__ */ __exportAll({
 	opUniqueAsync: () => opUniqueAsync,
 	opUniqueSync: () => opUniqueSync$1
 });
-// ../node_modules/.pnpm/@cspell+cspell-pipe@10.7.0/node_modules/@cspell/cspell-pipe/dist/pipe.js
-function pipeAsync(i, ...fns) {
-	const iter = toAsyncIterable(i);
-	return opCombineAsync(...fns)(iter);
-}
-function pipeSync$1(i, ...fns) {
-	return opCombineSync$1(...fns)(i);
-}
-// ../node_modules/.pnpm/@cspell+cspell-pipe@10.7.0/node_modules/@cspell/cspell-pipe/dist/index.js
-const operators = operators_exports;
 // ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/util/errors.js
 const allowStringOrUndefined = {
 	string: true,
@@ -1635,7 +1627,7 @@ const clearCacheEvent = new class ClearCacheEvent extends EventEmitter {
 function onClearCache(listener) {
 	return clearCacheEvent.on(listener);
 }
-// ../node_modules/.pnpm/@streetsidesoftware+auto-resolve-map@1.0.0/node_modules/@streetsidesoftware/auto-resolve-map/dist/index.js
+// ../node_modules/.pnpm/@streetsidesoftware+auto-resolve-map@1.0.2/node_modules/@streetsidesoftware/auto-resolve-map/dist/index.js
 /**
 * Get the value for a key, or compute and store it when there is none.
 *
@@ -3337,12 +3329,16 @@ const opCosts = {
 	wordLengthCostFactor: .5
 };
 new Intl.Collator("en", { sensitivity: "base" }).compare;
+function forms(letters) {
+	const n = letters.normalize("NFC").replaceAll(/\p{M}/gu, "");
+	const na = n.normalize("NFD").replaceAll(/\p{M}/gu, "");
+	return [...new Set(n + n.toLowerCase() + n.toUpperCase() + na + na.toLowerCase() + na.toUpperCase())].join("");
+}
 /**
-* This a set of letters that look like each other.
-* There can be a maximum of 30 groups.
-* It is possible for a letter to appear in more than 1 group, but not encouraged.
+* This is a map of letters to groups mask values.
+* If two letters are part of the same group then `visualLetterMaskMap[a] & visualLetterMaskMap[b] !== 0`
 */
-const visualLetterGroups = [
+const visualLetterMaskMap = calcVisualLetterMasks([
 	forms("ǎàåÄÀAãâáǟặắấĀāăąaäæɐɑαаᾳ") + "ᾳ",
 	forms("Bbḃвъь"),
 	forms("ċČčcĉçCÇćĊСсς"),
@@ -3369,17 +3365,7 @@ const visualLetterGroups = [
 	forms("xXх"),
 	forms("ÿýYŷyÝỳУўу"),
 	forms("ZẓžŽżŻźz")
-];
-function forms(letters) {
-	const n = letters.normalize("NFC").replaceAll(/\p{M}/gu, "");
-	const na = n.normalize("NFD").replaceAll(/\p{M}/gu, "");
-	return [...new Set(n + n.toLowerCase() + n.toUpperCase() + na + na.toLowerCase() + na.toUpperCase())].join("");
-}
-/**
-* This is a map of letters to groups mask values.
-* If two letters are part of the same group then `visualLetterMaskMap[a] & visualLetterMaskMap[b] !== 0`
-*/
-const visualLetterMaskMap = calcVisualLetterMasks(visualLetterGroups);
+]);
 /**
 *
 * @param groups
@@ -11845,7 +11831,7 @@ function dictionaryCacheGetLog() {
 function isDefined$4(v) {
 	return v !== void 0;
 }
-// ../node_modules/.pnpm/fast-equals@6.4.3/node_modules/fast-equals/dist/es/index.mjs
+// ../node_modules/.pnpm/fast-equals@6.4.4/node_modules/fast-equals/dist/es/index.mjs
 const { getOwnPropertyDescriptor: getOwnPropertyDescriptor$1, getOwnPropertyNames, getOwnPropertySymbols } = Object;
 const { hasOwnProperty: hasOwnProperty$2, toString: toString$1 } = Object.prototype;
 /**
@@ -12194,8 +12180,7 @@ function areObjectsEqual(a, b, state) {
 	let property;
 	while (index-- > 0) {
 		property = properties[index];
-		if (isReactProperty(a, b, property)) continue;
-		if (property !== propertiesB[index] && !(isScannable ? propertiesB.includes(property) : propertyIsEnumerable.call(b, property)) || !state.equals(a[property], b[property], property, property, a, b, state)) return false;
+		if (property !== propertiesB[index] && !(isScannable ? propertiesB.includes(property) : propertyIsEnumerable.call(b, property)) || !isReactProperty(a, b, property) && !state.equals(a[property], b[property], property, property, a, b, state)) return false;
 	}
 	return true;
 }
@@ -12583,6 +12568,7 @@ function createSupportedComparatorMap(config) {
 		["RegExp", config.areRegExpsEqual],
 		["Set", config.areSetsEqual],
 		["String", config.arePrimitiveWrappersEqual],
+		["Symbol", config.arePrimitiveWrappersEqual],
 		["URL", config.areUrlsEqual],
 		["URLSearchParams", config.areUrlSearchParamsEqual],
 		["Uint8Array", config.areTypedArraysEqual],
@@ -17246,7 +17232,7 @@ globalDirectory.pnpm.binaries = resolvedPnpmGlobalBinDir;
 var import_requireResolve = require_requireResolve();
 function resolveGlobal(modulesName) {
 	const paths = [globalDirectory.npm.packages, globalDirectory.yarn.packages];
-	return (0, import_requireResolve.requireResolve)(modulesName, paths);
+	return import_requireResolve.requireResolve(modulesName, paths);
 }
 // ../node_modules/.pnpm/import-meta-resolve@4.2.0/node_modules/import-meta-resolve/lib/errors.js
 /**
@@ -17618,7 +17604,7 @@ function read(jsonPath, { base, specifier }) {
 	try {
 		string = fs.readFileSync(Path.toNamespacedPath(jsonPath), "utf8");
 	} catch (error) {
-		const exception = error;
+		const exception = /** @type {ErrnoException} */ (error);
 		if (exception.code !== "ENOENT") throw exception;
 	}
 	/** @type {PackageConfig} */
@@ -17637,7 +17623,7 @@ function read(jsonPath, { base, specifier }) {
 		try {
 			parsed = JSON.parse(string);
 		} catch (error_) {
-			const cause = error_;
+			const cause = /** @type {ErrnoException} */ (error_);
 			const error = new ERR_INVALID_PACKAGE_CONFIG$1(jsonPath, (base ? `"${specifier}" from ` : "") + fileURLToPath(base || specifier), cause.message);
 			error.cause = cause;
 			throw error;
@@ -17945,7 +17931,7 @@ function finalizeResolution(resolved, base, preserveSymlinks) {
 	try {
 		filePath = fileURLToPath(resolved);
 	} catch (error) {
-		const cause = error;
+		const cause = /** @type {ErrnoException} */ (error);
 		Object.defineProperty(cause, "input", { value: String(resolved) });
 		Object.defineProperty(cause, "module", { value: String(base) });
 		throw cause;
@@ -18096,7 +18082,7 @@ function resolvePackageTarget(packageJsonUrl, target, subpath, packageSubpath, b
 			try {
 				resolveResult = resolvePackageTarget(packageJsonUrl, targetItem, subpath, packageSubpath, base, pattern, internal, isPathMap, conditions);
 			} catch (error) {
-				const exception = error;
+				const exception = /** @type {ErrnoException} */ (error);
 				lastException = exception;
 				if (exception.code === "ERR_INVALID_PACKAGE_TARGET") continue;
 				throw error;
@@ -18492,7 +18478,7 @@ function resolve(specifier, parent) {
 	try {
 		return defaultResolve(specifier, { parentURL: parent }).url;
 	} catch (error) {
-		const exception = error;
+		const exception = /** @type {ErrnoException} */ (error);
 		if ((exception.code === "ERR_UNSUPPORTED_DIR_IMPORT" || exception.code === "ERR_MODULE_NOT_FOUND") && typeof exception.url === "string") return exception.url;
 		throw error;
 	}
@@ -21128,7 +21114,9 @@ function satisfiesCSpellConfigFile(obj) {
 var CSpellConfigFileInMemory = class CSpellConfigFileInMemory extends ImplCSpellConfigFile {
 	url;
 	settings;
-	constructor(url, settings) {
+	constructor(
+	/** A url representing where it might exist, used to resolve imports. */
+	url, settings) {
 		super(url, settings);
 		this.url = url;
 		this.settings = settings;
@@ -21167,10 +21155,12 @@ var require_esprima = /* @__PURE__ */ __commonJSMin(((exports, module, this$1) =
 		/* istanbul ignore next */
 		if (typeof exports === "object" && typeof module === "object") module.exports = factory();
 		else if (typeof define === "function" && define.amd) define([], factory);
+		/* istanbul ignore next */
 		else if (typeof exports === "object") exports["esprima"] = factory();
 		else root["esprima"] = factory();
 	})(this$1, function() {
 		return (function(modules) {
+			// webpackBootstrap
 			var installedModules = {};
 			function __webpack_require__(moduleId) {
 				/* istanbul ignore if */
@@ -24738,7 +24728,7 @@ var require_esprima = /* @__PURE__ */ __commonJSMin(((exports, module, this$1) =
 						var node = this.createNode();
 						var isGenerator = false;
 						var previousAllowYield = this.context.allowYield;
-						this.context.allowYield = !isGenerator;
+						this.context.allowYield = true;
 						var formalParameters = this.parseFormalParameters();
 						if (formalParameters.params.length > 0) this.tolerateError(messages_1.Messages.BadGetterArity);
 						var method = this.parsePropertyMethod(formalParameters);
@@ -24749,7 +24739,7 @@ var require_esprima = /* @__PURE__ */ __commonJSMin(((exports, module, this$1) =
 						var node = this.createNode();
 						var isGenerator = false;
 						var previousAllowYield = this.context.allowYield;
-						this.context.allowYield = !isGenerator;
+						this.context.allowYield = true;
 						var formalParameters = this.parseFormalParameters();
 						if (formalParameters.params.length !== 1) this.tolerateError(messages_1.Messages.BadSetterArity);
 						else if (formalParameters.params[0] instanceof Node.RestElement) this.tolerateError(messages_1.Messages.BadSetterRestParameter);
@@ -27352,7 +27342,8 @@ var require_common = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		is_string,
 		is_number,
 		is_object,
-		is_raw_json: typeof JSON.isRawJSON === "function" ? JSON.isRawJSON : () => false,
+		is_raw_json: typeof JSON.isRawJSON === "function" ? JSON.isRawJSON // istanbul ignore next
+		: () => false,
 		set_raw_string_literal,
 		get_raw_string_literal,
 		/**
@@ -27937,7 +27928,7 @@ var require_parse = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		if (current) unexpected();
 		let result = transform("", final);
 		if (!no_comments && result !== null) {
-			if (!is_object(result)) result = new Object(result);
+			if (!is_object(result)) result = /* @__PURE__ */ new Object(result);
 			assign_non_prop_comments(result, comments_host);
 		}
 		restore_comments_host();
@@ -28181,8 +28172,7 @@ var CSpellConfigFileJson = class CSpellConfigFileJson extends ImplCSpellConfigFi
 		return this;
 	}
 	setComment(field, comment, inline) {
-		const prefix = inline ? "after:" : "before:";
-		const symbolKey = Symbol.for(prefix + field);
+		const symbolKey = Symbol.for((inline ? "after:" : "before:") + field);
 		const token = {
 			type: "LineComment",
 			value: comment,
@@ -32006,14 +31996,6 @@ var require_tags = /* @__PURE__ */ __commonJSMin(((exports) => {
 		set: set.set,
 		timestamp: timestamp.timestamp
 	};
-	const coreKnownTags = {
-		"tag:yaml.org,2002:binary": binary.binary,
-		"tag:yaml.org,2002:merge": merge.merge,
-		"tag:yaml.org,2002:omap": omap.omap,
-		"tag:yaml.org,2002:pairs": pairs.pairs,
-		"tag:yaml.org,2002:set": set.set,
-		"tag:yaml.org,2002:timestamp": timestamp.timestamp
-	};
 	function getTags(customTags, schemaName, addMergeTag) {
 		const schemaTags = schemas.get(schemaName);
 		if (schemaTags && !customTags) return addMergeTag && !schemaTags.includes(merge.merge) ? schemaTags.concat(merge.merge) : schemaTags.slice();
@@ -32039,7 +32021,14 @@ var require_tags = /* @__PURE__ */ __commonJSMin(((exports) => {
 			return tags;
 		}, []);
 	}
-	exports.coreKnownTags = coreKnownTags;
+	exports.coreKnownTags = {
+		"tag:yaml.org,2002:binary": binary.binary,
+		"tag:yaml.org,2002:merge": merge.merge,
+		"tag:yaml.org,2002:omap": omap.omap,
+		"tag:yaml.org,2002:pairs": pairs.pairs,
+		"tag:yaml.org,2002:set": set.set,
+		"tag:yaml.org,2002:timestamp": timestamp.timestamp
+	};
 	exports.getTags = getTags;
 }));
 // ../node_modules/.pnpm/yaml@2.9.1/node_modules/yaml/dist/schema/Schema.js
@@ -32143,7 +32132,11 @@ var require_Document = /* @__PURE__ */ __commonJSMin(((exports) => {
 	var applyReviver = require_applyReviver();
 	var createNode = require_createNode();
 	var directives = require_directives();
-	var Document = class Document {
+	function assertCollection(contents) {
+		if (identity.isCollection(contents)) return true;
+		throw new Error("Expected a YAML collection as document contents");
+	}
+	exports.Document = class Document {
 		constructor(value, replacer, options) {
 			/** A comment before this Document */
 			this.commentBefore = null;
@@ -32404,11 +32397,6 @@ var require_Document = /* @__PURE__ */ __commonJSMin(((exports) => {
 			return stringifyDocument.stringifyDocument(this, options);
 		}
 	};
-	function assertCollection(contents) {
-		if (identity.isCollection(contents)) return true;
-		throw new Error("Expected a YAML collection as document contents");
-	}
-	exports.Document = Document;
 }));
 // ../node_modules/.pnpm/yaml@2.9.1/node_modules/yaml/dist/errors.js
 var require_errors = /* @__PURE__ */ __commonJSMin(((exports) => {
@@ -38757,17 +38745,16 @@ function normalizePatternInclude(p) {
 function normalizePatternIncludeRef(p) {
 	const { include, ...rest } = p;
 	const reference = include.startsWith("#") ? include.slice(1) : include;
-	const self = {
-		...rest,
-		reference,
-		findMatch
-	};
 	function findMatch(line, parentRule) {
 		const pat = parentRule.repository[reference];
 		if (pat === void 0) throw new Error(`Unknown Include Reference ${include}`);
 		return pat.findMatch(line, parentRule);
 	}
-	return self;
+	return {
+		...rest,
+		reference,
+		findMatch
+	};
 }
 function normalizePatternIncludeExt(p) {
 	function findMatch(_line) {}
@@ -38909,11 +38896,10 @@ var ImplNPatternPatterns = class {
 	}
 	findMatch(line, parentRule) {
 		const patterns = this.patterns;
-		const rule = factoryRule(parentRule, this, findNext);
 		function findNext(line) {
 			return findInPatterns(patterns, line, this);
 		}
-		return rule.findNext?.(line);
+		return factoryRule(parentRule, this, findNext).findNext?.(line);
 	}
 };
 // ../node_modules/.pnpm/cspell-grammar@10.7.0/node_modules/cspell-grammar/dist/parser/grammar.js
@@ -38989,7 +38975,6 @@ function applyCaptures(rule, match, captures) {
 			match: text
 		};
 	}
-	const segments = segmentMatch(match).map(trimSegment).filter(isDefined$1);
 	function processSegments(segments) {
 		const base = segments[0];
 		const root = {
@@ -39045,7 +39030,6 @@ function applyCaptures(rule, match, captures) {
 		}
 		return [..._chain(chain)].map((cap) => captureScopes.get(cap)).filter(isDefined$1).reverse().reduce((s, v) => pool.getScope(v, s), scope);
 	}
-	const merged = processSegments(segments);
 	function* emit(m) {
 		while (m) {
 			yield {
@@ -39060,7 +39044,7 @@ function applyCaptures(rule, match, captures) {
 			m = m.n;
 		}
 	}
-	return [...emit(merged)];
+	return [...emit(processSegments(segmentMatch(match).map(trimSegment).filter(isDefined$1)))];
 }
 // ../node_modules/.pnpm/cspell-grammar@10.7.0/node_modules/cspell-grammar/dist/parser/tokenizeLine.js
 function tokenizeLine(line, rule) {
@@ -39584,7 +39568,6 @@ function mapTokenizedLine(tl) {
 function mapTokenizedLines(itl) {
 	return pipeSync$1(itl, opMapSync$1(mapTokenizedLine), opFlattenSync$1(), transform, mergeStringResults);
 }
-const parser = createParser(tsGrammar, "typescript", mapTokenizedLines);
 function doesScopeMatch(s, match) {
 	if (!s) return false;
 	return typeof s === "string" ? s.startsWith(match) : s.value.startsWith(match);
@@ -39606,7 +39589,7 @@ function absMapToRelMap(map) {
 	return relMap;
 }
 // ../node_modules/.pnpm/cspell-grammar@10.7.0/node_modules/cspell-grammar/dist/parsers/index.js
-const parsers = [parser];
+const parsers = [createParser(tsGrammar, "typescript", mapTokenizedLines)];
 // ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/Models/PatternRegExp.js
 var PatternRegExp = class extends RegExp {
 	constructor(pattern) {
@@ -40113,7 +40096,7 @@ function isSpellingDictionaryLoadError(e) {
 	return e instanceof SpellingDictionaryLoadError;
 }
 // ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/SpellingDictionary/DictionaryController/DictionaryLoader.js
-var __addDisposableResource$1 = function(env, value, async) {
+var __addDisposableResource$1 = (0, function(env, value, async) {
 	if (value !== null && value !== void 0) {
 		if (typeof value !== "object" && typeof value !== "function") throw new TypeError("Object expected.");
 		var dispose, inner;
@@ -40141,7 +40124,7 @@ var __addDisposableResource$1 = function(env, value, async) {
 		});
 	} else if (async) env.stack.push({ async: true });
 	return value;
-};
+});
 var __disposeResources$1 = (function(SuppressedError) {
 	return function(env) {
 		function fail(e) {
@@ -41890,7 +41873,7 @@ function normalizeDriveLetter(path) {
 	return hasDriveLetter.test(path) ? path[0].toUpperCase() + path.slice(1) : path;
 }
 function isHRef(url) {
-	return !!url && typeof url === "object" && typeof url.href === "string" || false;
+	return !!url && typeof url === "object" && typeof url.href === "string";
 }
 function isUri(uri) {
 	if (!uri || typeof uri !== "object") return false;
@@ -44321,7 +44304,7 @@ function mergeSiblings(compare, n) {
 	return ss ? merge$1(compare, m, mergeSiblings(compare, ss)) : m;
 }
 // ../node_modules/.pnpm/cspell-lib@10.7.0/node_modules/cspell-lib/dist/lib/util/wordSplitter/wordSplitter.js
-var __addDisposableResource = function(env, value, async) {
+var __addDisposableResource = (0, function(env, value, async) {
 	if (value !== null && value !== void 0) {
 		if (typeof value !== "object" && typeof value !== "function") throw new TypeError("Object expected.");
 		var dispose, inner;
@@ -44349,7 +44332,7 @@ var __addDisposableResource = function(env, value, async) {
 		});
 	} else if (async) env.stack.push({ async: true });
 	return value;
-};
+});
 var __disposeResources = (function(SuppressedError) {
 	return function(env) {
 		function fail(e) {
@@ -44574,7 +44557,6 @@ function splitIntoWords(lineSeg, breaks, checkTextRange) {
 		bi = nBi;
 		bs = nBs;
 		if (bi - bs > maxSkippedBreaks) return [];
-		const br = breaks[bi];
 		function calcBreakCost(bp) {
 			counter("wordSplitter.calcBreakCost").inc();
 			if (bp.length < 2) return {
@@ -44604,7 +44586,7 @@ function splitIntoWords(lineSeg, breaks, checkTextRange) {
 				text: void 0
 			};
 		}
-		return br.breaks.map(calcBreakCost);
+		return breaks[bi].breaks.map(calcBreakCost);
 	}
 	function compare(a, b) {
 		return a.bi - a.bs - (b.bi - b.bs) || a.ec - b.ec || b.i - a.i || a.j - b.j;
@@ -45066,10 +45048,6 @@ function textValidatorFactory(dict, options) {
 			text,
 			offset: 0
 		};
-		const lineSegment = {
-			line: segment,
-			segment
-		};
 		function mapBackToOriginSimple(vr) {
 			const { text, length, offset, isFlagged, isFound, suggestionsEx, hasPreferredSuggestions, hasSimpleSuggestions } = vr;
 			const r = mapRangeBackToOriginalPos([offset, offset + (length ?? text.length)], map);
@@ -45083,7 +45061,10 @@ function textValidatorFactory(dict, options) {
 				hasSimpleSuggestions
 			};
 		}
-		return [...lineValidatorFn(lineSegment)].map(mapBackToOriginSimple);
+		return [...lineValidatorFn({
+			line: segment,
+			segment
+		})].map(mapBackToOriginSimple);
 	}
 	return {
 		validate,
@@ -46537,10 +46518,6 @@ function createSupportsColor(stream, options = {}) {
 		...options
 	}));
 }
-const supportsColor = {
-	stdout: createSupportsColor({ isTTY: tty.isatty(1) }),
-	stderr: createSupportsColor({ isTTY: tty.isatty(2) })
-};
 // ../node_modules/.pnpm/chalk@5.6.2/node_modules/chalk/source/utilities.js
 function stringReplaceAll(string, substring, replacer) {
 	let index = string.indexOf(substring);
@@ -46569,7 +46546,10 @@ function stringEncaseCRLFWithFirstIndex(string, prefix, postfix, index) {
 	return returnValue;
 }
 // ../node_modules/.pnpm/chalk@5.6.2/node_modules/chalk/source/index.js
-const { stdout: stdoutColor, stderr: stderrColor } = supportsColor;
+const { stdout: stdoutColor, stderr: stderrColor } = {
+	stdout: createSupportsColor({ isTTY: tty.isatty(1) }),
+	stderr: createSupportsColor({ isTTY: tty.isatty(2) })
+};
 const GENERATOR = Symbol("GENERATOR");
 const STYLER = Symbol("STYLER");
 const IS_EMPTY = Symbol("IS_EMPTY");
